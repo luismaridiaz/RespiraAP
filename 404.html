@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script>try{var t=localStorage.getItem("respiraap-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b3b4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RespiraAP">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3b4a'/%3E%3Cpath d='M32 12v22M30 34c-5 0-12 6-12 16 0 3 2 4 5 4 4 0 7-3 7-7zM34 34c5 0 12 6 12 16 0 3-2 4-5 4-4 0-7-3-7-7z' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>RespiraAP · EPOC y Asma en Atención Primaria</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brand:#0f6b80;--brand-d:#0b3b4a;--brand-50:#e7f2f5;--brand-100:#cfe5ea;
+  --copd:#2b5fa8;--copd-50:#e8eff9;--asthma:#0d8a7a;--asthma-50:#e4f4f1;
+  --bg:#f3f6f8;--surface:#fff;--surface-2:#f7fafb;--ink:#0f1f2b;--muted:#52606d;
+  --line:#e1e8ed;--line-2:#c9d4dc;--illus:#eef4f7;
+  --warn:#9a5b00;--warn-bg:#fff6e0;--warn-line:#e8a317;
+  --danger:#b42318;--danger-bg:#feefed;--ok:#067647;--ok-bg:#e8f6ee;
+  --r:14px;--sh:0 1px 2px rgba(15,31,43,.05),0 4px 16px rgba(15,31,43,.05);
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)
+}
+:root[data-theme=dark]{
+  --brand:#46b5cf;--brand-d:#07202a;--brand-50:#12303a;--brand-100:#1b4553;
+  --copd:#7fa9e6;--copd-50:#172a45;--asthma:#4fd1bd;--asthma-50:#10332f;
+  --bg:#0b1419;--surface:#121e25;--surface-2:#16252d;--ink:#e8eff3;--muted:#9fb0bb;
+  --line:#22343e;--line-2:#34495a;--illus:#1a2a33;
+  --warn:#f5c04a;--warn-bg:#33290f;--warn-line:#b5841d;
+  --danger:#ff8a80;--danger-bg:#3a1a18;--ok:#5fd39a;--ok-bg:#0f2f21;
+  --sh:0 1px 2px rgba(0,0,0,.4)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --brand:#46b5cf;--brand-d:#07202a;--brand-50:#12303a;--brand-100:#1b4553;
+  --copd:#7fa9e6;--copd-50:#172a45;--asthma:#4fd1bd;--asthma-50:#10332f;
+  --bg:#0b1419;--surface:#121e25;--surface-2:#16252d;--ink:#e8eff3;--muted:#9fb0bb;
+  --line:#22343e;--line-2:#34495a;--illus:#1a2a33;
+  --warn:#f5c04a;--warn-bg:#33290f;--warn-line:#b5841d;
+  --danger:#ff8a80;--danger-bg:#3a1a18;--ok:#5fd39a;--ok-bg:#0f2f21;
+  --sh:0 1px 2px rgba(0,0,0,.4)}}
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;min-height:100vh;font-size:15px}
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.2em}
+.top{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#0b3b4a,#0f6b80);color:#fff;padding-top:var(--sat);box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.brand{display:flex;align-items:center;gap:.8rem;padding:.8rem 1.1rem .55rem;max-width:900px;margin:0 auto}
+.logo{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center}
+.logo .ic{width:24px;height:24px;stroke-width:1.7}
+.brand h1{font-size:1.15rem;letter-spacing:-.01em;font-weight:700}
+.brand p{font-size:.72rem;opacity:.8;letter-spacing:.04em}
+nav{display:flex;gap:.35rem;overflow-x:auto;padding:.2rem 1rem .7rem;max-width:900px;margin:0 auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{display:flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#e6f3f6;padding:.42rem .85rem;border-radius:999px;font:600 .8rem inherit;font-family:inherit;cursor:pointer;white-space:nowrap;transition:.18s}
+nav button:hover{background:rgba(255,255,255,.2)}
+nav button[aria-selected=true]{background:#fff;color:#0b3b4a;border-color:#fff}
+main{padding:1.1rem 1rem calc(3rem + var(--sab));max-width:900px;margin:0 auto}
+section{display:none}
+section.active{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:1.3rem;letter-spacing:-.015em;display:flex;align-items:center;gap:.55rem;margin-bottom:.35rem}
+h2 .ic{color:var(--brand);width:1.3em;height:1.3em}
+h3{font-size:1rem;margin:.1rem 0 .65rem;display:flex;align-items:center;gap:.45rem}
+h4{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 .35rem;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.05rem 1.15rem;margin-bottom:.9rem;box-shadow:var(--sh)}
+.field{margin-bottom:.8rem}
+.field label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:.3rem}
+.field input,.field select,.field textarea{width:100%;padding:.62rem .75rem;border:1px solid var(--line-2);border-radius:10px;font:16px inherit;font-family:inherit;background:var(--surface);color:var(--ink);transition:.15s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid color-mix(in srgb,var(--brand) 28%,transparent);border-color:var(--brand)}
+.btn{background:var(--brand);color:#fff;border:0;padding:.62rem 1.1rem;border-radius:10px;font:600 .9rem inherit;font-family:inherit;cursor:pointer;margin:.4rem .4rem 0 0;display:inline-flex;align-items:center;gap:.4rem;transition:.15s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.98)}
+.btn.secondary{background:var(--brand-50);color:var(--brand)}
+.btn.small{padding:.4rem .8rem;font-size:.8rem}
+:root[data-theme=dark] .btn{color:#04202a}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#04202a}}
+.result{background:var(--brand-50);border:1px solid var(--brand-100);border-left:4px solid var(--brand);padding:.85rem 1rem;border-radius:10px;margin-top:.8rem;font-size:.9rem}
+.result.warn{background:var(--warn-bg);border-color:var(--warn-line);border-left-color:var(--warn-line)}
+.result.danger{background:var(--danger-bg);border-color:var(--danger);border-left-color:var(--danger)}
+.result.success{background:var(--ok-bg);border-color:var(--ok);border-left-color:var(--ok)}
+.alert-critical{background:var(--danger-bg);border-left:4px solid var(--danger);padding:.75rem 1rem;border-radius:10px;font-size:.88rem;margin-top:.7rem}
+.checklist{list-style:none}
+.checklist li{padding:.55rem .2rem;border-bottom:1px solid var(--line);font-size:.9rem;display:flex;gap:.65rem;align-items:flex-start}
+.checklist li:last-child{border:0}
+.checklist input{width:18px;height:18px;margin-top:.2rem;accent-color:var(--brand);flex:none}
+.checklist li.done{color:var(--muted);text-decoration:line-through}
+details{border:1px solid var(--line);border-radius:10px;margin-bottom:.5rem;background:var(--surface-2)}
+details summary{cursor:pointer;padding:.65rem .9rem;font-weight:600;font-size:.92rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:.2s}
+details[open] summary::after{transform:rotate(-135deg)}
+details .content{padding:.1rem .9rem .8rem;font-size:.9rem}
+details .content p{margin:.3rem 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+@media(max-width:500px){.grid2{grid-template-columns:1fr}}
+.step{display:block;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:.65rem .85rem;margin-bottom:.5rem;font-size:.9rem}
+.step-num{margin-right:.6rem;vertical-align:middle;background:var(--brand);color:#fff;width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:.75rem;font-weight:700}
+:root[data-theme=dark] .step-num{color:#04202a}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .step-num{color:#04202a}}
+.badge{display:inline-block;padding:.15rem .6rem;border-radius:999px;font-size:.7rem;font-weight:700;margin:0 .2rem .3rem 0}
+.badge.epoc{background:var(--copd-50);color:var(--copd)}.badge.asma{background:var(--asthma-50);color:var(--asthma)}
+.badge.nurse{background:var(--ok-bg);color:var(--ok)}.badge.danger{background:var(--danger-bg);color:var(--danger)}
+.badge.gold{background:var(--warn-bg);color:var(--warn)}.badge.euro{background:var(--brand-50);color:var(--brand)}
+.lead{color:var(--muted);font-size:.85rem;margin-bottom:.9rem}
+.small-note{font-size:.76rem;color:var(--muted);margin-top:.55rem}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem}
+.home-tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1rem;cursor:pointer;box-shadow:var(--sh);transition:.18s;text-align:left}
+.home-tile:hover{transform:translateY(-2px);border-color:var(--brand)}
+.home-tile .tic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--brand-50);color:var(--brand);margin-bottom:.6rem}
+.home-tile .tic .ic{width:22px;height:22px}
+.home-tile.c-epoc .tic{background:var(--copd-50);color:var(--copd)}.home-tile.c-asma .tic{background:var(--asthma-50);color:var(--asthma)}
+.home-tile h4{all:unset;display:block;font-weight:700;font-size:.95rem}
+.home-tile p{font-size:.76rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+table th{background:var(--brand-50);color:var(--brand);padding:.5rem .55rem;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+table td{padding:.5rem .55rem;border-bottom:1px solid var(--line);vertical-align:top}
+table tr:last-child td{border:0}
+td.price,td.eur{text-align:right;white-space:nowrap;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.brand-name{font-weight:600}.gen-name{color:var(--muted)}
+.device-tag{font-size:.7rem;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);padding:.05rem .45rem;border-radius:8px;display:inline-block;margin:.1rem .1rem 0 0}
+@media(max-width:560px){
+ table thead,table tr:first-child:has(th){display:none}
+ table,tbody,table tr,table td{display:block;width:100%}
+ table tr{border:1px solid var(--line);border-radius:10px;padding:.35rem .7rem;margin-bottom:.5rem;background:var(--surface-2)}
+ table td{border:0;padding:.2rem 0;text-align:left!important;display:flex;gap:.6rem;justify-content:space-between}
+ table td::before{content:attr(data-label);color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;flex:none;padding-top:.15rem}
+}
+.ccaa-item{background:var(--surface-2);border-left:3px solid var(--brand);border-radius:8px;padding:.6rem .85rem;margin-top:.5rem;font-size:.85rem}
+.svg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.8rem;margin-top:.7rem}
+.svg-fig{background:var(--illus);border:1px solid var(--line);border-radius:12px;padding:.5rem .5rem .65rem;text-align:center}
+.svg-fig svg{width:100%;height:auto;display:block}
+.svg-fig figcaption{font-size:.82rem;font-weight:700;margin-top:.3rem}
+.svg-fig .sub{display:block;font-size:.72rem;color:var(--muted);font-weight:400}
+.device-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.7rem;margin-top:.7rem}
+.device-card{background:var(--illus);border:1px solid var(--line);border-radius:12px;padding:.5rem;text-align:center}
+.device-card svg{width:100%;height:auto;display:block}
+.dname{font-size:.82rem;font-weight:700;margin-top:.2rem}.dbrands{font-size:.68rem;color:var(--muted);line-height:1.3}
+/* SVG theming */
+.ax{stroke:var(--line-2);stroke-width:1.3;fill:none}.gr{stroke:var(--line);stroke-width:.7;fill:none}
+.tk{fill:var(--muted);font:8px Inter,system-ui,sans-serif}.tkb{fill:var(--ink);font:600 8.5px Inter,system-ui,sans-serif}
+.c-ref{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 3;opacity:.7}
+.c-main{fill:none;stroke:var(--brand);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.f-main{fill:var(--brand);fill-opacity:.14;stroke:none}
+.c-bad{fill:none;stroke:var(--danger);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.c-warn{fill:none;stroke:#d97706;stroke-width:2.6;stroke-linecap:round}.f-warn{fill:#d97706;fill-opacity:.14}
+.c-ok{fill:none;stroke:var(--ok);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.f-bg{fill:var(--illus)}.f-gain{fill:var(--ok);fill-opacity:.3}
+.t-bad{fill:var(--danger);font:600 8px Inter,system-ui,sans-serif}.t-ok{fill:var(--ok);font:600 8px Inter,system-ui,sans-serif}
+.t-brand{fill:var(--brand);font:600 8px Inter,system-ui,sans-serif}.t-warn{fill:#d97706;font:600 8px Inter,system-ui,sans-serif}
+.ring{fill:none;stroke:var(--danger);stroke-width:1.4;stroke-dasharray:3 2}
+.dot{fill:var(--brand);stroke:var(--surface);stroke-width:1.5}
+.lead-line{stroke:var(--muted);stroke-width:.8;fill:none}
+.theme-btn{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
+.theme-btn:hover{background:rgba(255,255,255,.22)}.theme-btn .ic{width:19px;height:19px}
+abbr[data-g]{text-decoration:underline dotted var(--brand);text-underline-offset:3px;cursor:help;outline:0}
+abbr[data-g]:focus-visible{background:var(--brand-50);border-radius:3px}
+#tip{position:fixed;z-index:300;max-width:270px;background:#0f1f2b;color:#eef5f8;border:1px solid #2a4a58;border-radius:10px;padding:.5rem .7rem;font-size:.78rem;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+#tip.on{opacity:1;transform:none}#tip b{color:#7fd3e6}
+.gl-grid{display:grid;grid-template-columns:auto 1fr;gap:.35rem .9rem;font-size:.84rem}
+.gl-grid dt{font-weight:700;color:var(--brand)}.gl-grid dd{color:var(--ink)}
+.coach{background:var(--illus);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.coach>svg{width:100%;height:auto;display:block;max-height:420px}
+.coach-cap{padding:.7rem .95rem .1rem}.coach-step{font-weight:700;font-size:.95rem}
+.coach-txt{font-size:.85rem;color:var(--muted);min-height:3.4em;margin-top:.15rem}
+.coach-dots{display:flex;gap:.3rem;padding:.35rem .95rem}
+.coach-dots button{flex:1;height:14px;background:none;border:0;cursor:pointer;padding:0;position:relative}
+.coach-dots button::after{content:"";position:absolute;left:0;right:0;top:4px;height:6px;border-radius:3px;background:var(--line-2)}
+.coach-dots button.on::after{background:var(--brand)}.coach-dots button.done::after{background:var(--brand);opacity:.45}
+.coach-ctl{display:flex;gap:.4rem;padding:.2rem .95rem .85rem;flex-wrap:wrap}.coach-ctl .btn{margin:0}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .7rem}
+.chips button{border:1px solid var(--line-2);background:var(--surface);color:var(--ink);padding:.4rem .8rem;border-radius:999px;font:600 .8rem inherit;font-family:inherit;cursor:pointer}
+.chips button.sel{background:var(--brand);border-color:var(--brand);color:#fff}
+:root[data-theme=dark] .chips button.sel{color:#04202a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button.sel{color:#04202a}}
+footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.74rem;color:var(--muted);border-top:1px solid var(--line)}
+@media print{.top,nav,.btn,footer{display:none}section{display:block!important}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b4f61"/><stop offset=".5" stop-color="#1b8aa3"/><stop offset="1" stop-color="#0b4f61"/></linearGradient>
+ <linearGradient id="gWhite" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfdbe1"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#c3d1d8"/></linearGradient>
+ <linearGradient id="gCan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9b8c1"/><stop offset=".5" stop-color="#eef3f6"/><stop offset="1" stop-color="#9fb0ba"/></linearGradient>
+ <linearGradient id="gClear" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4f3f8" stop-opacity=".95"/><stop offset="1" stop-color="#b9dbe6" stop-opacity=".8"/></linearGradient>
+ <linearGradient id="gAcc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8c5fc7"/><stop offset="1" stop-color="#5a3a96"/></linearGradient>
+ <linearGradient id="gOrange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e42"/><stop offset="1" stop-color="#d9731a"/></linearGradient>
+ <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46c08a"/><stop offset="1" stop-color="#1d8d5f"/></linearGradient>
+ <linearGradient id="gGrey" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b7b86"/><stop offset=".5" stop-color="#94a4af"/><stop offset="1" stop-color="#6b7b86"/></linearGradient>
+ <filter id="shd" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0b3b4a" flood-opacity=".25"/></filter>
+</defs>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+<symbol id="i-lungs" viewBox="0 0 24 24"><path d="M12 3v9M12 12l-2.5 2.2M12 12l2.5 2.2M10 9C6.6 9 3.6 14 3.6 18.5c0 1.7 1.1 2.5 2.4 2.5 2.2 0 4-1.4 4-3.5zM14 9c3.4 0 6.4 5 6.4 9.500 0 1.700-1.100 2.500-2.400 2.500-2.200 0-4-1.400-4-3.500z"/></symbol>
+<symbol id="i-wind" viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7"/></symbol>
+<symbol id="i-euro" viewBox="0 0 24 24"><path d="M4 10h12M4 14h9M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.400 3.500 8 7.800 8 2 0 3.800-.800 5.200-2"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+<symbol id="i-inhaler" viewBox="0 0 24 24"><path d="M9 2.500h4v8H9zM7.500 10.500h7V18a2.500 2.500 0 0 1-2.500 2.500H10A2.500 2.500 0 0 1 7.500 18zM14.500 16h6v2.500h-6"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4ZM22 2 11 13"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.300 3.900 1.800 18a2 2 0 0 0 1.700 3h17a2 2 0 0 0 1.700-3L13.700 3.900a2 2 0 0 0-3.400 0zM12 9v4M12 17h.01"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3.500 6h.01M3.500 12h.01M3.500 18h.01"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo"><svg class="ic"><use href="#i-lungs"/></svg></div>
+    <div><h1>RespiraAP</h1><p>EPOC · ASMA · ATENCIÓN PRIMARIA</p></div>
+    <button class="theme-btn" id="themeBtn" aria-label="Cambiar entre tema claro y oscuro" title="Claro / oscuro"><svg class="ic"><use href="#i-moon"/></svg></button>
+  </div>
+  <nav id="nav" role="tablist" aria-label="Secciones">
+    <button role="tab" aria-selected="true" data-tab="inicio"><svg class="ic"><use href="#i-home"/></svg>Inicio</button>
+    <button role="tab" aria-selected="false" data-tab="epoc"><svg class="ic"><use href="#i-lungs"/></svg>EPOC</button>
+    <button role="tab" aria-selected="false" data-tab="asma"><svg class="ic"><use href="#i-wind"/></svg>Asma</button>
+    <button role="tab" aria-selected="false" data-tab="medicamentos"><svg class="ic"><use href="#i-pill"/></svg>Medicamentos</button>
+    <button role="tab" aria-selected="false" data-tab="costes"><svg class="ic"><use href="#i-euro"/></svg>Costes</button>
+    <button role="tab" aria-selected="false" data-tab="espiro"><svg class="ic"><use href="#i-activity"/></svg>Espirometría</button>
+    <button role="tab" aria-selected="false" data-tab="inhaladores"><svg class="ic"><use href="#i-inhaler"/></svg>Inhaladores</button>
+    <button role="tab" aria-selected="false" data-tab="derivar"><svg class="ic"><use href="#i-send"/></svg>Derivar</button>
+  </nav>
+</header>
+
+<main>
+
+<section id="inicio" class="active">
+  <h2>Herramienta clínica para Atención Primaria</h2>
+  <p class="lead">Basada en GesEPOC 2025 · GOLD 2026 · GEMA 5.5 · GINA 2026</p>
+  <div class="home-grid">
+    <div class="home-tile c-epoc" data-tab="epoc"><div class="tic"><svg class="ic"><use href="#i-lungs"/></svg></div><h4>EPOC</h4><p>Evaluar y tratar</p></div>
+    <div class="home-tile c-asma" data-tab="asma"><div class="tic"><svg class="ic"><use href="#i-wind"/></svg></div><h4>Asma</h4><p>Control y escalada</p></div>
+    <div class="home-tile" data-tab="medicamentos"><div class="tic"><svg class="ic"><use href="#i-pill"/></svg></div><h4>Medicamentos</h4><p>Guía rápida</p></div>
+    <div class="home-tile" data-tab="costes"><div class="tic"><svg class="ic"><use href="#i-euro"/></svg></div><h4>Costes</h4><p>PVP 2026</p></div>
+    <div class="home-tile" data-tab="espiro"><div class="tic"><svg class="ic"><use href="#i-activity"/></svg></div><h4>Espirometría</h4><p>Curvas y técnica</p></div>
+    <div class="home-tile" data-tab="inhaladores"><div class="tic"><svg class="ic"><use href="#i-inhaler"/></svg></div><h4>Inhaladores</h4><p>Dispositivos y técnica</p></div>
+    <div class="home-tile" data-tab="derivar"><div class="tic"><svg class="ic"><use href="#i-send"/></svg></div><h4>Derivación</h4><p>Criterios</p></div>
+  </div>
+  <div class="card" style="margin-top:1.2rem">
+    <h3><svg class="ic" style="color:var(--warn)"><use href="#i-alert"/></svg>Aviso de uso</h3>
+    <p style="font-size:.88rem;color:var(--muted)">Esta aplicación es una herramienta de apoyo a la decisión clínica. No sustituye el juicio clínico ni la consulta de las guías originales. No almacena datos identificativos. Uso exclusivo por profesionales sanitarios.</p>
+  </div>
+  <div class="card">
+    <h3>Puntos de convergencia de las guías</h3>
+    <details><summary>EPOC · GesEPOC 2025 + GOLD 2026</summary><div class="content"><ul style="padding-left:1rem">
+      <li>Evaluación por síntomas (mMRC/CAT) y exacerbaciones.</li>
+      <li>GOLD 2026: una exacerbación moderada ya justifica intensificar.</li>
+      <li>LABA/LAMA como base; ICS si eosinófilos ≥ 300/µL o exacerbaciones repetidas.</li>
+      <li>Herramientas de seguimiento: RADAR control, actividad de enfermedad.</li></ul></div></details>
+    <details><summary>Asma · GEMA 5.5 + GINA 2026</summary><div class="content"><ul style="padding-left:1rem">
+      <li>Objetivo: control clínico y remisión.</li>
+      <li>Terapia antiinflamatoria desde el inicio (ICS-formoterol MART).</li>
+      <li>Ensayo terapéutico con ICS si espirometría no concluyente.</li>
+      <li>Reducir el uso de SABA como rescate.</li></ul></div></details>
+  </div>
+  <div class="card">
+    <h3>Glosario de siglas</h3>
+    <p class="small-note" style="margin:-.3rem 0 .7rem">En toda la app, las siglas subrayadas con puntos muestran su significado al pasar el cursor o al tocarlas.</p>
+    <dl class="gl-grid" id="glosario"></dl>
+  </div>
+</section>
+
+<section id="epoc">
+  <h2><svg class="ic"><use href="#i-lungs"/></svg>EPOC · Evaluación y tratamiento</h2>
+  <div class="card">
+    <h3>Etiología, diagnóstico y tabaco</h3>
+    <details open><summary>Etiología</summary><div class="content">
+      <ul style="padding-left:1rem">
+      <li><strong>Tabaco</strong> (activo y pasivo): principal factor de riesgo. Cuantificar en paquetes-año = cigarrillos/día × años de fumador ÷ 20. Solo una parte de los fumadores desarrolla EPOC: hay susceptibilidad individual.</li>
+      <li><strong>Otras exposiciones:</strong> humo de biomasa (leña, carbón), polvo y humos laborales, contaminación ambiental.</li>
+      <li><strong>Huésped:</strong> déficit de alfa-1 antitripsina, asma de larga evolución, infecciones respiratorias en la infancia, tuberculosis previa, desarrollo pulmonar reducido.</li></ul></div></details>
+    <details><summary>Diagnóstico</summary><div class="content">
+      <p><strong>Sospecha:</strong> adulto con exposición (tabaco sobre todo) y disnea, tos crónica o expectoración.</p>
+      <p><strong>Confirmación:</strong> espirometría con prueba broncodilatadora: FEV1/FVC post-BD &lt; 0,70. Sin espirometría no hay diagnóstico.</p>
+      <p><strong>Gravedad de la obstrucción (FEV1 post-BD):</strong> GOLD 1 ≥ 80 % · GOLD 2 50-79 % · GOLD 3 30-49 % · GOLD 4 &lt; 30 %.</p>
+      <p><strong>Diferencial:</strong> asma, bronquiectasias, insuficiencia cardiaca, tuberculosis, bronquiolitis.</p></div></details>
+    <details open><summary>Papel del tabaco en el manejo</summary><div class="content">
+      <p>Dejar de fumar es la única intervención que frena la pérdida acelerada de función pulmonar. Hay que preguntar por el consumo en cada visita y registrarlo.</p>
+      <ul style="padding-left:1rem">
+      <li><strong>Consejo breve y firme</strong> en todos los fumadores, con oferta de ayuda; valorar dependencia (test de Fagerström) y motivación.</li>
+      <li><strong>Tratamiento farmacológico</strong> junto al consejo: terapia sustitutiva de nicotina (combinar parche con forma de acción rápida), vareniclina o bupropión. Valorar citisina según disponibilidad.</li>
+      <li>Reducir sin dejar no sustituye a abandonar. Si fracasa, reintentar y mantener el seguimiento.</li></ul></div></details>
+  </div>
+  <div class="card">
+    <h3>Evaluación del paciente</h3>
+    <div class="field"><label for="mmrc">Disnea (mMRC)</label>
+      <select id="mmrc">
+        <option value="0">0 · Solo con ejercicio intenso</option>
+        <option value="1">1 · Al andar rápido o subir leve</option>
+        <option value="2">2 · Anda más lento o para a los 100 m</option>
+        <option value="3">3 · Para a los 100 m</option>
+        <option value="4">4 · No sale de casa por disnea</option>
+      </select></div>
+    <div class="grid2">
+      <div class="field"><label for="exac">Exacerbaciones último año</label>
+        <select id="exac"><option value="0">0</option><option value="1">1 moderada</option><option value="2">≥ 2 o 1 grave</option></select></div>
+      <div class="field"><label for="eos">Eosinófilos (/µL)</label><input type="number" id="eos" placeholder="Ej. 280" min="0" inputmode="numeric"></div>
+    </div>
+    <div class="field"><label for="fevfvc">FEV1/FVC post-BD</label><input type="number" id="fevfvc" placeholder="Ej. 0.58" step="0.01" min="0" max="1" inputmode="decimal"></div>
+    <button class="btn" onclick="evalEPOC()">Evaluar</button>
+    <div id="epocResult" aria-live="polite"></div>
+  </div>
+  <div class="card">
+    <h3>Cuestionario CAT (opcional)</h3>
+    <p class="small-note" style="margin:-.3rem 0 .8rem">8 preguntas, cada una 0-5. Puntuación 0-40.</p>
+    <div id="catContainer"></div>
+    <button class="btn secondary" onclick="calcCAT()">Calcular CAT</button>
+    <div id="catResult" aria-live="polite"></div>
+  </div>
+  <div class="card">
+    <h3>Pruebas complementarias en EPOC</h3>
+    <details open><summary>Alfa-1 antitripsina (AAT)</summary><div class="content">
+      <p><strong>Medir una vez</strong> en todo paciente con diagnóstico de EPOC si no consta ya (analítica).</p>
+      <p>Insistir si: inicio precoz, enfisema de predominio basal, poca exposición al tabaco, bronquiectasias sin causa, hepatopatía o paniculitis inexplicadas, o antecedentes familiares.</p>
+      <p>Si el nivel es bajo según el rango del laboratorio: pedir fenotipo/genotipo y derivar a neumología.</p></div></details>
+    <details open><summary>Cultivo de esputo</summary><div class="content">
+      <p><strong>Estable:</strong> en agudizadores frecuentes con criterios de bronquitis crónica, para descartar infección bronquial crónica.</p>
+      <p><strong>Agudización:</strong> considerar si es grave, hay fracaso terapéutico o esputo purulento con riesgo de Pseudomonas (según protocolo local). Tomar la muestra antes de iniciar o cambiar el antibiótico.</p></div></details>
+    <p class="small-note">Complementan a la espirometría; eosinófilos en sangre y radiografía de tórax se piden en la misma valoración inicial.</p>
+  </div>
+  <div class="card">
+    <h3>Algoritmo terapéutico resumido</h3>
+    <details><summary>Tratamiento inicial</summary><div class="content">
+      <p><strong>Grupo A</strong> (mMRC 0-1, CAT &lt; 10, sin exacerbaciones): un broncodilatador (preferible de acción larga, en mantenimiento).</p>
+      <p><strong>Grupo B</strong> (mMRC ≥ 2 o CAT ≥ 10, sin exacerbaciones): LABA + LAMA.</p>
+      <p><strong>Grupo E</strong> (exacerbaciones): LABA + LAMA. Añadir ICS si eosinófilos ≥ 300/µL o exacerbaciones repetidas.</p></div></details>
+    <details><summary>Escalada y retirada de ICS</summary><div class="content">
+      <p>Considerar triple terapia (LABA/LAMA/ICS) si:</p>
+      <ul style="padding-left:1rem"><li>Exacerbaciones persistentes con eosinófilos ≥ 300/µL.</li><li>Exacerbaciones repetidas con eosinófilos ≥ 100/µL.</li></ul>
+      <p>Retirada de ICS si: neumonía recurrente, sin eosinofilia, o falta de beneficio tras 1 año.</p></div></details>
+    <details><summary>Seguimiento</summary><div class="content">
+      <p>Revisar en cada visita: técnica inhalatoria, adherencia, exacerbaciones, disnea y espirometría anual si procede. Considerar RADAR control (GesEPOC) y "actividad de enfermedad" (GOLD).</p></div></details>
+  </div>
+</section>
+
+<section id="asma">
+  <h2><svg class="ic"><use href="#i-wind"/></svg>Asma · Control y escalada</h2>
+  <div class="card">
+    <h3>Etiología y diagnóstico</h3>
+    <details><summary>Etiología y desencadenantes</summary><div class="content">
+      <p>Interacción genética y ambiente: atopia, alérgenos (ácaros, pólenes, epitelios, hongos), exposición laboral, infecciones virales, obesidad, rinitis y rinosinusitis, y <strong>tabaco</strong>.</p></div></details>
+    <details><summary>Diagnóstico</summary><div class="content">
+      <p><strong>Clínica:</strong> sibilancias, disnea, tos y opresión torácica variables en el tiempo e intensidad, con predominio nocturno o desencadenados.</p>
+      <p><strong>Objetivo:</strong> limitación variable al flujo aéreo: reversibilidad tras broncodilatador (aumento de FEV1 ≥ 12 % y ≥ 200 ml), variabilidad del PEF, o prueba de provocación. Una espirometría normal no excluye asma. El FeNO y los eosinófilos orientan a inflamación tipo 2.</p></div></details>
+    <details><summary>Papel del tabaco</summary><div class="content">
+      <p>En asmáticos fumadores el control es peor, hay más exacerbaciones y menor respuesta a los corticoides inhalados. Es obligado ofrecer deshabituación. Si hay obstrucción persistente y tabaquismo importante, valorar superposición asma-EPOC.</p></div></details>
+  </div>
+  <div class="card">
+    <h3>Cuestionario ACT (Asthma Control Test)</h3>
+    <p class="small-note" style="margin:-.3rem 0 .8rem">5 preguntas, cada una de 1 a 5. Puntuación total 5-25.</p>
+    <div id="actContainer"></div>
+    <button class="btn" onclick="calcACT()">Calcular ACT</button>
+    <div id="actResult" aria-live="polite"></div>
+  </div>
+  <div class="card">
+    <h3>Evaluación rápida</h3>
+    <div class="grid2">
+      <div class="field"><label for="asmaEdad">Edad (años)</label><input type="number" id="asmaEdad" placeholder="Ej. 34" min="0" inputmode="numeric"></div>
+      <div class="field"><label for="asmaExac">Exacerbaciones último año</label>
+        <select id="asmaExac"><option value="0">0</option><option value="1">1</option><option value="2">≥ 2</option></select></div>
+    </div>
+    <div class="field"><label for="saba">Uso de SABA (rescate) por semana</label>
+      <select id="saba"><option value="0">Ninguno o casi nunca</option><option value="1">≤ 2 veces/semana</option><option value="2">&gt; 2 veces/semana</option><option value="3">Diario o casi diario</option></select></div>
+    <div class="field"><label for="asmaTto">Tratamiento de mantenimiento actual</label>
+      <select id="asmaTto"><option value="0">Ninguno o solo SABA</option><option value="1">ICS-formoterol a demanda o ICS dosis baja (paso 1-2)</option><option value="2">ICS-formoterol/ICS-LABA dosis baja mantenida (paso 3)</option><option value="3">ICS-LABA dosis media (paso 4)</option><option value="4">ICS-LABA dosis alta ± LAMA u otros (paso 5)</option></select></div>
+    <p class="small-note">Si calculas antes el ACT (arriba), se usará en la valoración.</p>
+    <button class="btn" onclick="evalAsma()">Obtener sugerencia</button>
+    <div id="asmaResult" aria-live="polite"></div>
+  </div>
+  <div class="card">
+    <h3>Algoritmo terapéutico resumido</h3>
+    <details><summary>Paso inicial y escalada</summary><div class="content">
+      <p><strong>Base:</strong> ICS-formoterol (MART) en mayores de 12 años.</p>
+      <p><strong>Paso 1-2:</strong> ICS-formoterol a demanda o dosis baja mantenida.</p>
+      <p><strong>Paso 3:</strong> ICS-formoterol dosis baja mantenida + rescate.</p>
+      <p><strong>Paso 4:</strong> ICS-formoterol dosis media (MART).</p>
+      <p><strong>Paso 5:</strong> añadir LAMA y derivar a neumología/alergología para fenotipar y valorar biológicos.</p>
+      <p class="small-note">Numeración GINA (5 pasos); GEMA usa 6 escalones.</p></div></details>
+    <details><summary>Remisión clínica (GEMA 5.5)</summary><div class="content">
+      <p>Objetivo: sin síntomas, función pulmonar normal, sin exacerbaciones y sin rescate durante ≥ 12 meses.</p></div></details>
+    <details><summary>Ensayo terapéutico con ICS</summary><div class="content">
+      <p>Si espirometría no concluyente y sospecha alta: 4-6 semanas con ICS a dosis media-baja y reevaluar. Si mejoría significativa, apoyar diagnóstico de asma.</p></div></details>
+  </div>
+</section>
+<!-- ================= MEDICAMENTOS ================= -->
+<section id="medicamentos">
+  <h2><svg class="ic"><use href="#i-pill"/></svg>Vademécum rápido · EPOC y Asma</h2>
+  <p class="small-note">Principios activos y nombres comerciales comercializados en España. Los precios (PVP orientativo 2026) se muestran en la columna derecha. Consultar ficha técnica para dosis y ajustes.</p>
+
+  <div class="card">
+    <h3><svg class="ic" style="color:var(--copd)"><use href="#i-lungs"/></svg>EPOC · Broncodilatadores y combinaciones</h3>
+
+    <h4>LAMA (monoterapia)</h4>
+    <table>
+      <tr><th>Principio activo</th><th>Nombres comerciales</th><th>Dispositivo</th><th>PVP aprox.</th></tr>
+      <tr><td class="gen-name">Tiotropio</td><td class="brand-name">Spiriva Respimat, Braltus, Tiotropio Mylan</td><td><span class="device-tag">HandiHaler</span><span class="device-tag">Respimat</span></td><td class="price">39,25 €</td></tr>
+      <tr><td class="gen-name">Aclidinio</td><td class="brand-name">Eklira Genuair, Bretaris Genuair</td><td><span class="device-tag">Genuair</span></td><td class="price">~34 €</td></tr>
+      <tr><td class="gen-name">Glicopirronio</td><td class="brand-name">Seebri Breezhaler, Enurev, Tovanor</td><td><span class="device-tag">Breezhaler</span></td><td class="price">~32 €</td></tr>
+      <tr><td class="gen-name">Umeclidinio</td><td class="brand-name">Incruse Ellipta, Rolufta Ellipta</td><td><span class="device-tag">Ellipta</span></td><td class="price">~33 €</td></tr>
+    </table>
+
+    <h4>LABA (monoterapia)</h4>
+    <table>
+      <tr><th>Principio activo</th><th>Nombres comerciales</th><th>Dispositivo</th><th>PVP aprox.</th></tr>
+      <tr><td class="gen-name">Indacaterol</td><td class="brand-name">Onbrez Breezhaler, Hirobriz, Oslif</td><td><span class="device-tag">Breezhaler</span></td><td class="price">~33 €</td></tr>
+      <tr><td class="gen-name">Olodaterol</td><td class="brand-name">Striverdi Respimat</td><td><span class="device-tag">Respimat</span></td><td class="price">~32 €</td></tr>
+      <tr><td class="gen-name">Salmeterol</td><td class="brand-name">Serevent, Beglan, Betamican, Inaspir</td><td><span class="device-tag">Accuhaler</span><span class="device-tag">MDI</span></td><td class="price">~29 €</td></tr>
+      <tr><td class="gen-name">Formoterol</td><td class="brand-name">Oxis Turbuhaler, Foradil Aerolizer, Formatris Novolizer</td><td><span class="device-tag">Turbuhaler</span><span class="device-tag">Aerolizer</span></td><td class="price">~27 €</td></tr>
+    </table>
+
+    <h4>LABA + LAMA (doble terapia)</h4>
+    <table>
+      <tr><th>Combinación</th><th>Nombres comerciales</th><th>Dispositivo</th><th>PVP aprox.</th></tr>
+      <tr><td class="gen-name">Tiotropio/Olodaterol</td><td class="brand-name">Spiolto Respimat, Yanimo Respimat</td><td><span class="device-tag">Respimat</span></td><td class="price">70,25 €<br><span style="font-weight:400;font-size:.68rem;color:var(--muted)">recambio 62,44 €</span></td></tr>
+      <tr><td class="gen-name">Aclidinio/Formoterol</td><td class="brand-name">Duaklir Genuair, Brimica Genuair</td><td><span class="device-tag">Genuair</span></td><td class="price">~48 €</td></tr>
+      <tr><td class="gen-name">Glicopirronio/Indacaterol</td><td class="brand-name">Ultibro Breezhaler, Ulunar, Xoterna</td><td><span class="device-tag">Breezhaler</span></td><td class="price">~48 €</td></tr>
+      <tr><td class="gen-name">Umeclidinio/Vilanterol</td><td class="brand-name">Anoro Ellipta</td><td><span class="device-tag">Ellipta</span></td><td class="price">~48 €</td></tr>
+    </table>
+
+    <h4>Triple terapia (LABA + LAMA + ICS)</h4>
+    <table>
+      <tr><th>Combinación</th><th>Nombres comerciales</th><th>Dispositivo</th><th>PVP aprox.</th></tr>
+      <tr><td class="gen-name">Beclometasona/Formoterol/Glicopirronio</td><td class="brand-name">Trimbow</td><td><span class="device-tag">MDI</span></td><td class="price">46,50 €</td></tr>
+      <tr><td class="gen-name">Fluticasona furoato/Umeclidinio/Vilanterol</td><td class="brand-name">Trelegy Ellipta</td><td><span class="device-tag">Ellipta</span></td><td class="price">72,59 €</td></tr>
+    </table>
+    <p class="small-note">Fuente: GesEPOC 2025 / GOLD 2026. <span class="badge euro">PVP orientativo 2026</span> <span class="badge gold">Verificar financiación autonómica y visados</span></p>
+  </div>
+
+  <div class="card">
+    <h3><svg class="ic" style="color:var(--asthma)"><use href="#i-wind"/></svg>Asma · Tratamiento de fondo y rescate</h3>
+
+    <h4>ICS + LABA (base del tratamiento)</h4>
+    <table>
+      <tr><th>Combinación</th><th>Nombres comerciales</th><th>Dispositivo</th><th>PVP aprox.</th></tr>
+      <tr><td class="gen-name">Budesonida/Formoterol</td><td class="brand-name">Symbicort, DuoResp Spiromax, Rilast, Bufomix Easyhaler, Gibiter</td><td><span class="device-tag">Turbuhaler</span><span class="device-tag">Spiromax</span><span class="device-tag">Easyhaler</span></td><td class="price">39,56 €<br><span style="font-weight:400;font-size:.68rem;color:var(--muted)">(120 dosis 160/4,5)</span></td></tr>
+      <tr><td class="gen-name">Beclometasona/Formoterol</td><td class="brand-name">Foster, Formodual, Foster Nexthaler, Formodual Nexthaler</td><td><span class="device-tag">MDI</span><span class="device-tag">Nexthaler</span></td><td class="price">~40 €</td></tr>
+      <tr><td class="gen-name">Fluticasona/Salmeterol</td><td class="brand-name">Seretide, Airflusal</td><td><span class="device-tag">Accuhaler</span><span class="device-tag">MDI</span></td><td class="price">~42 €</td></tr>
+      <tr><td class="gen-name">Fluticasona furoato/Vilanterol</td><td class="brand-name">Relvar Ellipta</td><td><span class="device-tag">Ellipta</span></td><td class="price">~47 €</td></tr>
+    </table>
+    <p class="small-note">Budesonida/Formoterol es el inhalador preferente para la pauta MART (mantenimiento + rescate) según GEMA 5.5 y GINA 2026. <span class="badge asma">MART</span></p>
+
+    <h4>ICS en monoterapia</h4>
+    <table>
+      <tr><th>Principio activo</th><th>Nombres comerciales</th><th>Dispositivo</th><th>PVP aprox.</th></tr>
+      <tr><td class="gen-name">Budesonida</td><td class="brand-name">Pulmicort</td><td><span class="device-tag">MDI</span></td><td class="price">~15 €</td></tr>
+      <tr><td class="gen-name">Beclometasona</td><td class="brand-name">Qvar, Clenil Modulite</td><td><span class="device-tag">MDI</span></td><td class="price">~12 €</td></tr>
+      <tr><td class="gen-name">Fluticasona</td><td class="brand-name">Flixotide</td><td><span class="device-tag">MDI</span></td><td class="price">~13 €</td></tr>
+      <tr><td class="gen-name">Ciclesonida</td><td class="brand-name">Alvesco</td><td><span class="device-tag">MDI</span></td><td class="price">~23 €</td></tr>
+    </table>
+
+    <h4>SABA (rescate)</h4>
+    <table>
+      <tr><th>Principio activo</th><th>Nombres comerciales</th><th>Dispositivo</th><th>PVP aprox.</th></tr>
+      <tr><td class="gen-name">Salbutamol</td><td class="brand-name">Ventolin, Salamol, Airomir, Buto-Asma</td><td><span class="device-tag">MDI</span></td><td class="price">~4-5 €</td></tr>
+      <tr><td class="gen-name">Terbutalina</td><td class="brand-name">Terbasmin Turbuhaler</td><td><span class="device-tag">Turbuhaler</span></td><td class="price">~5 €</td></tr>
+    </table>
+
+    <h4>Triple terapia en asma grave (ICS + LABA + LAMA)</h4>
+    <table>
+      <tr><th>Combinación</th><th>Nombres comerciales</th><th>Dispositivo</th><th>PVP aprox.</th></tr>
+      <tr><td class="gen-name">Beclometasona/Formoterol/Glicopirronio</td><td class="brand-name">Trimbow</td><td><span class="device-tag">MDI</span></td><td class="price">46,50 €</td></tr>
+      <tr><td class="gen-name">Mometasona/Indacaterol/Glicopirronio</td><td class="brand-name">Enerzair Breezhaler, Zimbus</td><td><span class="device-tag">Breezhaler</span></td><td class="price">~62 €</td></tr>
+    </table>
+
+    <h4>Otros: antileucotrienos y biológicos</h4>
+    <table>
+      <tr><th>Fármaco</th><th>Nombres comerciales</th><th>Indicación principal</th><th>PVP aprox.</th></tr>
+      <tr><td class="gen-name">Montelukast</td><td class="brand-name">Singulair, Montelukast, Pluralais, Monkasta</td><td>Asma (mantenimiento)</td><td class="price">~10 €</td></tr>
+      <tr><td class="gen-name">Omalizumab</td><td class="brand-name">Xolair</td><td>Asma grave alérgica (anti-IgE)</td><td class="price">Hospitalario</td></tr>
+      <tr><td class="gen-name">Mepolizumab</td><td class="brand-name">Nucala</td><td>Asma grave eosinofílica (anti-IL-5)</td><td class="price">Hospitalario</td></tr>
+      <tr><td class="gen-name">Benralizumab</td><td class="brand-name">Fasenra</td><td>Asma grave eosinofílica (anti-IL-5R)</td><td class="price">Hospitalario</td></tr>
+      <tr><td class="gen-name">Dupilumab</td><td class="brand-name">Dupixent</td><td>Asma grave T2 (anti-IL-4/IL-13)</td><td class="price">Hospitalario</td></tr>
+      <tr><td class="gen-name">Tezepelumab</td><td class="brand-name">Tezspire</td><td>Asma grave (anti-TSLP)</td><td class="price">Hospitalario</td></tr>
+    </table>
+    <p class="small-note">Los biológicos requieren derivación a Neumología y cumplimiento de criterios de asma grave. Dispensación hospitalaria. Fuente: GEMA 5.5 / GINA 2026.</p>
+  </div>
+
+  <div class="card">
+    <h3>Notas prácticas</h3>
+    <ul style="font-size:.88rem; padding-left:1rem;">
+      <li><strong>Equivalencias:</strong> Muchos principios activos tienen varios nombres comerciales según el laboratorio. La elección depende de la disponibilidad y el dispositivo más adecuado para el paciente.</li>
+      <li><strong>Dispositivo:</strong> El nombre comercial suele ir ligado a un dispositivo concreto (Ellipta, Breezhaler, Genuair, Respimat...). La técnica de inhalación varía entre ellos.</li>
+      <li><strong>Financiación:</strong> No todas las presentaciones están financiadas en todas las comunidades autónomas. Verificar en la ficha técnica o el visor autonómico.</li>
+      <li><strong>Precios:</strong> PVP orientativos con IVA. El coste real para el SNS es inferior tras aplicar deducciones. Ver pestaña <strong>Costes</strong> para detalles.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= COSTES ================= -->
+<section id="costes">
+  <h2><svg class="ic"><use href="#i-euro"/></svg>Financiación y coste aproximado 2026</h2>
+  <p class="small-note">Precios PVP orientativos con IVA. El coste final para el paciente depende de su aportación y de la política autonómica.</p>
+
+  <div class="card">
+    <h3>Modelo de financiación</h3>
+    <ul style="font-size:.9rem; padding-left:1rem;">
+      <li><strong>Centralizada en el SNS</strong>: el Ministerio de Sanidad decide qué fármacos son financiables y fija el PVP de referencia.</li>
+      <li><strong>Aportación reducida</strong>: la mayoría de inhaladores para EPOC y asma se dispensan con receta médica y tienen copago reducido o exento según renta y colectivo.</li>
+      <li><strong>Variaciones autonómicas</strong>: cada CCAA aplica sus propios visados, restricciones de prescripción y criterios de dispensación.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>PVP orientativo 2026 · EPOC</h3>
+    <table>
+      <tr><th>Producto</th><th>Presentación</th><th>PVP aprox.</th></tr>
+      <tr><td>Spiriva Respimat (tiotropio)</td><td>Inhalador + cartucho (30 dosis)</td><td class="eur">39,25 €</td></tr>
+      <tr><td>Spiriva Respimat · recambio</td><td>Cartucho (30 dosis)</td><td class="eur">39,25 €</td></tr>
+      <tr><td>Spiolto Respimat (tiotropio/olodaterol)</td><td>Inhalador + cartucho (30 dosis)</td><td class="eur">70,25 €</td></tr>
+      <tr><td>Spiolto Respimat · recambio</td><td>Cartucho (30 dosis)</td><td class="eur">62,44 €</td></tr>
+      <tr><td>Trelegy Ellipta (triple terapia)</td><td>Inhalador 30 dosis</td><td class="eur">72,59 €</td></tr>
+      <tr><td>Trimbow (triple terapia)</td><td>Inhalador 120 inh. (88/5/9)</td><td class="eur">46,50 €</td></tr>
+      <tr><td>Anoro Ellipta (umeclidinio/vilanterol)</td><td>Inhalador 30 dosis</td><td class="eur">~48 €</td></tr>
+      <tr><td>Ultibro Breezhaler</td><td>Inhalador 30 dosis</td><td class="eur">~48 €</td></tr>
+      <tr><td>Eklira Genuair</td><td>Inhalador 60 dosis</td><td class="eur">~34 €</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>PVP orientativo 2026 · Asma</h3>
+    <table>
+      <tr><th>Producto</th><th>Presentación</th><th>PVP aprox.</th></tr>
+      <tr><td>Symbicort Turbuhaler (160/4,5)</td><td>120 dosis</td><td class="eur">39,56 €</td></tr>
+      <tr><td>DuoResp Spiromax (160/4,5)</td><td>120 dosis</td><td class="eur">~38 €</td></tr>
+      <tr><td>Foster Nexthaler (100/6)</td><td>120 dosis</td><td class="eur">~40 €</td></tr>
+      <tr><td>Seretide Accuhaler (500/50)</td><td>60 dosis</td><td class="eur">~42 €</td></tr>
+      <tr><td>Relvar Ellipta (92/22)</td><td>30 dosis</td><td class="eur">~47 €</td></tr>
+      <tr><td>Ventolin (salbutamol)</td><td>Inhalador 200 dosis</td><td class="eur">~4-5 €</td></tr>
+      <tr><td>Terbasmin Turbuhaler</td><td>Inhalador 200 dosis</td><td class="eur">~5 €</td></tr>
+      <tr><td>Montelukast</td><td>28 comprimidos</td><td class="eur">~10 €</td></tr>
+    </table>
+    <p class="small-note">Los precios son orientativos y pueden variar según revisiones anuales de precios de referencia del Ministerio.</p>
+  </div>
+
+  <div class="card">
+    <h3><svg class="ic" style="color:var(--warn)"><use href="#i-alert"/></svg>Financiación por CCAA · puntos clave</h3>
+    <div>
+      <div class="ccaa-item"><b>Triple terapia EPOC</b>: algunas CCAA (p. ej. Andalucía, Cataluña) aplican visado de inspección o restricciones administrativas pese al respaldo de GesEPOC/GOLD. Verificar en el sistema de receta electrónica antes de prescribir.</div>
+      <div class="ccaa-item"><b>Cámaras espaciadoras</b>: su financiación es muy variable. Gratuitas o subvencionadas en algunas áreas (p. ej. ciertas zonas de Castilla y León, País Vasco), no financiadas en otras. Consultar el catálogo autonómico.</div>
+      <div class="ccaa-item"><b>Respimat recargable</b>: varias CCAA (p. ej. Madrid, Valencia) han emitido instrucciones específicas para prescribir correctamente el inhalador y los cartuchos de recambio, evitando problemas de dispensación.</div>
+      <div class="ccaa-item"><b>Biológicos en asma grave</b>: dispensación hospitalaria. La financiación es estatal, pero la prescripción y seguimiento se realizan en consulta especializada de Neumología o Alergología.</div>
+      <div class="ccaa-item"><b>Visados autonómicos</b>: consultar siempre el sistema de receta electrónica de tu CCAA (Sergas, CatSalut, Sacyl, Osakidetza, SERMAS, SAS...) para conocer si el fármaco requiere visado o tiene restricciones de prescripción.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Notas prácticas para la consulta</h3>
+    <ul style="font-size:.88rem; padding-left:1rem;">
+      <li><strong>Aportación reducida</strong>: recordar al paciente que estos fármacos suelen tener copago reducido, lo que favorece la adherencia.</li>
+      <li><strong>Verificar visado</strong>: antes de prescribir triple terapia (Trelegy, Trimbow) o Respimat, comprobar en la receta electrónica si requiere visado de inspección.</li>
+      <li><strong>Precio vs. coste-efectividad</strong>: conocer el coste aproximado ayuda a optimizar la prescripción cuando hay varias alternativas financiadas.</li>
+      <li><strong>Precios en revisión</strong>: el Ministerio actualiza periódicamente los precios de referencia. Los valores aquí mostrados son orientativos a 2026 y pueden variar.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="espiro">
+  <h2><svg class="ic"><use href="#i-activity"/></svg>Espirometría · Módulo de Enfermería</h2>
+  <div class="card">
+    <h3>Curvas de referencia · Flujo-volumen</h3>
+    <p class="small-note" style="margin:-.3rem 0 0">Esquemas ilustrativos. Espiración hacia arriba, inspiración hacia abajo. Línea discontinua: curva de referencia normal.</p>
+    <div class="svg-grid" id="fvGrid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))"></div>
+  </div>
+  <div class="card">
+    <h3>Curvas de referencia · Volumen-tiempo</h3>
+    <p class="small-note" style="margin:-.3rem 0 0">Valores ilustrativos. Punto: FEV1 al primer segundo.</p>
+    <div class="svg-grid" id="vtGrid"></div>
+  </div>
+  <div class="card">
+    <h3>Criterios de aceptabilidad · ejemplos gráficos</h3>
+    <p class="small-note" style="margin:-.3rem 0 0">Maniobras NO aceptables que obligan a repetir la prueba.</p>
+    <div class="svg-grid" id="badGrid"></div>
+  </div>
+  <div class="card">
+    <h3>Maniobra en movimiento</h3>
+    <p class="small-note" style="margin:-.3rem 0 .7rem">Paso a paso con el paciente sentado: pulsa ◀ ▶ o toca la barra para saltar de paso. El gráfico de la derecha se dibuja en directo.</p>
+    <div id="coachSpiro"></div>
+  </div>
+  <div class="card">
+    <h3>Equipo (esquema)</h3>
+    <div style="max-width:420px;margin:.6rem auto 0"><figure class="svg-fig">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Esquema de espirómetro con sensor de flujo, cable y pantalla">
+          <rect class="f-bg" x="0" y="0" width="300" height="190"/>
+          <!-- monitor -->
+          <rect x="150" y="14" width="136" height="98" rx="8" fill="#16323d" filter="url(#shd)"/>
+          <rect x="158" y="22" width="120" height="82" rx="4" fill="#f4f9fb"/>
+          <path d="M170 94h96M170 94V30" stroke="#9fb3ba" stroke-width="1"/>
+          <path d="M170 94c3-30 6-52 11-58 22 14 54 36 80 58" class="c-main" style="stroke-width:2"/>
+          <path d="M170 94c3-30 6-52 11-58 22 14 54 36 80 58 -4 18-28 20-40 20" fill="none"/>
+          <path d="M261 94c-6 14-28 16-45 16-24 0-40-8-46-16" fill="none" stroke="#9fb3ba" stroke-width="1.600" stroke-linecap="round"/>
+          <text x="236" y="34" class="t-brand" style="font-size:7px">FEV1 3,2 L</text><text x="236" y="43" class="tk" style="font-size:7px">FVC 4,1 L</text>
+          <rect x="196" y="112" width="44" height="10" fill="#2a4a58"/><rect x="178" y="122" width="80" height="6" rx="3" fill="#2a4a58"/>
+          <!-- sensor -->
+          <rect x="22" y="130" width="34" height="14" rx="6" fill="url(#gWhite)" stroke="#8da1ac"/>
+          <rect x="52" y="122" width="62" height="30" rx="9" fill="url(#gBody)" filter="url(#shd)"/>
+          <path d="M66 128v18M74 128v18M82 128v18M90 128v18" stroke="#9fd6e4" stroke-width="1.400" opacity=".7"/>
+          <rect x="112" y="130" width="12" height="14" rx="3" fill="#16323d"/>
+          <path d="M124 137c30 0 30 40 60 40s30-70 -10-70" fill="none" stroke="#16323d" stroke-width="2.200" stroke-linecap="round" display="none"/>
+          <path d="M124 137c24 0 28 10 40 10" stroke="#16323d" stroke-width="2.200" fill="none" stroke-linecap="round"/>
+          <path d="M164 147c0-20 18-22 32-26" stroke="#16323d" stroke-width="2.200" fill="none" stroke-linecap="round"/>
+          <g class="lead-line"><path d="M40 144V154"/></g>
+          <text class="tkb" x="8" y="166">Boquilla desechable</text>
+          <text class="tkb" x="52" y="106">Sensor de flujo</text><text class="tk" x="52" y="116" style="font-size:7px">(neumotacógrafo / turbina)</text>
+          <text class="tk" x="22" y="184">Calibrar con jeringa de 3 L cada día de uso.</text>
+        </svg>
+        <figcaption>Espirómetro<span class="sub">Sensor + cable + pantalla con curva en tiempo real</span></figcaption>
+      </figure></div>
+  </div>
+  <div class="card">
+    <h3>Preparación del paciente</h3>
+    <ul class="checklist" id="prepList">
+      <li><input type="checkbox"><span>Evitar broncodilatadores según tiempo recomendado (SABA 4-6 h, LABA 12 h).</span></li>
+      <li><input type="checkbox"><span>No fumar en las horas previas.</span></li>
+      <li><input type="checkbox"><span>Explicar la maniobra con instrucciones claras y enérgicas.</span></li>
+      <li><input type="checkbox"><span>Paciente sentado, espalda recta, pies en el suelo, sin cruzar piernas.</span></li>
+      <li><input type="checkbox"><span>Pinza nasal colocada (si procede) y boquilla preparada.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Ejecución de la maniobra</h3>
+    <div class="step"><span class="step-num">1</span><strong>Inspiración máxima</strong> hasta capacidad pulmonar total.</div>
+    <div class="step"><span class="step-num">2</span><strong>Sellado de la boquilla</strong>: morder suavemente y sellar labios sin fugas.</div>
+    <div class="step"><span class="step-num">3</span><strong>Espiración forzada</strong>: orden enérgica y ánimo insistente durante al menos 6 segundos.</div>
+    <div class="step"><span class="step-num">4</span>Realizar un <strong>mínimo de 3 maniobras aceptables</strong> (máximo 8).</div>
+    <div class="step"><span class="step-num">5</span>Repetir tras broncodilatador si está indicado (esperar 15 min con SABA).</div>
+  </div>
+
+  <div class="card">
+    <h3>Criterios de aceptabilidad (calidad)</h3>
+    <ul class="checklist" id="calidadList">
+      <li><input type="checkbox"><span><strong>Inicio:</strong> sin vacilaciones ni tos en el primer segundo.</span></li>
+      <li><input type="checkbox"><span><strong>Finalización:</strong> curva volumen-tiempo asintótica o el paciente no puede seguir.</span></li>
+      <li><input type="checkbox"><span><strong>Sin artefactos:</strong> sin fugas, cierre de glotis ni obstrucción por lengua.</span></li>
+      <li><input type="checkbox"><span><strong>Repetibilidad:</strong> dos mejores FEV1 y FVC con diferencia ≤ 150 ml.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Interpretación básica</h3>
+    <div class="field">
+      <label for="spiroRatio">FEV1/FVC post-BD</label>
+      <input type="number" id="spiroRatio" placeholder="Ej. 0.58" step="0.01" min="0" max="1">
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="fev1pre">FEV1 pre-BD (ml)</label>
+        <input type="number" id="fev1pre" placeholder="Ej. 1800" min="0">
+      </div>
+      <div class="field">
+        <label for="fev1post">FEV1 post-BD (ml)</label>
+        <input type="number" id="fev1post" placeholder="Ej. 2100" min="0">
+      </div>
+    </div>
+    <button class="btn" onclick="interpSpiro()">Interpretar</button>
+    <div id="spiroResult"></div>
+  </div>
+
+  <div class="card">
+    <h3>Criterios de derivación a Neumología</h3>
+    <ul class="checklist" id="derivSpiro">
+      <li><input type="checkbox"><span>Imposibilidad de obtener espirometría de calidad en paciente con sospecha de EPOC.</span></li>
+      <li><input type="checkbox"><span>Dudas diagnósticas tras la prueba.</span></li>
+      <li><input type="checkbox"><span>Descenso acelerado de FEV1 (> 100 ml/año).</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="inhaladores">
+  <h2><svg class="ic"><use href="#i-inhaler"/></svg>Terapia inhalada · Módulo de Enfermería</h2>
+  <p class="lead">Verificar la técnica en cada visita es un acto asistencial de primer orden.</p>
+  <div class="card">
+    <h3>Tipos de dispositivos (esquemas)</h3>
+    <p class="small-note" style="margin:-.3rem 0 0">Dibujos orientativos, no reproducen fielmente el dispositivo comercial.</p>
+    <div class="device-grid">
+      <div class="device-card"><svg viewBox="0 0 120 120" role="img" aria-label="Inhalador presurizado" filter="url(#shd)">
+        <rect x="47" y="8" width="24" height="62" rx="6" fill="url(#gCan)" stroke="#8da1ac" stroke-width=".8"/>
+        <rect x="47" y="24" width="24" height="16" fill="#0f6b80"/><rect x="51" y="12" width="16" height="3" rx="1.500" fill="#8da1ac"/>
+        <path d="M41 58h36v30h27a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H47a6 6 0 0 1-6-6z" fill="url(#gBody)"/>
+        <path d="M104 88v16" stroke="#0b3b4a" stroke-width="2"/><circle cx="112" cy="96" r="1.500" fill="#46b5cf"/><circle cx="116" cy="92" r="1.200" fill="#46b5cf"/><circle cx="116" cy="100" r="1.200" fill="#46b5cf"/></svg>
+        <div class="dname">IPDM / cartucho</div><div class="dbrands">Ventolin · Foster · Trimbow</div></div>
+      <div class="device-card"><svg viewBox="0 0 120 120" role="img" aria-label="Inhalador con cámara espaciadora" filter="url(#shd)">
+        <path d="M6 50h14v34a4 4 0 0 0 4 4h6v10H12a6 6 0 0 1-6-6z" fill="url(#gBody)"/><rect x="9" y="30" width="8" height="26" rx="3" fill="url(#gCan)"/>
+        <rect x="26" y="52" width="72" height="38" rx="19" fill="url(#gClear)" stroke="#0f6b80" stroke-width="1.600"/>
+        <line x1="40" y1="54" x2="40" y2="88" stroke="#0f6b80" stroke-width="1.600" opacity=".6"/>
+        <rect x="98" y="62" width="14" height="18" rx="5" fill="url(#gBody)"/>
+        <g fill="#0f6b80" opacity=".55"><circle cx="52" cy="66" r="2"/><circle cx="62" cy="76" r="2.500"/><circle cx="72" cy="64" r="1.800"/><circle cx="80" cy="74" r="2.200"/><circle cx="58" cy="82" r="1.600"/></g></svg>
+        <div class="dname">IPDM + cámara</div><div class="dbrands">Cualquier IPDM · mejora el depósito</div></div>
+      <div class="device-card"><svg viewBox="0 0 120 120" role="img" aria-label="Inhalador Turbuhaler" filter="url(#shd)">
+        <rect x="47" y="6" width="26" height="22" rx="7" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/>
+        <rect x="40" y="24" width="40" height="58" rx="11" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/>
+        <circle cx="60" cy="50" r="7" fill="#fff" stroke="#0f6b80" stroke-width="1.500"/><path d="M60 46v8M56 50h8" stroke="#0f6b80" stroke-width="1.200"/>
+        <rect x="37" y="80" width="46" height="28" rx="8" fill="url(#gBody)"/>
+        <g stroke="#9fd6e4" stroke-width="1.200" opacity=".7"><path d="M45 84v20M52 84v20M59 84v20M66 84v20M73 84v20"/></g></svg>
+        <div class="dname">Turbuhaler</div><div class="dbrands">Symbicort · Oxis · Terbasmin</div></div>
+      <div class="device-card"><svg viewBox="0 0 120 120" role="img" aria-label="Inhalador Accuhaler" filter="url(#shd)">
+        <circle cx="56" cy="62" r="40" fill="url(#gAcc)"/><circle cx="56" cy="62" r="29" fill="#efe9f8" opacity=".9"/>
+        <rect x="46" y="48" width="20" height="14" rx="3" fill="#fff" stroke="#5a3a96" stroke-width="1.200"/><text x="56" y="59" text-anchor="middle" font-size="9" font-weight="700" fill="#5a3a96" font-family="sans-serif">60</text>
+        <path d="M30 78a28 28 0 0 0 52 0" fill="none" stroke="#5a3a96" stroke-width="1.200" opacity=".5"/>
+        <rect x="84" y="56" width="30" height="16" rx="6" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/>
+        <rect x="14" y="86" width="22" height="9" rx="4" fill="#fff" stroke="#8da1ac" stroke-width=".8" transform="rotate(35 25 90)"/></svg>
+        <div class="dname">Accuhaler</div><div class="dbrands">Seretide · Serevent</div></div>
+      <div class="device-card"><svg viewBox="0 0 120 120" role="img" aria-label="Inhalador Ellipta" filter="url(#shd)">
+        <rect x="32" y="10" width="56" height="34" rx="10" fill="url(#gOrange)"/>
+        <rect x="32" y="36" width="56" height="74" rx="14" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/>
+        <rect x="44" y="52" width="32" height="18" rx="4" fill="#fff" stroke="#d9731a" stroke-width="1.200"/><text x="60" y="65" text-anchor="middle" font-size="11" font-weight="700" fill="#16323d" font-family="sans-serif">30</text>
+        <rect x="50" y="84" width="20" height="8" rx="4" fill="#cdd9df"/></svg>
+        <div class="dname">Ellipta</div><div class="dbrands">Relvar · Trelegy · Anoro</div></div>
+      <div class="device-card"><svg viewBox="0 0 120 120" role="img" aria-label="Inhalador Breezhaler" filter="url(#shd)">
+        <rect x="44" y="6" width="32" height="50" rx="10" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/>
+        <rect x="38" y="52" width="44" height="56" rx="12" fill="url(#gGrey)"/>
+        <rect x="50" y="62" width="20" height="34" rx="9" fill="url(#gClear)" stroke="#fff" stroke-width="1.200"/>
+        <rect x="54" y="68" width="12" height="22" rx="6" fill="url(#gOrange)"/>
+        <circle cx="34" cy="80" r="6" fill="#16323d"/><circle cx="86" cy="80" r="6" fill="#16323d"/></svg>
+        <div class="dname">Breezhaler</div><div class="dbrands">Ultibro · Onbrez · Seebri</div></div>
+      <div class="device-card"><svg viewBox="0 0 120 120" role="img" aria-label="Inhalador Genuair" filter="url(#shd)">
+        <rect x="30" y="8" width="60" height="30" rx="12" fill="url(#gBody)"/>
+        <rect x="26" y="30" width="68" height="80" rx="20" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/>
+        <circle cx="60" cy="58" r="13" fill="url(#gGreen)" stroke="#fff" stroke-width="2"/>
+        <rect x="46" y="82" width="28" height="12" rx="6" fill="#fff" stroke="#8da1ac" stroke-width="1"/><circle cx="53" cy="88" r="3" fill="#46c08a"/><rect x="59" y="85" width="11" height="6" rx="3" fill="#cdd9df"/></svg>
+        <div class="dname">Genuair</div><div class="dbrands">Eklira · Duaklir · Brimica</div></div>
+      <div class="device-card"><svg viewBox="0 0 120 120" role="img" aria-label="Inhalador Respimat" filter="url(#shd)">
+        <rect x="40" y="6" width="40" height="40" rx="14" fill="url(#gBody)"/>
+        <rect x="42" y="38" width="36" height="42" rx="8" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/>
+        <rect x="48" y="48" width="24" height="14" rx="3" fill="#fff" stroke="#0f6b80" stroke-width="1.200"/><rect x="48" y="48" width="16" height="14" rx="3" fill="#46c08a" opacity=".7"/>
+        <rect x="38" y="76" width="44" height="32" rx="12" fill="url(#gClear)" stroke="#0f6b80" stroke-width="1.400"/>
+        <path d="M48 96h24" stroke="#0f6b80" stroke-width="1.400" opacity=".5"/></svg>
+        <div class="dname">Respimat</div><div class="dbrands">Spiriva · Spiolto · Striverdi</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Técnica en movimiento</h3>
+    <p class="small-note" style="margin:-.3rem 0 .6rem">Elige el tipo de dispositivo. Ellipta, Turbuhaler, Genuair, Breezhaler, Accuhaler y Respimat siguen sus prospectos oficiales; el resto es un esquema general (consulta siempre la ficha de tu dispositivo).</p>
+    <div class="chips" id="coachChips"><button data-k="mdi">Presurizado (IPDM)</button><button data-k="spacer">IPDM + cámara</button><button data-k="dpi">DPI genérico</button><button data-k="ellipta">Ellipta</button><button data-k="turbuhaler">Turbuhaler</button><button data-k="genuair">Genuair</button><button data-k="breezhaler">Breezhaler</button><button data-k="accuhaler">Accuhaler</button><button data-k="mist">Respimat</button></div>
+    <div id="coachInh"></div>
+  </div>
+  <div class="card">
+    <h3>Inhalador presurizado (IPDM / cartucho)</h3>
+    <span class="badge epoc">Coordinación</span>
+    <div class="step"><span class="step-num">1</span>Agitar el dispositivo.</div>
+    <div class="step"><span class="step-num">2</span>Espirar completamente fuera del inhalador.</div>
+    <div class="step"><span class="step-num">3</span>Pulsar y <strong>inspirar lenta y profundamente</strong> (coordinación).</div>
+    <div class="step"><span class="step-num">4</span>Mantener apnea 10 segundos si es posible.</div>
+    <div class="step"><span class="step-num">5</span>Enjuagar boca si es corticoide.</div>
+    <p class="small-note">Recomendar <strong>cámara espaciadora</strong> para simplificar y mejorar el depósito pulmonar. Ejemplos: Ventolin, Foster, Trimbow.</p>
+  </div>
+
+  <div class="card">
+    <h3>Inhalador de polvo seco (DPI)</h3>
+    <span class="badge asma">Sin coordinación</span>
+    <div class="step"><span class="step-num">1</span>Cargar la dosis según el dispositivo.</div>
+    <div class="step"><span class="step-num">2</span>Espirar lejos del dispositivo.</div>
+    <div class="step"><span class="step-num">3</span><strong>Inspiración rápida y profunda</strong> (arrastra el fármaco).</div>
+    <div class="step"><span class="step-num">4</span>Mantener apnea.</div>
+    <div class="step"><span class="step-num">5</span>Enjuagar boca si es corticoide.</div>
+    <p class="small-note">No usar cámara. Requiere flujo inspiratorio mínimo. Ejemplos: Symbicort Turbuhaler, Ultibro Breezhaler, Anoro Ellipta.</p>
+  </div>
+
+  <div class="card">
+    <h3>Inhalador de niebla fina (IVS)</h3>
+    <span class="badge nurse">Alternativa</span>
+    <div class="step"><span class="step-num">1</span>Preparar el dispositivo.</div>
+    <div class="step"><span class="step-num">2</span>Espirar.</div>
+    <div class="step"><span class="step-num">3</span>Inspirar lenta y profundamente (nube más lenta y duradera).</div>
+    <div class="step"><span class="step-num">4</span>Mantener apnea.</div>
+    <p class="small-note">Facilita la coordinación en algunos pacientes. Ejemplos: Spiriva Respimat, Spiolto Respimat.</p>
+  </div>
+
+  <div class="card">
+    <h3>Checklist de errores frecuentes</h3>
+    <ul class="checklist" id="erroresList">
+      <li><input type="checkbox"><span>No agitar el dispositivo (IPDM).</span></li>
+      <li><input type="checkbox"><span>No vaciar los pulmones antes de inhalar.</span></li>
+      <li><input type="checkbox"><span>Inhalación demasiado rápida (IPDM) o demasiado lenta (DPI).</span></li>
+      <li><input type="checkbox"><span>No mantener apnea tras la inhalación.</span></li>
+      <li><input type="checkbox"><span>No enjuagar boca tras corticoide inhalado.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Criterios de derivación desde enfermería</h3>
+    <ul class="checklist" id="derivInhal">
+      <li><input type="checkbox"><span>Incapacidad persistente para técnica correcta pese a educación y cámara.</span></li>
+      <li><input type="checkbox"><span>Falta de adherencia confirmada no resuelta con intervención educativa.</span></li>
+      <li><input type="checkbox"><span>Necesidad de valorar cambio de dispositivo.</span></li>
+    </ul>
+  </div>
+</section>
+<!-- ================= DERIVAR ================= -->
+<section id="derivar">
+  <h2><svg class="ic"><use href="#i-send"/></svg>Criterios de derivación a Neumología</h2>
+
+  <div class="card">
+    <h3>EPOC</h3>
+    <ul class="checklist" id="derivEPOCList">
+      <li><input type="checkbox"><span>Diagnóstico dudoso o diferencial complejo.</span></li>
+      <li><input type="checkbox"><span>EPOC grave o muy grave, o moderada mal controlada.</span></li>
+      <li><input type="checkbox"><span>≥ 2 exacerbaciones en último año (o 1 moderada si se busca intensificar).</span></li>
+      <li><input type="checkbox"><span>Disnea desproporcionada o descenso acelerado de FEV1 (> 100 ml/año).</span></li>
+      <li><input type="checkbox"><span>Sospecha de déficit de alfa-1 antitripsina (edad < 40, enfisema basal).</span></li>
+      <li><input type="checkbox"><span>Necesidad de oxigenoterapia, ventilación no invasiva o valoración de trasplante.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Asma</h3>
+    <ul class="checklist" id="derivAsmaList">
+      <li><input type="checkbox"><span>Asma grave no controlada (criterios GEMA/GINA).</span></li>
+      <li><input type="checkbox"><span>Necesidad de valorar terapias biológicas.</span></li>
+      <li><input type="checkbox"><span>Diagnóstico dudoso o asma de difícil control.</span></li>
+      <li><input type="checkbox"><span>Exacerbaciones graves recurrentes.</span></li>
+      <li><input type="checkbox"><span>Sospecha de asma ocupacional o alergias complejas.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Resumen para interconsulta</h3>
+    <div class="field">
+      <label for="motivoDeriv">Motivo principal</label>
+      <input type="text" id="motivoDeriv" placeholder="Ej. EPOC moderada con 2 exacerbaciones">
+    </div>
+    <div class="field">
+      <label for="notasDeriv">Notas adicionales</label>
+      <textarea id="notasDeriv" rows="3" placeholder="Espirometría, tratamiento actual, exacerbaciones..."></textarea>
+    </div>
+    <button class="btn" onclick="generarResumen()">Generar resumen</button>
+    <div id="resumenDeriv"></div>
+  </div>
+</section>
+
+</main>
+<footer>RespiraAP · Herramienta de apoyo a la decisión · Uso profesional</footer>
+<script>
+/* ---------- Navegación ---------- */
+function goTab(tab){
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===tab));
+  document.querySelectorAll('nav button').forEach(b=>{
+    const on=b.dataset.tab===tab; b.setAttribute('aria-selected',on);
+    if(on) b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('nav button, .home-tile').forEach(el=>el.addEventListener('click',()=>el.dataset.tab&&goTab(el.dataset.tab)));
+/* Tablas responsive: etiquetas por celda */
+document.querySelectorAll('table').forEach(t=>{
+  const heads=[...t.querySelectorAll('th')].map(h=>h.textContent);
+  t.querySelectorAll('tr').forEach(r=>[...r.children].forEach((td,i)=>{ if(td.tagName==='TD'&&heads[i]) td.dataset.label=heads[i]; }));
+});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- Checklist interactivo ---------- */
+document.querySelectorAll('.checklist li').forEach(li => {
+  const cb = li.querySelector('input[type=checkbox]');
+  if (!cb) return;
+  cb.addEventListener('change', () => li.classList.toggle('done', cb.checked));
+});
+
+/* ---------- CAT (8 preguntas) ---------- */
+const catQuestions = [
+  "¿Con qué frecuencia tiene tos?",
+  "¿Con qué frecuencia tiene flema en el pecho?",
+  "¿Se siente con el pecho apretado?",
+  "¿Le falta el aire al subir una cuesta o escaleras?",
+  "¿Sus actividades en casa están limitadas por la respiración?",
+  "¿Se siente con confianza para salir de casa pese a su respiración?",
+  "¿Duerme bien?",
+  "¿Tiene mucha energía?"
+];
+const catContainer = document.getElementById('catContainer');
+catQuestions.forEach((q, i) => {
+  const div = document.createElement('div');
+  div.className = 'field';
+  div.innerHTML = `<label for="cat_${i}">${i+1}. ${q} (0 = nunca / siempre bien · 5 = siempre / muy mal)</label>
+    <select id="cat_${i}">
+      <option value="0">0</option><option value="1">1</option><option value="2">2</option>
+      <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+    </select>`;
+  catContainer.appendChild(div);
+});
+
+let lastCAT=null, lastACT=null;
+function calcCAT() {
+  let total = 0;
+  for (let i = 0; i < 8; i++) total += parseInt(document.getElementById('cat_'+i).value);
+  let msg, cls;
+  lastCAT = total;
+  if (total < 10) { msg = "Impacto bajo"; cls = 'success'; }
+  else if (total <= 20) { msg = "Impacto medio"; cls = 'warn'; }
+  else if (total <= 30) { msg = "Impacto alto"; cls = 'warn'; }
+  else { msg = "Impacto muy alto"; cls = 'danger'; }
+  document.getElementById('catResult').innerHTML =
+    `<div class="result ${cls}"><strong>CAT = ${total}</strong> · ${msg}</div>`;
+}
+
+/* ---------- Evaluación EPOC ---------- */
+function evalEPOC() {
+  const mmrc = parseInt(document.getElementById('mmrc').value);
+  const exac = parseInt(document.getElementById('exac').value);
+  const eos  = parseInt(document.getElementById('eos').value) || 0;
+  const ratio = parseFloat(document.getElementById('fevfvc').value) || 0;
+
+  let diag = '';
+  if (ratio && ratio < 0.70) diag = '<span class="badge epoc">Obstrucción confirmada · EPOC</span>';
+  else if (ratio >= 0.70) diag = '<span class="badge danger">Sin obstrucción · reconsiderar diagnóstico</span>';
+
+  let grupo;
+  const cat = lastCAT;
+  const sint = mmrc >= 2 || (cat !== null && cat >= 10);
+  if (exac >= 1) grupo = 'E';
+  else if (sint) grupo = 'B';
+  else grupo = 'A';
+
+  let tto, ejemplos;
+  if (grupo === 'A') {
+    tto = 'Un broncodilatador. GOLD admite de acción corta o larga; si hay síntomas, preferible de acción larga (LAMA o LABA) en pauta de mantenimiento, no solo a demanda.';
+    ejemplos = 'LAMA: Spiriva, Eklira, Incruse. LABA: Onbrez, Striverdi, Serevent.';
+  } else if (grupo === 'B') {
+    tto = 'LABA + LAMA.';
+    ejemplos = 'Spiolto, Anoro, Ultibro, Duaklir, Brimica.';
+  } else {
+    if (eos >= 300) {
+      tto = 'LABA + LAMA + ICS (eosinofilia ≥ 300/µL).';
+      ejemplos = 'Triple terapia: Trelegy Ellipta, Trimbow.';
+    } else {
+      tto = 'LABA + LAMA. Considerar ICS si exacerbaciones repetidas o eosinofilia ≥ 300.';
+      ejemplos = 'Doble: Spiolto, Anoro, Ultibro. Triple: Trelegy, Trimbow.';
+    }
+  }
+
+  let alertaICS = eos >= 300
+    ? '<div class="alert-critical">Eosinofilia ≥ 300/µL: valorar añadir ICS (Trelegy Ellipta, Trimbow).</div>'
+    : '';
+
+  document.getElementById('epocResult').innerHTML = `
+    <div class="result">
+      ${diag}<br><br>
+      <strong>Grupo:</strong> ${grupo}<br>
+      <strong>Disnea:</strong> mMRC ${mmrc} · <strong>CAT:</strong> ${cat!==null?cat:'no calculado'} · <strong>Exacerbaciones:</strong> ${exac}<br>
+      <strong>Eosinófilos:</strong> ${eos?eos+'/µL':'no indicados'}<br><br>
+      <strong>💊 Sugerencia:</strong> ${tto}<br>
+      <span style="font-size:.82rem;color:var(--muted);">Ejemplos comerciales: ${ejemplos}</span>
+    </div>
+    ${alertaICS}
+    <div class="result"><strong>Pruebas a revisar:</strong> alfa-1 antitripsina (una vez, si no consta)${exac>=1?' · cultivo de esputo si es agudizador frecuente con bronquitis crónica o esputo purulento':''}.</div>
+    ${(grupo==='A'&&cat===null)?'<div class="small-note">Sin CAT calculado: un CAT ≥ 10 clasificaría como grupo B.</div>':''}`;
+}
+
+/* ---------- ACT (5 preguntas) ---------- */
+const actQuestions = [
+  "¿Con qué frecuencia se ha sentido limitado en actividades por el asma?",
+  "¿Con qué frecuencia ha tenido falta de aire?",
+  "¿Con qué frecuencia ha tenido síntomas nocturnos o despertar por asma?",
+  "¿Con qué frecuencia ha usado medicación de rescate?",
+  "¿Cómo valoraría su control del asma?"
+];
+const actContainer = document.getElementById('actContainer');
+actQuestions.forEach((q, i) => {
+  const div = document.createElement('div');
+  div.className = 'field';
+  div.innerHTML = `<label for="act_${i}">${i+1}. ${q} (1 = muy mal / siempre · 5 = muy bien / nunca)</label>
+    <select id="act_${i}">
+      <option value="5">5</option><option value="4">4</option><option value="3">3</option>
+      <option value="2">2</option><option value="1">1</option>
+    </select>`;
+  actContainer.appendChild(div);
+});
+
+function calcACT() {
+  let total = 0;
+  for (let i = 0; i < 5; i++) total += parseInt(document.getElementById('act_'+i).value);
+  lastACT = total;
+  let msg, cls;
+  if (total >= 20) { msg = "Asma bien controlada"; cls = 'success'; }
+  else if (total >= 16) { msg = "Parcialmente controlada"; cls = 'warn'; }
+  else { msg = "Mal controlada"; cls = 'danger'; }
+  document.getElementById('actResult').innerHTML =
+    `<div class="result ${cls}"><strong>ACT = ${total}</strong> · ${msg}</div>`;
+}
+
+/* ---------- Evaluación Asma ---------- */
+function evalAsma() {
+  const edad = parseInt(document.getElementById('asmaEdad').value) || 0;
+  const exac = parseInt(document.getElementById('asmaExac').value);
+  const saba = parseInt(document.getElementById('saba').value);
+  const actual = parseInt(document.getElementById('asmaTto').value);
+  const act = lastACT;
+  const P = [
+    {n:'Paso 1-2', t:'ICS-formoterol a demanda (o ICS dosis baja mantenida + rescate).', e:'Symbicort, DuoResp Spiromax, Rilast (budesonida/formoterol).'},
+    {n:'Paso 3', t:'ICS-formoterol dosis baja mantenida + rescate (MART).', e:'Symbicort, DuoResp Spiromax, Rilast (budesonida/formoterol).'},
+    {n:'Paso 4', t:'ICS-formoterol dosis media mantenida + rescate (MART).', e:'Budesonida/formoterol (Symbicort, DuoResp Spiromax) a dosis media.'},
+    {n:'Paso 5', t:'Añadir LAMA y derivar a neumología/alergología para fenotipar y valorar biológicos.', e:'Tiotropio (Spiriva Respimat) o triple (Trimbow, según ficha técnica).'}
+  ];
+  let idx = (exac >= 2 || saba === 3) ? 2 : (saba === 2 || exac === 1) ? 1 : 0;
+  if (act !== null && act < 20) idx = Math.max(idx, 1);
+  const controlado = exac === 0 && (act !== null ? act >= 20 : saba <= 1);
+  let paso, tto, ejemplos, extra = '';
+  if (actual === 0) {
+    ({n:paso, t:tto, e:ejemplos} = P[idx]);
+    extra = 'Tratamiento inicial según actividad de los síntomas.';
+  } else {
+    const cur = Math.min(actual - 1, 3);
+    if (controlado) {
+      paso = P[cur].n + ' (actual)';
+      tto = 'Control adecuado: mantener. Si lleva ≥ 3 meses controlado, valorar reducir un escalón.';
+      ejemplos = '';
+    } else {
+      const nxt = Math.min(cur + 1, 3);
+      paso = cur === 3 ? 'Paso 5 · derivar' : P[nxt].n;
+      tto = P[nxt].t;
+      ejemplos = P[nxt].e;
+      extra = 'Antes de subir de paso: revisar técnica inhalatoria, adherencia, comorbilidad (rinitis, reflujo, obesidad), tabaco y desencadenantes, y confirmar el diagnóstico.';
+    }
+  }
+  const nota = '<br><span style="font-size:.78rem;color:var(--muted);">Numeración GINA (5 pasos); GEMA usa 6 escalones.</span>';
+
+  let alertaEdad = '';
+  if (edad > 0 && edad < 12) {
+    alertaEdad = '<div class="alert-critical">Edad < 12 años: seguir algoritmos pediátricos específicos de GINA/GEMA. Consultar dosis y dispositivos pediátricos.</div>';
+  }
+
+  document.getElementById('asmaResult').innerHTML = `
+    <div class="result">
+      <strong>${paso}</strong>${act!==null?' · ACT '+act:''}<br>
+      <strong>💊 Sugerencia:</strong> ${tto}<br>
+      ${extra?'<span style="font-size:.85rem">'+extra+'</span><br>':''}
+      ${ejemplos?'<span style="font-size:.82rem;color:var(--muted);">Ejemplos comerciales: '+ejemplos+'</span>':''}${nota}
+    </div>
+    ${alertaEdad}`;
+}
+
+/* ---------- Interpretación espirometría ---------- */
+function interpSpiro() {
+  const ratio = parseFloat(document.getElementById('spiroRatio').value) || 0;
+  const pre = parseInt(document.getElementById('fev1pre').value) || 0;
+  const post = parseInt(document.getElementById('fev1post').value) || 0;
+
+  let out = '';
+  if (!ratio) { out = '<div class="result warn">Introduce el cociente FEV1/FVC post-BD.</div>'; }
+  else if (ratio < 0.70) {
+    out = '<div class="result danger"><strong>Obstrucción al flujo aéreo</strong> (FEV1/FVC < 0,70) → compatible con EPOC.</div>';
+    if (pre && post) {
+      const delta = post - pre;
+      const pct = pre ? (delta / pre) * 100 : 0;
+      if (pct >= 12 && delta >= 200) {
+        out += '<div class="result warn"><strong>Reversibilidad significativa</strong> (↑ ' + delta + ' ml, ' + pct.toFixed(1) + '%) → orienta a asma o EPOC con componente reversible.</div>';
+      } else {
+        out += '<div class="result">Reversibilidad no significativa (↑ ' + delta + ' ml, ' + pct.toFixed(1) + '%).</div>';
+      }
+    }
+  } else {
+    out = '<div class="result success"><strong>Sin obstrucción</strong> (FEV1/FVC ≥ 0,70).</div>';
+  }
+  document.getElementById('spiroResult').innerHTML = out;
+}
+
+/* ---------- Generar resumen derivación ---------- */
+function generarResumen() {
+  const motivo = document.getElementById('motivoDeriv').value.trim();
+  const notas = document.getElementById('notasDeriv').value.trim();
+  if (!motivo) {
+    document.getElementById('resumenDeriv').innerHTML =
+      '<div class="result warn">Introduce el motivo de derivación.</div>';
+    return;
+  }
+  const fecha = new Date().toLocaleDateString('es-ES');
+  const texto = `MOTIVO DE DERIVACIÓN\n${motivo}\n\nNOTAS\n${notas || '(sin notas)'}\n\nFecha: ${fecha}`;
+  document.getElementById('resumenDeriv').innerHTML = `
+    <div class="result">
+      <strong>Resumen generado:</strong>
+      <pre style="white-space:pre-wrap;font-family:inherit;margin-top:.5rem;font-size:.85rem;">${esc(texto)}</pre>
+    </div>
+    <button class="btn secondary small" onclick="copiarResumen()"><svg class=\"ic\"><use href=\"#i-copy\"/></svg>Copiar al portapapeles</button>`;
+  window._resumen = texto;
+}
+
+function copiarResumen() {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(window._resumen || '').then(() => {
+      alert('Resumen copiado al portapapeles.');
+    });
+  } else {
+    alert('Copia manual: ' + (window._resumen || ''));
+  }
+}
+
+/* ---------- SVG: espirometría ---------- */
+const fig=(inner,cap,sub,aria,vb)=>`<figure class="svg-fig"><svg viewBox="${vb||'0 0 260 180'}" role="img" aria-label="${aria}">${inner}</svg><figcaption>${cap}<span class="sub">${sub}</span></figcaption></figure>`;
+const px=v=>34+38*v, py=f=>100-8*f, P=(v,f)=>px(v).toFixed(1)+','+py(f).toFixed(1);
+function fvBase(){
+  let s='';
+  for(let v=0;v<=5;v++) s+=`<line class="gr" x1="${px(v)}" y1="14" x2="${px(v)}" y2="146"/><text class="tk" x="${px(v)}" y="158" text-anchor="middle">${v}</text>`;
+  [10,5,-5].forEach(f=>s+=`<line class="gr" x1="34" y1="${py(f)}" x2="224" y2="${py(f)}"/><text class="tk" x="29" y="${py(f)+3}" text-anchor="end">${f}</text>`);
+  s+=`<line class="ax" x1="34" y1="100" x2="226" y2="100"/><line class="ax" x1="34" y1="14" x2="34" y2="146"/><text class="tk" x="29" y="103" text-anchor="end">0</text>`;
+  s+=`<text class="tk" x="130" y="173" text-anchor="middle">Volumen espirado (L)</text><text class="tk" transform="translate(9 80) rotate(-90)" text-anchor="middle">Flujo (L/s)</text>`;
+  return s;
+}
+const insp=(fvc,pif)=>`C${P(fvc+.02,-pif*.45)} ${P(fvc*.85,-pif)} ${P(fvc*.5,-pif)} C${P(fvc*.15,-pif)} ${P(.02,-pif*.45)} ${P(0,0)}`;
+const expN=`M${P(0,0)} C${P(.04,5)} ${P(.2,9.2)} ${P(.5,9.7)} C${P(1.5,8.2)} ${P(3.2,3.6)} ${P(4.8,0)}`;
+const loop=(exp,fvc,pif,cls,fcls)=>`<path class="${fcls}" d="${exp} ${insp(fvc,pif)} Z"/><path class="${cls}" d="${exp} ${insp(fvc,pif)}"/>`;
+const ref=`<path class="c-ref" d="${expN}"/>`;
+const tx=(x,y,t,c='tk',a='start')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const lead=(x1,y1,x2,y2)=>`<line class="lead-line" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+const dotAt=(v,f,c='dot')=>`<circle class="${c}" cx="${px(v)}" cy="${py(f)}" r="3.4"/>`;
+(function(){
+  const g=document.getElementById('fvGrid'); let h='';
+  // Normal
+  h+=fig(fvBase()+loop(expN,4.8,5.5,'c-main','f-main')+dotAt(.5,9.7)+lead(px(.5)+3,py(9.7)-2,px(1.1),py(11.2))+tx(px(1.1)+2,py(11.2)+1,'PEF','tkb')
+    +tx(px(2.9),py(8.2),'ESPIRACIÓN','tk','middle')+tx(px(2.4),py(-1.2),'INSPIRACIÓN','tk','middle')+dotAt(4.8,0,'dot')+tx(px(4.8),py(0)-7,'FVC','tkb','middle'),
+    'Normal','PEF alto · descenso casi recto','Curva flujo-volumen normal');
+  // Obstructivo
+  const eo=`M${P(0,0)} C${P(.06,3.4)} ${P(.2,5)} ${P(.4,5.2)} C${P(.9,2.6)} ${P(1.5,1.7)} ${P(2.4,1.1)} C${P(3,.7)} ${P(3.6,.3)} ${P(3.9,0)}`;
+  h+=fig(fvBase()+ref+loop(eo,3.9,5,'c-bad','f-main')+tx(px(.7),py(7.3),'PEF ↓','t-bad')+lead(px(1.9),py(2.3),px(2.3),py(5.6))+tx(px(2.3),py(6.4),'Concavidad','t-bad')+tx(px(2.3),py(5.5)-1,'(“scooping”)','t-bad'),
+    'Obstructivo','PEF bajo · curva cóncava · FVC algo ↓','Curva flujo-volumen obstructiva');
+  // Restrictivo
+  const er=`M${P(0,0)} C${P(.04,4.5)} ${P(.15,6.6)} ${P(.35,6.9)} C${P(.9,6.2)} ${P(1.8,3.2)} ${P(2.6,0)}`;
+  h+=fig(fvBase()+ref+loop(er,2.6,3.8,'c-warn','f-warn')+tx(px(2.4),py(8),'Forma normal','t-warn')+tx(px(2.4),py(6.6),'pero “pequeña”','t-warn')+lead(px(2.6),py(0)-3,px(3.1),py(3.5)+4)+tx(px(3.1),py(3.5),'FVC ↓','t-warn'),
+    'Restrictivo (sospecha)','Forma conservada · poco volumen','Curva flujo-volumen restrictiva');
+  // Reversible
+  const pre=`M${P(0,0)} C${P(.05,3.2)} ${P(.2,4.8)} ${P(.4,5)} C${P(.9,2.6)} ${P(1.5,1.7)} ${P(2.4,1.1)} C${P(3,.7)} ${P(3.4,.3)} ${P(3.7,0)}`;
+  const post=`M${P(0,0)} C${P(.05,4.5)} ${P(.2,7)} ${P(.45,7.3)} C${P(1.2,5.3)} ${P(2.5,2.4)} ${P(4.3,0)}`;
+  const gain=`${post} L${P(3.7,0)} C${P(3.4,.3)} ${P(3,.7)} ${P(2.4,1.1)} C${P(1.5,1.7)} ${P(.9,2.6)} ${P(.4,5)} C${P(.2,4.8)} ${P(.05,3.2)} ${P(0,0)} Z`;
+  h+=fig(fvBase()+`<path class="f-gain" d="${gain}"/><path d="${pre}" class="c-ref" style="stroke-dasharray:none;stroke:var(--muted)"/><path class="c-main" d="${post} ${insp(4.3,5.3)}"/>`
+    +tx(px(1.5),py(7.6),'post-BD','t-brand')+tx(px(3.1),py(2.3),'pre-BD','tk')+tx(px(1.1),py(3.3),'ΔFEV1 ↑','t-ok'),
+    'Reversible','Mejora tras broncodilatador','Curva reversible pre y post broncodilatador');
+  g.innerHTML=h;
+})();
+
+/* Volumen-tiempo */
+const tx_=t=>34+32*t, vy=v=>150-26*v;
+function vtBase(){
+  let s='';
+  for(let t=0;t<=6;t++) s+=`<line class="gr" x1="${tx_(t)}" y1="14" x2="${tx_(t)}" y2="150"/><text class="tk" x="${tx_(t)}" y="161" text-anchor="middle">${t}</text>`;
+  for(let v=1;v<=5;v++) s+=`<line class="gr" x1="34" y1="${vy(v)}" x2="226" y2="${vy(v)}"/><text class="tk" x="29" y="${vy(v)+3}" text-anchor="end">${v}</text>`;
+  s+=`<line class="ax" x1="34" y1="150" x2="228" y2="150"/><line class="ax" x1="34" y1="12" x2="34" y2="150"/><text class="tk" x="29" y="153" text-anchor="end">0</text>`;
+  s+=`<text class="tk" x="130" y="175" text-anchor="middle">Tiempo (s)</text><text class="tk" transform="translate(9 82) rotate(-90)" text-anchor="middle">Volumen (L)</text>`;
+  return s;
+}
+const vcurve=(fvc,tau)=>{let d='';for(let t=0;t<=6.001;t+=.1){d+=(d?'L':'M')+tx_(t).toFixed(1)+','+vy(fvc*(1-Math.exp(-t/tau))).toFixed(1);}return d;};
+const fmt=x=>x.toFixed(1).replace('.',',');
+function vtFig(fvc,tau,cls,fcls,cap,sub,aria,showRef,note){
+  const fev=fvc*(1-Math.exp(-1/tau)), d=vcurve(fvc,tau);
+  let s=vtBase();
+  if(showRef) s+=`<path class="c-ref" d="${vcurve(4.8,.55)}"/>`;
+  s+=`<path class="${fcls}" d="${d}L${tx_(6)},150L34,150Z"/><path class="${cls}" d="${d}"/>`;
+  s+=`<line class="lead-line" style="stroke-dasharray:3 2" x1="${tx_(1)}" y1="150" x2="${tx_(1)}" y2="${vy(fev)}"/><line class="lead-line" style="stroke-dasharray:3 2" x1="34" y1="${vy(fev)}" x2="${tx_(1)}" y2="${vy(fev)}"/>`;
+  s+=`<circle class="dot" cx="${tx_(1)}" cy="${vy(fev)}" r="3.4"/>`;
+  s+=tx(tx_(1)+8,vy(fev)+14,`FEV1 ${fmt(fev)} L`,'tkb')+tx(224,vy(fvc)-4,`FVC ${fmt(fvc)} L`,'tk','end');
+  s+=tx(224,vy(fvc)+(fvc>3?14:-14),`FEV1/FVC ${(fev/fvc).toFixed(2).replace('.',',')}`,'tkb','end')+(note||'');
+  return fig(s,cap,sub,aria);
+}
+document.getElementById('vtGrid').innerHTML=
+  vtFig(4.8,.55,'c-main','f-main','Normal','Meseta en ~3 s · FEV1/FVC ≥ 0,70','Curva volumen-tiempo normal',false)
+ +vtFig(3.9,1.6,'c-bad','f-main','Obstructivo','Ascenso lento · sin meseta clara a los 6 s','Curva volumen-tiempo obstructiva',true,tx(tx_(2.8),vy(2.2),'ascenso lento','t-bad'))
+ +vtFig(2.6,.45,'c-warn','f-warn','Restrictivo (sospecha)','Rápido · volumen reducido','Curva volumen-tiempo restrictiva',true,tx(tx_(3.6),vy(1.2),'meseta baja','t-warn'));
+
+/* Maniobras no aceptables */
+const bx=v=>22+30*v, by=f=>76-6*f, M=(v,f)=>bx(v).toFixed(1)+','+by(f).toFixed(1);
+const refB=`M${M(0,0)} C${M(.04,5)} ${M(.2,9.2)} ${M(.5,9.7)} C${M(1.5,8.2)} ${M(3.2,3.6)} ${M(4.8,0)}`;
+const bBase=`<line class="ax" x1="22" y1="76" x2="176" y2="76"/><line class="ax" x1="22" y1="76" x2="22" y2="12"/><text class="tk" x="25" y="11" style="font-size:7px">Flujo</text><text class="tk" x="176" y="88" text-anchor="end" style="font-size:7px">Volumen</text>`;
+const bfig=(inner,cap,sub,aria)=>fig(bBase+`<path class="c-ref" d="${refB}"/>`+inner,cap,sub,aria,'0 0 200 96');
+const ring=(v,f,rx,ry)=>`<ellipse class="ring" cx="${bx(v)}" cy="${by(f)}" rx="${rx}" ry="${ry}"/>`;
+const bt=(x,y,t,c='t-bad',a='start')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}" style="font-size:7.5px">${t}</text>`;
+const pe=`M${M(0,0)} C${M(.04,5)} ${M(.2,9.2)} ${M(.5,9.7)}`;
+document.getElementById('badGrid').innerHTML=
+ bfig(`<path class="c-ok" d="${refB}"/>`+bt(bx(2.2),by(8.2),'Inicio brusco, sin tos','t-ok')+bt(bx(2.2),by(6.8),'Meseta al final (≥ 6 s)','t-ok'),'Aceptable ✓','Referencia de maniobra correcta','Maniobra aceptable')
++bfig(`<path class="c-bad" d="${pe} L${M(.8,5.2)} L${M(1,8.6)} L${M(1.25,4.4)} L${M(1.5,7.2)} C${M(2.5,5.2)} ${M(3.5,2.5)} ${M(4.7,0)}"/>`+ring(1.15,6.8,22,22)+bt(bx(2.7),by(9.4),'Tos en el 1.er segundo'),'Tos','Muescas en la curva','Maniobra con tos')
++bfig(`<path class="c-bad" d="${pe} C${M(.9,9.3)} ${M(1.3,8)} ${M(1.5,7)} L${M(1.5,0)}"/>`+ring(1.5,3.5,14,30)+bt(bx(1.75),by(3.2),'Flujo cae a 0'),'Cierre de glotis','Corte brusco del flujo','Cierre de glotis')
++bfig(`<path class="c-bad" d="${pe} C${M(1.5,8.2)} ${M(3,4.2)} ${M(3.7,1.8)} L${M(3.7,0)}"/>`+ring(3.7,1,14,18)+bt(bx(3.9),by(7),'Termina antes','t-bad')+bt(bx(3.9),by(5.5),'(sin meseta)'),'Finalización precoz','Interrumpe la espiración','Finalización precoz')
++bfig(`<path class="c-bad" d="M${M(0,0)} C${M(.1,1)} ${M(.4,3)} ${M(.8,6)} C${M(1,8)} ${M(1.2,8.6)} ${M(1.5,8.2)} C${M(2.5,6.5)} ${M(3.6,2.8)} ${M(4.8,0)}"/>`+ring(.45,2.6,18,24)+bt(bx(2.4),by(9.5),'Arranque lento'),'Vacilación inicial','PEF tardío · inicio redondeado','Vacilación inicial')
++bfig(`<path class="c-warn" d="${refB}"/><path class="c-warn" style="opacity:.65" d="M${M(0,0)} C${M(.04,4)} ${M(.2,7.4)} ${M(.5,7.7)} C${M(1.5,6.6)} ${M(3,3.3)} ${M(4.6,0)}"/><path class="c-warn" style="opacity:.4" d="M${M(0,0)} C${M(.04,3)} ${M(.2,5.4)} ${M(.5,5.7)} C${M(1.5,5)} ${M(2.8,2.6)} ${M(4.3,0)}"/>`+bt(bx(2.2),by(9.7),'Esfuerzo variable','t-warn')+bt(bx(2.2),by(8.3),'no repetible (> 150 ml)','t-warn'),'Esfuerzo no repetible','Curvas que no se superponen','Esfuerzo variable');
+
+/* ---------- Tema claro / oscuro ---------- */
+(function(){
+  const root=document.documentElement, btn=document.getElementById('themeBtn'), mq=matchMedia('(prefers-color-scheme: dark)');
+  const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
+  const paint=()=>{btn.querySelector('use').setAttribute('href',isDark()?'#i-sun':'#i-moon');
+    const m=document.querySelector('meta[name=theme-color]'); if(m) m.content=isDark()?'#07202a':'#0b3b4a';};
+  btn.addEventListener('click',()=>{const n=isDark()?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('respiraap-theme',n)}catch(e){}paint();});
+  mq.addEventListener&&mq.addEventListener('change',paint); paint();
+})();
+
+/* ---------- Glosario de siglas ---------- */
+const GLOSARIO={
+ 'EPOC':'Enfermedad pulmonar obstructiva crónica',
+ 'GOLD':'Global Initiative for Chronic Obstructive Lung Disease (guía internacional de EPOC)',
+ 'GesEPOC':'Guía española de la EPOC (SEPAR y sociedades de AP)',
+ 'GEMA':'Guía española para el manejo del asma',
+ 'GINA':'Global Initiative for Asthma (guía internacional de asma)',
+ 'mMRC':'Escala de disnea modificada del Medical Research Council (0-4)',
+ 'CAT':'COPD Assessment Test: impacto de la EPOC en la vida diaria (0-40)',
+ 'ACT':'Asthma Control Test: control del asma (5-25)',
+ 'FEV1':'Volumen espiratorio forzado en el primer segundo',
+ 'FVC':'Capacidad vital forzada',
+ 'PEF':'Flujo espiratorio máximo (pico de flujo)',
+ 'BD':'Broncodilatador',
+ 'SABA':'Agonista β2 de acción corta (medicación de rescate)',
+ 'LABA':'Agonista β2 de acción larga',
+ 'LAMA':'Antagonista muscarínico de acción larga',
+ 'ICS':'Corticoide inhalado',
+ 'MART':'Mantenimiento y rescate con un único inhalador (ICS-formoterol)',
+ 'IPDM':'Inhalador presurizado de dosis medida (cartucho)',
+ 'MDI':'Inhalador presurizado de dosis medida (cartucho)',
+ 'DPI':'Inhalador de polvo seco',
+ 'IVS':'Inhalador de vapor suave (niebla fina, tipo Respimat)',
+ 'IgE':'Inmunoglobulina E',
+ 'IL-5R':'Receptor de la interleucina 5',
+ 'IL-5':'Interleucina 5',
+ 'IL-4':'Interleucina 4',
+ 'IL-13':'Interleucina 13',
+ 'TSLP':'Linfopoyetina estromal tímica',
+ 'T2':'Inflamación de tipo 2 (eosinofílica / alérgica)',
+ 'SNS':'Sistema Nacional de Salud',
+ 'PVP':'Precio de venta al público',
+ 'CCAA':'Comunidades Autónomas',
+ 'IVA':'Impuesto sobre el valor añadido'
+};
+(function(){
+  document.getElementById('glosario').innerHTML=Object.keys(GLOSARIO).filter(k=>k!=='MDI').sort((a,b)=>a.localeCompare(b)).map(k=>`<dt>${k}</dt><dd>${GLOSARIO[k]}</dd>`).join('');
+  const keys=Object.keys(GLOSARIO).sort((a,b)=>b.length-a.length);
+  const re=new RegExp('(?<![A-Za-z0-9])('+keys.map(k=>k.replace(/[-]/g,'\\-')).join('|')+')(?![A-Za-z0-9])','g');
+  const skip=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','ABBR','SVG','BUTTON','H1','DT','DD']);
+  const seen=new WeakMap();
+  function glossify(root){
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
+      for(let p=n.parentNode;p&&p!==root.parentNode;p=p.parentNode){ if(p.nodeType===1&&(skip.has(p.tagName.toUpperCase())||p.id==='glosario'||p.id==='tip'||p.classList.contains('top'))) return NodeFilter.FILTER_REJECT; }
+      re.lastIndex=0; return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+    const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+    nodes.forEach(n=>{
+      const scope=n.parentElement.closest('.result,.alert-critical,.card,.home-grid')||document.body;
+      let set=seen.get(scope);if(!set){set=new Set();seen.set(scope,set);}
+      const frag=document.createDocumentFragment();let last=0,did=false;const t=n.nodeValue;re.lastIndex=0;let m;
+      while((m=re.exec(t))){ if(set.has(m[1]))continue; set.add(m[1]); did=true;
+        frag.append(t.slice(last,m.index));const a=document.createElement('abbr');a.dataset.g=m[1];a.tabIndex=0;a.textContent=m[1];frag.append(a);last=m.index+m[1].length;}
+      if(did){frag.append(t.slice(last));n.replaceWith(frag);}
+    });
+  }
+  const tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.append(tip);
+  let cur=null;
+  function show(el){cur=el;const k=el.dataset.g;tip.innerHTML='<b>'+esc(k)+'</b> · '+esc(GLOSARIO[k]||'');
+    const r=el.getBoundingClientRect();tip.classList.add('on');const tw=tip.offsetWidth,th=tip.offsetHeight;
+    let x=Math.min(Math.max(8,r.left+r.width/2-tw/2),innerWidth-tw-8),y=r.top-th-8;if(y<8)y=r.bottom+8;
+    tip.style.left=x+'px';tip.style.top=y+'px';}
+  const hide=()=>{cur=null;tip.classList.remove('on');};
+  document.addEventListener('mouseover',e=>{const a=e.target.closest&&e.target.closest('abbr[data-g]');a?show(a):hide();});
+  document.addEventListener('focusin',e=>{const a=e.target.closest&&e.target.closest('abbr[data-g]');a?show(a):hide();});
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('abbr[data-g]');if(a){cur===a&&tip.classList.contains('on')&&e.detail===0?hide():show(a);}else hide();});
+  addEventListener('scroll',hide,{passive:true});
+  const main=document.querySelector('main');let busy=false;
+  const run=()=>{if(busy)return;busy=true;glossify(main);busy=false;};
+  run();new MutationObserver(ms=>{if(busy)return;if(ms.some(m=>{const e=m.target.nodeType===1?m.target:m.target.parentElement;return e&&!e.closest('svg');}))run();}).observe(main,{childList:true,subtree:true});
+})();
+
+/* ---------- Coach: muñeco animado paso a paso ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const easeIO=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2, lerp=(a,b,k)=>a+(b-a)*k, cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+function mountCoach(host,cfg){
+  const ph=cfg.phases, tip=cfg.tip, S=[106,80], L1=34, L2=37, MOUTH=[120,54];
+  const POSE={rest:[158,124],away:[178,112],mouth:[MOUTH[0]-tip[0],MOUTH[1]-tip[1]]};
+  const mon=cfg.spiro?`<g><rect x="222" y="12" width="92" height="92" rx="9" fill="#16323d"/><rect x="228" y="18" width="80" height="80" rx="5" fill="#f4f9fb"/>
+    <line x1="233" y1="66" x2="304" y2="66" stroke="#9fb3ba" stroke-width="1"/><line x1="233" y1="24" x2="233" y2="94" stroke="#9fb3ba" stroke-width="1"/>
+    <path class="trace" pathLength="100" d="M236,66 C238,44 242,28 249,27 C266,34 288,52 302,66 C300,80 284,90 268,90 C252,90 238,80 236,66" fill="none" stroke="#0f6b80" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100"/>
+    <text x="268" y="108" class="tk" text-anchor="middle" style="font-size:7px">flujo-volumen en directo</text></g>`:'';
+  host.classList.add('coach');
+  host.innerHTML=`<svg viewBox="0 0 320 210" role="img" aria-label="${cfg.aria}">
+   <rect class="f-bg" width="320" height="210"/>
+   <line x1="6" y1="196" x2="314" y2="196" class="ax"/>
+   <path d="M76 84v58h62M82 142v50M132 142v50" stroke="#6b7b86" stroke-width="5" stroke-linecap="round" fill="none"/>
+   <path d="M100 140h52M152 140v48" stroke="#2b5fa8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+   <path d="M152 192h18" stroke="#16323d" stroke-width="8" stroke-linecap="round"/>
+   <ellipse class="chest" cx="102" cy="108" rx="21" ry="34" fill="#3b82c4"/>
+   <ellipse class="lungs" cx="104" cy="100" rx="11" ry="17" fill="#f2a1a8" opacity=".8"/>
+   <rect x="98" y="58" width="10" height="16" fill="#f0c7a3"/>
+   <circle cx="104" cy="44" r="16" fill="#f0c7a3"/><path d="M88 42c0-14 24-18 31-4-8-3-20-3-31 4z" fill="#4a3426"/>
+   <path d="M118 43l7 7-7 2z" fill="#f0c7a3"/><path d="M114 56q4 2 8 0" stroke="#b86a5a" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="111" cy="40" r="1.6" fill="#16323d"/>
+   <rect class="clip" x="117" y="46" width="7" height="5" rx="2" fill="#d97706" opacity="0"/>
+   <g class="parts"></g>
+   <polyline class="arm" fill="none" stroke="#3b82c4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+   <g class="dev">${cfg.art}</g>
+   <circle class="hand" r="4.6" fill="#f0c7a3"/>
+   <g class="mist"></g>
+   <rect x="14" y="58" width="12" height="92" rx="6" fill="none" stroke="var(--line-2)" stroke-width="1.4"/>
+   <rect class="gfill" x="15.500" y="100" width="9" height="0" rx="4.500" fill="var(--brand)" opacity=".65"/>
+   <text class="tk" x="20" y="52" text-anchor="middle" style="font-size:7px">lleno</text><text class="tk" x="20" y="162" text-anchor="middle" style="font-size:7px">vacío</text>
+   <text class="cnt" x="150" y="22" style="font:700 15px Inter,system-ui,sans-serif;fill:var(--brand)"></text>
+   <text class="cntl" x="150" y="34" class="tk" style="font:8px Inter,system-ui,sans-serif;fill:var(--muted)"></text>
+   <g class="say" opacity="0"><rect x="166" y="36" width="130" height="24" rx="12" fill="#16323d"/><text x="231" y="52" text-anchor="middle" style="font:600 10px Inter,system-ui,sans-serif;fill:#fff"></text></g>
+   ${mon}</svg>
+   <div class="coach-cap"><div class="coach-step"></div><div class="coach-txt"></div></div>
+   <div class="coach-dots"></div>
+   <div class="coach-ctl"><button class="btn secondary small" data-a="prev">◀ Anterior</button><button class="btn small" data-a="play">Pausa</button><button class="btn secondary small" data-a="next">Siguiente ▶</button></div>`;
+  const q=s=>host.querySelector(s), svg=q('svg'), arm=q('.arm'), hand=q('.hand'), dev=q('.dev'), parts=q('.parts'), mist=q('.mist');
+  const chest=q('.chest'), lungs=q('.lungs'), gfill=q('.gfill'), cnt=q('.cnt'), cntl=q('.cntl'), clip=q('.clip'), trace=q('.trace');
+  const can=dev.querySelector('.can'), cloud=dev.querySelector('.cloud'), win=dev.querySelector('.win');
+  const cover=dev.querySelector('.cover'),capE=dev.querySelector('.cap'),baseE=dev.querySelector('.base'),ctrE=dev.querySelector('.ctr'),wnE=dev.querySelector('.wn'),sayG=q('.say'),sayT=q('.say text'),INIT=cfg.init||{};
+  const NS='http://www.w3.org/2000/svg', mk=(p,n)=>{const c=document.createElementNS(NS,'circle');c.setAttribute('r',n);p.append(c);return c;};
+  const P=[...Array(9)].map(()=>mk(parts,2.2)), M=[...Array(8)].map(()=>mk(mist,1.8));
+  const dots=q('.coach-dots'); dots.innerHTML=ph.map((p,i)=>`<button aria-label="Paso ${i+1}: ${p.t}"></button>`).join('');
+  const dotB=[...dots.children], playB=q('[data-a=play]');
+  let idx=0,t=0,playing=!RM,prev=0,from,cur={lung:.5,hx:POSE.rest[0],hy:POSE.rest[1],trace:0,cloud:0,rot:0,cap:INIT.cap||0,cover:INIT.cover||0},lastTxt='',tgt={cap:INIT.cap||0,cover:INIT.cover||0},ctrv=INIT.ctr??null,wnc=INIT.wn||null;
+  function start(i){
+    idx=i;t=0;from={lung:cur.lung,hx:cur.hx,hy:cur.hy,cloud:cur.cloud,rot:cur.rot};
+    if(i===0)cur.trace=0;
+    {let c=INIT.cap||0,v=INIT.cover||0,k=INIT.ctr??null,w=INIT.wn||null;for(let j=0;j<i;j++){const q=cfg.phases[j];if(q.cap!==undefined)c=q.cap;if(q.cover!==undefined)v=q.cover;if(q.ctr)k=q.ctr[1];if(q.wn)w=q.wn[1];}tgt={cap:c,cover:v};cur.cap=c;cur.cover=v;ctrv=k;wnc=w;}
+    const p=ph[i];q('.coach-step').textContent=`${i+1}/${ph.length} · ${p.t}`;q('.coach-txt').textContent=p.d;
+    dotB.forEach((b,j)=>b.className=j===i?'on':j<i?'done':'');
+    if(!playing)t=p.dur;
+  }
+  function go(i){start((i+ph.length)%ph.length);draw(0);}
+  dotB.forEach((b,i)=>b.onclick=()=>go(i));
+  q('[data-a=prev]').onclick=()=>go(idx-1);q('[data-a=next]').onclick=()=>go(idx+1);
+  playB.onclick=()=>{playing=!playing;playB.textContent=playing?'Pausa':'▶ Reproducir';if(playing&&t>=ph[idx].dur)t=0;};
+  playB.textContent=playing?'Pausa':'▶ Reproducir';
+  function draw(dt){
+    const p=ph[idx];
+    if(playing&&dt){t+=dt;if(t>=p.dur+(idx===ph.length-1?1.4:0)){start((idx+1)%ph.length);}}
+    const pp=ph[idx], f=cl(t/pp.dur,0,1), sh=pp.exp?1-Math.pow(1-f,2.2):easeIO(f);
+    // pulmón
+    let lung=lerp(from.lung,pp.lung,sh);
+    if(pp.osc){const w=cl(t/.6,0,1);lung=lerp(from.lung,.55+.3*Math.sin(2*Math.PI*pp.osc*f-Math.PI/2),w);}
+    cur.lung=lung;
+    // mano
+    const tg=POSE[pp.pose],w=easeIO(cl(t/.9,0,1));
+    let hx=lerp(from.hx,tg[0],w),hy=lerp(from.hy,tg[1],w);
+    cur.hx=hx;cur.hy=hy;
+    let tilt=0;if(pp.shake){hy+=Math.sin(t*26)*3.2;hx+=Math.cos(t*21)*2;tilt=Math.sin(t*26)*7;}
+    if(pp.twist&&!baseE){tilt=Math.sin(t*8)*10;}
+    const rot=lerp(from.rot,pp.rot||0,w);cur.rot=rot;
+    // brazo (2 huesos)
+    const dx=hx-S[0],dy=hy-S[1],d=cl(Math.hypot(dx,dy),12,L1+L2-1),a=(d*d+L1*L1-L2*L2)/(2*d),h=Math.sqrt(Math.max(L1*L1-a*a,0));
+    const ux=dx/Math.hypot(dx,dy),uy=dy/Math.hypot(dx,dy),ex=S[0]+ux*a-uy*h,ey=S[1]+uy*a+ux*h;
+    arm.setAttribute('points',`${S[0]},${S[1]} ${ex.toFixed(1)},${ey.toFixed(1)} ${hx.toFixed(1)},${hy.toFixed(1)}`);
+    hand.setAttribute('cx',hx);hand.setAttribute('cy',hy);
+    dev.setAttribute('transform',`translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${(rot+tilt).toFixed(1)})`);
+    // pulsador
+    let pr=0;if(pp.press){pr=cl((f-.12)/.05,0,1)*(f<.45?1:cl(1-(f-.45)/.05,0,1));}
+    if(can)can.setAttribute('transform',`translate(0 ${(pr*6).toFixed(1)})`);
+    if(win)win.setAttribute('fill',pp.load&&f>.45?'#46c08a':'#fff');
+    if(pp.cap!==undefined)tgt.cap=pp.cap;if(pp.cover!==undefined)tgt.cover=pp.cover;
+    cur.cap=lerp(cur.cap,tgt.cap,.12);cur.cover=lerp(cur.cover,tgt.cover,.12);
+    if(capE){capE.setAttribute('transform',`translate(${(-20*cur.cap).toFixed(1)} ${(-18*cur.cap).toFixed(1)})`);capE.setAttribute('opacity',cl(1-1.1*cur.cap,0,1).toFixed(2));}
+    if(cover)cover.setAttribute('transform',`translate(${(10*cur.cover).toFixed(1)} ${(20*cur.cover).toFixed(1)})`);
+    if(baseE)baseE.setAttribute('transform',`translate(0 ${pp.twist&&f<.75?(Math.sin(t*7)*3.2).toFixed(1):0})`);
+    if(pp.ctr)ctrv=f>.5?pp.ctr[1]:pp.ctr[0];if(ctrE&&ctrv!==null)ctrE.textContent=ctrv;
+    if(pp.wn)wnc=f>=pp.wn[2]?pp.wn[1]:pp.wn[0];if(wnE&&wnc)wnE.setAttribute('fill',wnc);
+    if(pp.say){sayT.textContent=pp.say;sayG.setAttribute('opacity',f>=(pp.sayAt??.55)?1:0);}else sayG.setAttribute('opacity',0);
+    const cg=pp.cloud?(pp.cloudDelay?cl((f-pp.cloudDelay)/.1,0,1):1):0;cur.cloud=lerp(cur.cloud,cg,.12);
+    if(cloud)cloud.setAttribute('opacity',(cur.cloud*(.55+.25*Math.sin(t*5))).toFixed(2));
+    // pulmón/pecho/gauge
+    lungs.setAttribute('rx',(9+5*lung).toFixed(1));lungs.setAttribute('ry',(13+8*lung).toFixed(1));
+    chest.setAttribute('rx',(19+4.5*lung).toFixed(1));
+    gfill.setAttribute('height',(lung*88).toFixed(1));gfill.setAttribute('y',(148-lung*88).toFixed(1));
+    clip.setAttribute('opacity',pp.clip?1:0);
+    // partículas
+    const mx=MOUTH[0],my=MOUTH[1];
+    P.forEach((c,i)=>{let o=0;if(pp.flow){const u=((t*(pp.exp?1.8:1.05)+i/P.length)%1);
+        if(pp.flow==='out'){c.setAttribute('cx',mx+6+u*(pp.exp?84:62));c.setAttribute('cy',my+((i%3)-1)*5*u);c.setAttribute('fill','#7fb6c9');}
+        else{c.setAttribute('cx',mx+6+(1-u)*(pp.drug?64:56));c.setAttribute('cy',my+((i%3)-1)*2.2*(1-u));c.setAttribute('fill',pp.drug?'#e8871a':'#46c08a');}
+        o=Math.sin(u*Math.PI)*.9;}
+      c.setAttribute('opacity',o.toFixed(2));});
+    M.forEach((c,i)=>{let o=0;if(pp.press&&f>.12&&f<.6&&!pp.noSpray){const u=cl((f-.12)/.35+i*.03,0,1);c.setAttribute('cx',(mx+tip[0]*0+ (hx+tip[0]-6)-u*(hx+tip[0]-mx-6)).toFixed(1));c.setAttribute('cy',(hy+tip[1]+((i%3)-1)*3*u).toFixed(1));c.setAttribute('fill','#e8871a');o=1-u*.8;}
+      c.setAttribute('opacity',o.toFixed(2));});
+    // contador
+    let txt='',lab='';
+    if(pp.count){const v=lerp(pp.count.from,pp.count.to,f);txt=pp.count.dec?v.toFixed(1).replace('.',',')+' s':Math.round(v)+' s';lab=pp.count.label||'';if(pp.count.ok&&f>.97)lab+=' ✓';}
+    if(txt!==lastTxt){cnt.textContent=txt;lastTxt=txt;}cntl.textContent=lab;
+    // traza
+    if(trace){if(pp.trace)cur.trace=lerp(pp.trace[0],pp.trace[1],pp.exp?sh:f);trace.setAttribute('stroke-dashoffset',(100-cur.trace*100).toFixed(1));}
+  }
+  function loop(now){const dt=Math.min((now-(prev||now))/1000,.1);prev=now;if(host.offsetParent!==null&&!document.hidden)draw(dt);else if(host.offsetParent===null)prev=0;host._raf=requestAnimationFrame(loop);}
+  start(0);draw(0);host._raf=requestAnimationFrame(loop);
+  host._destroy=()=>cancelAnimationFrame(host._raf);
+}
+
+/* ---------- Guiones de animación ---------- */
+const ART={
+ mdi:`<g class="can"><rect x="-4" y="-38" width="16" height="38" rx="4" fill="url(#gCan)" stroke="#8da1ac" stroke-width=".8"/><rect x="-4" y="-26" width="16" height="12" fill="#0f6b80"/></g><path d="M-8 -2h24v16a4 4 0 0 1-4 4H-4a4 4 0 0 1-4-4z" fill="url(#gBody)"/><rect x="-28" y="4" width="22" height="9" rx="3" fill="#0b3b4a"/>`,
+ spacer:`<g class="can"><rect x="1" y="-40" width="14" height="38" rx="4" fill="url(#gCan)" stroke="#8da1ac" stroke-width=".8"/><rect x="1" y="-28" width="14" height="11" fill="#0f6b80"/></g><path d="M-4 -2h22v16a4 4 0 0 1-4 4H0a4 4 0 0 1-4-4z" fill="url(#gBody)"/><rect x="-68" y="-8" width="66" height="26" rx="13" fill="url(#gClear)" stroke="#0f6b80" stroke-width="1.4"/><line x1="-52" y1="-7" x2="-52" y2="17" stroke="#0f6b80" stroke-width="1.2" opacity=".5"/><rect x="-76" y="-2" width="10" height="14" rx="4" fill="url(#gBody)"/><g class="cloud" opacity="0" fill="#e8871a"><circle cx="-48" cy="4" r="3"/><circle cx="-38" cy="10" r="3.4"/><circle cx="-28" cy="2" r="2.6"/><circle cx="-18" cy="9" r="3.2"/><circle cx="-10" cy="5" r="2.4"/></g>`,
+ dpi:`<rect x="-12" y="-20" width="34" height="34" rx="10" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><rect class="win" x="-4" y="-10" width="14" height="10" rx="2" fill="#fff" stroke="#0f6b80" stroke-width="1.2"/><rect x="-28" y="-14" width="17" height="14" rx="4" fill="url(#gBody)"/><rect x="-2" y="4" width="18" height="6" rx="3" fill="#cdd9df"/>`,
+ mist:`<rect x="-12" y="-22" width="24" height="22" rx="6" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><rect x="-13" y="0" width="26" height="16" rx="7" fill="url(#gClear)" stroke="#0f6b80" stroke-width="1.2"/><rect x="-28" y="-31" width="16" height="9" rx="3" fill="#0b3b4a"/><g class="cap"><rect x="-31" y="-37" width="45" height="17" rx="7" fill="url(#gBody)" stroke="#0b3b4a" stroke-width=".6"/></g>`,
+ spiro:`<rect x="-14" y="-9" width="44" height="18" rx="6" fill="url(#gBody)"/><path d="M-6 -6v12M0 -6v12M6 -6v12" stroke="#9fd6e4" stroke-width="1.2" opacity=".7"/><rect x="-32" y="-6" width="19" height="12" rx="4" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/>`
+};
+ART.ellipta=`<rect x="-14" y="-15" width="42" height="30" rx="9" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><rect x="-26" y="-8" width="14" height="16" rx="4" fill="#cdd9df" stroke="#8da1ac" stroke-width=".6"/><rect x="2" y="-10" width="18" height="10" rx="2" fill="#fff" stroke="#d9731a" stroke-width="1"/><text class="ctr" x="11" y="-2" text-anchor="middle" font-size="8" font-weight="700" fill="#16323d" font-family="sans-serif">30</text><path d="M-8 6h8M-8 9h8" stroke="#8da1ac" stroke-width="1"/><rect class="cover" x="-28" y="-13" width="28" height="26" rx="9" fill="url(#gOrange)"/>`;
+ART.turbu=`<rect x="-20" y="-10" width="44" height="20" rx="8" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><rect x="-30" y="-6" width="13" height="12" rx="4" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><circle cx="-2" cy="0" r="3.5" fill="#fff" stroke="#0f6b80" stroke-width="1"/><g class="base"><rect x="24" y="-11" width="18" height="22" rx="5" fill="url(#gBody)"/><path d="M29 -9v18M34 -9v18M39 -9v18" stroke="#9fd6e4" stroke-width="1" opacity=".7"/></g><g class="cap"><rect x="-34" y="-8" width="18" height="16" rx="6" fill="url(#gBody)"/></g>`;
+ART.genuair=`<rect x="-16" y="-16" width="44" height="34" rx="10" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><rect x="-28" y="-9" width="14" height="18" rx="5" fill="url(#gBody)"/><g class="can"><rect x="-2" y="-27" width="16" height="12" rx="6" fill="url(#gOrange)" stroke="#fff" stroke-width="1"/></g><rect class="wn" x="14" y="-8" width="11" height="8" rx="2" fill="#d64545" stroke="#fff" stroke-width="1"/><g class="cap"><rect x="-32" y="-12" width="18" height="24" rx="7" fill="url(#gBody)" stroke="#0b3b4a" stroke-width=".6"/></g>`;
+ART.breeze=`<rect x="-12" y="-22" width="30" height="40" rx="9" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><rect x="-26" y="-9" width="15" height="18" rx="5" fill="url(#gBody)"/><ellipse class="wn" cx="3" cy="-8" rx="9" ry="4.2" fill="#e8a13a" stroke="#8da1ac" stroke-width=".7"/><g class="can"><rect x="-2" y="-28" width="14" height="8" rx="4" fill="url(#gBody)" stroke="#fff" stroke-width="1"/><rect x="-2" y="18" width="14" height="8" rx="4" fill="url(#gBody)" stroke="#fff" stroke-width="1"/></g><g class="cap"><rect x="-30" y="-13" width="20" height="26" rx="8" fill="url(#gBody)" stroke="#0b3b4a" stroke-width=".6"/></g>`;
+ART.accu=`<circle cx="8" cy="0" r="21" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><circle cx="8" cy="0" r="13" fill="#e9f1f4" stroke="#cdd9df" stroke-width=".8"/><text class="ctr" x="17" y="3" text-anchor="middle" font-size="9" font-weight="700" fill="#16323d" font-family="sans-serif">60</text><rect x="-22" y="-5" width="14" height="10" rx="3" fill="#cdd9df" stroke="#8da1ac" stroke-width=".6"/><rect class="cover" x="-10" y="-9" width="16" height="9" rx="4" fill="url(#gBody)" stroke="#0b3b4a" stroke-width=".6"/><g class="cap"><rect x="-30" y="-12" width="22" height="24" rx="8" fill="url(#gBody)" stroke="#0b3b4a" stroke-width=".6"/></g>`;
+const COACH_SPIRO={aria:'Animación de la maniobra de espirometría',art:ART.spiro,tip:[-32,0],spiro:true,phases:[
+ {t:'Colócate bien',d:'Sentado, espalda recta, pies en el suelo y sin cruzar las piernas. Pinza nasal puesta.',dur:3.2,lung:.5,pose:'rest',clip:true},
+ {t:'Inspiración máxima',d:'Llena los pulmones al máximo, rápido y hasta el final.',dur:2.6,lung:1,pose:'rest',clip:true,flow:'in'},
+ {t:'Sella la boquilla',d:'Boquilla entre los dientes, lengua debajo y labios sellados, sin fugas.',dur:1.8,lung:1,pose:'mouth',clip:true},
+ {t:'¡Sopla fuerte y rápido!',d:'Orden enérgica: «¡fuera, fuera, fuera!». El primer segundo es el que mide el FEV1.',dur:1.4,lung:.5,pose:'mouth',clip:true,flow:'out',exp:true,trace:[0,.4],count:{from:0,to:1,dec:1,label:'espiración'}},
+ {t:'Sigue soplando hasta vaciar',d:'No pares: hasta ≥ 6 s o hasta que no pueda más (meseta). Animar con la voz hasta el final.',dur:5.2,lung:.1,pose:'mouth',clip:true,flow:'out',trace:[.4,.82],count:{from:1,to:6,dec:1,label:'espiración',ok:true}},
+ {t:'Inspira de nuevo al máximo',d:'Sin sacar la boquilla, inspira rápido hasta llenar: así se cierra el bucle flujo-volumen.',dur:2,lung:1,pose:'mouth',clip:true,flow:'in',trace:[.82,1]},
+ {t:'Descansa y repite',d:'Mínimo 3 maniobras aceptables (máx. 8); diferencia ≤ 150 ml entre las dos mejores.',dur:3,lung:.5,pose:'rest',clip:false}
+]};
+const COACH_INH={
+ mdi:{aria:'Animación de técnica con inhalador presurizado',art:ART.mdi,tip:[-28,8],phases:[
+  {t:'Agita el inhalador',d:'Retira la tapa y agita bien el cartucho.',dur:2.8,lung:.5,pose:'rest',shake:true},
+  {t:'Espira a fondo',d:'Vacía los pulmones lejos de la boquilla.',dur:2.4,lung:.12,pose:'rest',flow:'out'},
+  {t:'Boquilla en la boca',d:'Boquilla entre los dientes y labios sellados. Cabeza ligeramente hacia atrás.',dur:1.8,lung:.12,pose:'mouth'},
+  {t:'Pulsa e inspira lento y profundo',d:'Pulsa UNA vez justo al empezar a inspirar. Inspiración lenta (3-5 s) y profunda: la coordinación es lo difícil.',dur:4.6,lung:1,pose:'mouth',press:true,flow:'in',drug:true},
+  {t:'Aguanta la respiración',d:'Saca el inhalador y contén el aire 10 s si puedes (animación acelerada).',dur:5,lung:1,pose:'away',count:{from:0,to:10,dec:0,label:'apnea',ok:true}},
+  {t:'Espira suave y enjuaga',d:'Si es un corticoide, enjuágate la boca y escupe. Si necesitas otra dosis, espera ~30 s.',dur:3.2,lung:.5,pose:'rest'}]},
+ spacer:{aria:'Animación de inhalador con cámara espaciadora',art:ART.spacer,tip:[-76,5],phases:[
+  {t:'Agita y acopla',d:'Agita el inhalador y acóplalo a la cámara.',dur:2.8,lung:.5,pose:'rest',shake:true},
+  {t:'Espira',d:'Vacía los pulmones antes de poner la boquilla de la cámara.',dur:2.2,lung:.12,pose:'rest',flow:'out'},
+  {t:'Boquilla de la cámara',d:'Labios sellados alrededor de la boquilla (o mascarilla bien ajustada).',dur:1.8,lung:.12,pose:'mouth'},
+  {t:'Pulsa UNA vez',d:'Una sola pulsación por cada inhalación: nunca varias seguidas en la cámara.',dur:1.8,lung:.12,pose:'mouth',press:true,noSpray:true,cloud:true,cloudDelay:.3},
+  {t:'Respira lento 5-6 veces',d:'Sin sacar la boquilla, respira tranquilo por la boca durante unos 30 s. Sin cámara se pierde mucho fármaco.',dur:8,lung:.5,osc:6,pose:'mouth',cloud:true},
+  {t:'Retira y enjuaga',d:'Si es corticoide, enjuágate la boca. Lava la cámara con agua y jabón y déjala secar al aire.',dur:3,lung:.5,pose:'rest'}]},
+ dpi:{aria:'Animación de técnica con inhalador de polvo seco',art:ART.dpi,tip:[-28,-7],phases:[
+  {t:'Prepara la dosis',d:'Según el dispositivo: clic, giro o deslizar. NO agitar y mantén el inhalador en horizontal. Genérico: sigue siempre la ficha del dispositivo.',dur:3,lung:.5,pose:'rest',load:true},
+  {t:'Espira lejos del dispositivo',d:'Vacía los pulmones, nunca dentro de la boquilla (la humedad apelmaza el polvo).',dur:2.4,lung:.12,pose:'away',flow:'out'},
+  {t:'Boquilla en la boca',d:'Labios sellados alrededor de la boquilla, sin tapar las entradas de aire.',dur:1.6,lung:.12,pose:'mouth'},
+  {t:'Inspira rápido y profundo',d:'Aquí sí: inspiración enérgica y profunda; el flujo es lo que arrastra el polvo.',dur:2,lung:1,pose:'mouth',flow:'in',drug:true},
+  {t:'Aguanta la respiración',d:'Saca el inhalador y contén el aire hasta 10 s (animación acelerada).',dur:5,lung:1,pose:'away',count:{from:0,to:10,dec:0,label:'apnea',ok:true}},
+  {t:'Espira lejos y enjuaga',d:'Espira lejos del inhalador. Si es corticoide, enjuágate la boca y escupe.',dur:3,lung:.5,pose:'away'}]},
+ ellipta:{aria:'Animación de técnica con inhalador Ellipta',art:ART.ellipta,tip:[-26,0],init:{cover:0,ctr:30},phases:[
+  {t:'No lo agites',d:'Viene listo para usar: no se agita ni se prepara de ninguna forma especial.',dur:2.6,lung:.5,pose:'rest',say:'¡No agitar!',sayAt:.1},
+  {t:'Desliza la tapa hasta el clic',d:'Deslízala hasta oír un «clic»: la dosis queda cargada y el contador baja 1. Si abres y cierras sin inhalar, pierdes la dosis.',dur:3,lung:.5,pose:'rest',cover:1,ctr:[30,29],say:'¡clic! contador −1',sayAt:.4},
+  {t:'Espira lejos del inhalador',d:'Vacía los pulmones sin soplar dentro de la boquilla.',dur:2.4,lung:.12,pose:'away',flow:'out'},
+  {t:'Labios sellados, sin tapar las ranuras',d:'Cierra los labios firmemente alrededor de la boquilla. No tapes las ranuras de ventilación con los dedos.',dur:2,lung:.12,pose:'mouth'},
+  {t:'Inspira profundamente',d:'Una inspiración profunda a través de la boquilla.',dur:3.4,lung:1,pose:'mouth',flow:'in',drug:true},
+  {t:'Aguanta la respiración',d:'Saca el inhalador y contén el aire unos segundos (hasta 10 s si puedes; animación acelerada).',dur:5,lung:1,pose:'away',count:{from:0,to:10,dec:0,label:'apnea',ok:true}},
+  {t:'Cierra y enjuaga',d:'Desliza la tapa hacia arriba hasta el tope. Si lleva corticoide, enjuágate la boca con agua y no la tragues.',dur:3.2,lung:.5,pose:'rest',cover:0,say:'Tapa arriba',sayAt:.3}]},
+ turbuhaler:{aria:'Animación de técnica con inhalador Turbuhaler',art:ART.turbu,tip:[-30,0],init:{cap:0},phases:[
+  {t:'Quita la tapa en vertical',d:'Sujeta el inhalador en posición vertical (boquilla arriba) y retira la tapa.',dur:2.6,lung:.5,pose:'rest',rot:90,cap:1},
+  {t:'Gira la base: derecha y luego izquierda',d:'Gira la base a la derecha y luego a la izquierda hasta oír un «clic». Así queda cargada la dosis.',dur:3.4,lung:.5,pose:'rest',rot:90,twist:true,say:'¡clic!',sayAt:.7},
+  {t:'Espira lejos del inhalador',d:'Espiración completa. Nunca espires a través de la boquilla.',dur:2.4,lung:.12,pose:'away',rot:0,flow:'out'},
+  {t:'Boquilla entre los dientes',d:'Coloca la boquilla entre los dientes y sella los labios.',dur:2,lung:.12,pose:'mouth',rot:0},
+  {t:'Inspira fuerte y profundo',d:'Inspira fuerte, rápido y profundamente, de forma sostenida, para llevar la dosis a los pulmones.',dur:3.6,lung:1,pose:'mouth',rot:0,flow:'in',drug:true},
+  {t:'Aguanta y espira lento',d:'Saca el inhalador, contén el aire unos segundos (acelerado) y expulsa el aire lentamente.',dur:5,lung:1,pose:'away',rot:0,count:{from:0,to:10,dec:0,label:'apnea',ok:true}},
+  {t:'Tapa, enjuaga y espera',d:'Vuelve a poner la tapa. Si lleva corticoide, enjuágate la boca. Si necesitas otra dosis, espera al menos 30 s.',dur:3.4,lung:.5,pose:'rest',rot:90,cap:0}]},
+ genuair:{aria:'Animación de técnica con inhalador Genuair',art:ART.genuair,tip:[-28,0],init:{cap:0,wn:'#d64545'},phases:[
+  {t:'Quita la tapa y mira la ventana',d:'Retira la tapa apretando las flechas laterales. La ventana de control debe estar en ROJO.',dur:2.8,lung:.5,pose:'rest',cap:1,wn:['#d64545','#d64545',0]},
+  {t:'Pulsa el botón y suéltalo',d:'Horizontal, boquilla hacia ti y botón arriba (sin inclinarlo). Púlsalo hasta el fondo y SUÉLTALO: la ventana pasa a VERDE.',dur:3.4,lung:.5,pose:'rest',press:true,noSpray:true,wn:['#d64545','#2e9e5f',.45]},
+  {t:'Espira lejos del inhalador',d:'Con la ventana en verde, espira lejos de la boquilla.',dur:2.4,lung:.12,pose:'away',flow:'out',wn:['#2e9e5f','#2e9e5f',0]},
+  {t:'Labios sellados',d:'Rodea la boquilla con los labios, sin tapar las entradas de aire.',dur:2,lung:.12,pose:'mouth',wn:['#2e9e5f','#2e9e5f',0]},
+  {t:'Inspira fuerte y profundo',d:'Sigue inspirando aunque oigas el «clic». Al terminar la ventana debe pasar a ROJO.',dur:3.8,lung:1,pose:'mouth',flow:'in',drug:true,say:'¡clic! sigue inspirando',sayAt:.35,wn:['#2e9e5f','#d64545',.8]},
+  {t:'Aguanta la respiración',d:'Saca el inhalador y contén el aire 5-10 s (animación acelerada).',dur:5,lung:1,pose:'away',count:{from:0,to:10,dec:0,label:'apnea',ok:true},wn:['#d64545','#d64545',0]},
+  {t:'Comprueba la ventana y pon la tapa',d:'Si sigue verde, repite la inspiración (sin volver a pulsar el botón). Vuelve a poner la tapa.',dur:3.4,lung:.5,pose:'rest',cap:0,wn:['#d64545','#d64545',0]}]},
+ breezhaler:{aria:'Animación de técnica con inhalador Breezhaler',art:ART.breeze,tip:[-26,0],init:{cap:0,wn:'#e8a13a'},phases:[
+  {t:'Abre e inserta la cápsula',d:'Quita el capuchón, abre el inhalador y coloca la cápsula (sácala del blíster justo antes) en su compartimento, nunca directamente en la boquilla.',dur:3,lung:.5,pose:'rest',cap:1,say:'cápsula dentro',sayAt:.4},
+  {t:'Perfora: pulsa y suelta',d:'En vertical, aprieta a fondo los dos botones laterales a la vez, una sola vez, y suéltalos del todo. Debe oírse un clic.',dur:3,lung:.5,pose:'rest',press:true,noSpray:true,say:'¡clic!',sayAt:.45},
+  {t:'Espira lejos del inhalador',d:'Vacía los pulmones por completo. No soples dentro del inhalador.',dur:2.4,lung:.12,pose:'away',flow:'out'},
+  {t:'Labios sellados, sin pulsar',d:'Boquilla en la boca y labios cerrados a su alrededor. No presiones los botones mientras inhalas.',dur:2,lung:.12,pose:'mouth'},
+  {t:'Inspira rápido y profundo',d:'Inspira de forma rápida y tan profundamente como puedas. Se oye un zumbido: es la cápsula girando.',dur:3.4,lung:1,pose:'mouth',flow:'in',drug:true,say:'zzzzz…',sayAt:.3,wn:['#e8a13a','#ffffff',.8]},
+  {t:'Aguanta unos 5 s',d:'Saca el inhalador y contén el aire unos 5 segundos (animación acelerada).',dur:4,lung:1,pose:'away',count:{from:0,to:5,dec:0,label:'apnea',ok:true}},
+  {t:'Comprueba la cápsula',d:'Abre el inhalador: si queda polvo, repite la inhalación (sin pulsar los botones). Retira la cápsula vacía, tírala y cierra.',dur:3.4,lung:.5,pose:'rest',cap:0}]},
+ accuhaler:{aria:'Animación de técnica con inhalador Accuhaler',art:ART.accu,tip:[-22,0],init:{cap:0,cover:0,ctr:60},phases:[
+  {t:'Abre el dispositivo',d:'Con el pulgar en el hueco, empuja hacia fuera hasta el tope: se oye un clic y queda al descubierto la boquilla.',dur:2.8,lung:.5,pose:'rest',cap:1,say:'¡clic!',sayAt:.5},
+  {t:'Desliza la palanca',d:'Boquilla hacia ti, desliza la palanca hasta el tope (clic): queda lista una dosis y el contador baja. No muevas la palanca otra vez sin inhalar: se pierde la dosis.',dur:3.2,lung:.5,pose:'rest',cover:1,ctr:[60,59],say:'¡clic! contador −1',sayAt:.4},
+  {t:'Espira lejos del inhalador',d:'Con el aparato lejos de la boca, espira todo el aire que razonablemente puedas, sin soplar dentro.',dur:2.4,lung:.12,pose:'away',flow:'out'},
+  {t:'Labios sobre la boquilla',d:'Coloca la boquilla en los labios. La inspiración es por la boca, no por la nariz.',dur:2,lung:.12,pose:'mouth'},
+  {t:'Inspira progresivo e intenso',d:'Inspira de forma progresiva e intensa a través del dispositivo.',dur:3.4,lung:1,pose:'mouth',flow:'in',drug:true},
+  {t:'Aguanta unos 10 s',d:'Retira el dispositivo y aguanta la respiración unos 10 segundos o todo el tiempo posible (acelerado). Espira despacio.',dur:5,lung:1,pose:'away',count:{from:0,to:10,dec:0,label:'apnea',ok:true}},
+  {t:'Cierra',d:'Desliza el pulgar hacia ti hasta el final: la palanca vuelve sola. Si lleva corticoide, enjuágate la boca.',dur:3.2,lung:.5,pose:'rest',cap:0,cover:0,say:'cerrado',sayAt:.4}]},
+ mist:{aria:'Animación de técnica con inhalador Respimat',art:ART.mist,tip:[-28,-27],init:{cap:0},phases:[
+  {t:'Gira la base (tapa cerrada)',d:'Con la tapa cerrada, gira la base transparente en el sentido de las flechas hasta el clic (media vuelta).',dur:3,lung:.5,pose:'rest',twist:true,say:'¡clic!',sayAt:.7},
+  {t:'Abre la tapa',d:'Abre la tapa por completo.',dur:2,lung:.5,pose:'rest',cap:1},
+  {t:'Espira lenta y profundamente',d:'Espira lejos de la boquilla.',dur:2.4,lung:.12,pose:'away',flow:'out'},
+  {t:'Labios sellados, sin tapar válvulas',d:'Cierra los labios alrededor de la boquilla sin cubrir las válvulas de aire y apunta hacia el fondo de la garganta.',dur:2,lung:.12,pose:'mouth'},
+  {t:'Inspira lento y pulsa',d:'Mientras inspiras lenta y profundamente por la boca, pulsa el botón de liberación y sigue inspirando lentamente mientras te resulte cómodo.',dur:5.4,lung:1,pose:'mouth',press:true,noSpray:true,flow:'in',drug:true},
+  {t:'Aguanta hasta 10 s',d:'Contén la respiración 10 segundos o todo lo que puedas (acelerado).',dur:5,lung:1,pose:'away',count:{from:0,to:10,dec:0,label:'apnea',ok:true}},
+  {t:'Cierra y repite si procede',d:'Cierra la tapa. Si la pauta es de 2 pulsaciones, repite gira–abre–pulsa. Si lleva corticoide, enjuágate la boca.',dur:3.2,lung:.5,pose:'rest',cap:0}]}
+};
+(function(){
+  const sp=document.getElementById('coachSpiro'); if(sp) mountCoach(sp,COACH_SPIRO);
+  const box=document.getElementById('coachInh'); if(!box) return;
+  const chips=document.querySelectorAll('#coachChips button');
+  function sel(k){chips.forEach(c=>c.classList.toggle('sel',c.dataset.k===k)); if(box._destroy)box._destroy(); mountCoach(box,COACH_INH[k]);}
+  chips.forEach(c=>c.onclick=()=>sel(c.dataset.k)); sel('mdi');
+})();
+</script>
+</body>
+</html>
