@@ -121,6 +121,14 @@ td.price,td.eur{text-align:right;white-space:nowrap;font-weight:700;color:var(--
  table td{border:0;padding:.2rem 0;text-align:left!important;display:flex;gap:.6rem;justify-content:space-between}
  table td::before{content:attr(data-label);color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;flex:none;padding-top:.15rem}
 }
+@media(max-width:560px){
+ #infantil table,#asma table,#spiroPedResult table{display:table;width:100%;font-size:.8rem}
+ #infantil tbody,#asma tbody,#spiroPedResult tbody{display:table-row-group}
+ #infantil table tr:first-child:has(th),#asma table tr:first-child:has(th),#spiroPedResult table tr:first-child:has(th){display:table-row}
+ #infantil table tr,#asma table tr,#spiroPedResult table tr{display:table-row;border:0;padding:0;margin:0;background:none}
+ #infantil table td,#infantil table th,#asma table td,#asma table th,#spiroPedResult table td,#spiroPedResult table th{display:table-cell;width:auto;padding:.35rem .35rem;border-bottom:1px solid var(--line);vertical-align:top}
+ #infantil table td::before,#asma table td::before,#spiroPedResult table td::before{content:none}
+}
 .ccaa-item{background:var(--surface-2);border-left:3px solid var(--brand);border-radius:8px;padding:.6rem .85rem;margin-top:.5rem;font-size:.85rem}
 .svg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.8rem;margin-top:.7rem}
 .svg-fig{background:var(--illus);border:1px solid var(--line);border-radius:12px;padding:.5rem .5rem .65rem;text-align:center}
@@ -280,6 +288,7 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
     <button role="tab" aria-selected="true" data-tab="inicio"><svg class="ic"><use href="#i-home"/></svg>Inicio</button>
     <button role="tab" aria-selected="false" data-tab="epoc"><svg class="ic"><use href="#i-lungs"/></svg>EPOC</button>
     <button role="tab" aria-selected="false" data-tab="asma"><svg class="ic"><use href="#i-wind"/></svg>Asma</button>
+    <button role="tab" aria-selected="false" data-tab="infantil"><svg class="ic"><use href="#i-wind"/></svg>Asma infantil</button>
     <button role="tab" aria-selected="false" data-tab="medicamentos"><svg class="ic"><use href="#i-pill"/></svg>Medicamentos</button>
     <button role="tab" aria-selected="false" data-tab="costes"><svg class="ic"><use href="#i-euro"/></svg>Costes</button>
     <button role="tab" aria-selected="false" data-tab="espiro"><svg class="ic"><use href="#i-activity"/></svg>Espirometría</button>
@@ -292,10 +301,11 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
 
 <section id="inicio" class="active">
   <h2>Herramienta clínica para Atención Primaria</h2>
-  <p class="lead">Basada en GesEPOC 2025 · GOLD 2026 · GEMA 5.5 · GINA 2026</p>
+  <p class="lead">Basada en GesEPOC 2025 · GOLD 2026 · GEMA 6.0 · GINA 2026</p>
   <div class="home-grid">
     <div class="home-tile c-epoc" data-tab="epoc"><div class="tic"><svg class="ic"><use href="#i-lungs"/></svg></div><h4>EPOC</h4><p>Evaluar y tratar</p></div>
     <div class="home-tile c-asma" data-tab="asma"><div class="tic"><svg class="ic"><use href="#i-wind"/></svg></div><h4>Asma</h4><p>Control y escalada</p></div>
+    <div class="home-tile c-asma" data-tab="infantil"><div class="tic"><svg class="ic"><use href="#i-wind"/></svg></div><h4>Asma infantil</h4><p>Niño y adolescente</p></div>
     <div class="home-tile" data-tab="medicamentos"><div class="tic"><svg class="ic"><use href="#i-pill"/></svg></div><h4>Medicamentos</h4><p>Guía rápida</p></div>
     <div class="home-tile" data-tab="costes"><div class="tic"><svg class="ic"><use href="#i-euro"/></svg></div><h4>Costes</h4><p>PVP 2026</p></div>
     <div class="home-tile" data-tab="espiro"><div class="tic"><svg class="ic"><use href="#i-activity"/></svg></div><h4>Espirometría</h4><p>Curvas y técnica</p></div>
@@ -324,11 +334,12 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
       <li>GOLD 2026: una exacerbación moderada ya justifica intensificar.</li>
       <li>LABA/LAMA como base; ICS si eosinófilos ≥ 300/µL o exacerbaciones repetidas.</li>
       <li>Herramientas de seguimiento: RADAR control, actividad de enfermedad.</li></ul></div></details>
-    <details><summary>Asma · GEMA 5.5 + GINA 2026</summary><div class="content"><ul style="padding-left:1rem">
-      <li>Objetivo: control clínico y remisión.</li>
-      <li>Terapia antiinflamatoria desde el inicio (ICS-formoterol MART).</li>
-      <li>Ensayo terapéutico con ICS si espirometría no concluyente.</li>
-      <li>Reducir el uso de SABA como rescate.</li></ul></div></details>
+    <details><summary>Asma · GEMA 6.0 + GINA 2026</summary><div class="content"><ul style="padding-left:1rem">
+      <li>Objetivo: remisión clínica (treat-to-target), para cualquier gravedad.</li>
+      <li>Todo asma debe recibir GCI: diario, como rescate antiinflamatorio (GCI-formoterol) o en MART.</li>
+      <li>SABA solo: desaconsejado en adultos.</li>
+      <li>Obstrucción: FEV1/FVC bajo el límite inferior de la normalidad (LIN, Z-score), no &lt; 0,70 fijo.</li>
+      <li>Incluye asma infantil (pestaña propia) con escalones y crisis pediátricas.</li></ul></div></details>
   </div>
   <div class="card">
     <h3>Glosario de siglas</h3>
@@ -418,7 +429,9 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
       <p>Interacción genética y ambiente: atopia, alérgenos (ácaros, pólenes, epitelios, hongos), exposición laboral, infecciones virales, obesidad, rinitis y rinosinusitis, y <strong>tabaco</strong>.</p></div></details>
     <details><summary>Diagnóstico</summary><div class="content">
       <p><strong>Clínica:</strong> sibilancias, disnea, tos y opresión torácica variables en el tiempo e intensidad, con predominio nocturno o desencadenados.</p>
-      <p><strong>Objetivo:</strong> limitación variable al flujo aéreo: reversibilidad tras broncodilatador (aumento de FEV1 ≥ 12 % y ≥ 200 ml), variabilidad del PEF, o prueba de provocación. Una espirometría normal no excluye asma. El FeNO y los eosinófilos orientan a inflamación tipo 2.</p></div></details>
+      <p><strong>Espirometría con broncodilatador</strong> (prueba de primera elección). Obstrucción: FEV1/FVC por debajo del <strong>límite inferior de la normalidad (LIN)</strong>, Z-score ≈ −1,645; informar LIN y Z-score en lugar del punto fijo 0,70 y de porcentajes aislados.</p>
+      <p><strong>Prueba broncodilatadora:</strong> 4 inhalaciones de 100 µg de salbutamol con cámara y repetir a los 15 min. Positiva: ΔFEV1 ≥ 12 % y ≥ 200 ml, o &gt; 10 % del teórico de FEV1 o FVC. Alternativa: PEF &gt; 20 %.</p>
+      <p><strong>Si la espirometría no es concluyente:</strong> variabilidad del PEF ≥ 20 % (≥ 3 días de una semana, registro de 2 semanas), FeNO ≥ 40 ppb (apoya, no confirma; normal no excluye), provocación bronquial (metacolina: más útil para descartar; manitol: para confirmar) y, en casos seleccionados, <strong>oscilometría</strong> como prueba complementaria, preferentemente especializada. Una espirometría normal no excluye asma.</p></div></details>
     <details><summary>Papel del tabaco</summary><div class="content">
       <p>En asmáticos fumadores el control es peor, hay más exacerbaciones y menor respuesta a los corticoides inhalados. Es obligado ofrecer deshabituación. Si hay obstrucción persistente y tabaquismo importante, valorar superposición asma-EPOC.</p></div></details>
   </div>
@@ -439,26 +452,154 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
     <div class="field"><label for="saba">Uso de SABA (rescate) por semana</label>
       <select id="saba"><option value="0">Ninguno o casi nunca</option><option value="1">≤ 2 veces/semana</option><option value="2">&gt; 2 veces/semana</option><option value="3">Diario o casi diario</option></select></div>
     <div class="field"><label for="asmaTto">Tratamiento de mantenimiento actual</label>
-      <select id="asmaTto"><option value="0">Ninguno o solo SABA</option><option value="1">ICS-formoterol a demanda o ICS dosis baja (paso 1-2)</option><option value="2">ICS-formoterol/ICS-LABA dosis baja mantenida (paso 3)</option><option value="3">ICS-LABA dosis media (paso 4)</option><option value="4">ICS-LABA dosis alta ± LAMA u otros (paso 5)</option></select></div>
+      <select id="asmaTto"><option value="0">Ninguno o solo SABA</option><option value="1">GCI-formoterol a demanda o GCI dosis baja (escalón 1-2)</option><option value="2">GCI dosis baja + LABA (escalón 3)</option><option value="3">GCI dosis media + LABA (escalón 4)</option><option value="4">GCI dosis alta + LABA ± LAMA, o biológico (escalón 5-6)</option></select></div>
     <p class="small-note">Si calculas antes el ACT (arriba), se usará en la valoración.</p>
     <button class="btn" onclick="evalAsma()">Obtener sugerencia</button>
     <div id="asmaResult" aria-live="polite"></div>
   </div>
   <div class="card">
-    <h3>Algoritmo terapéutico resumido</h3>
-    <details><summary>Paso inicial y escalada</summary><div class="content">
-      <p><strong>Base:</strong> ICS-formoterol (MART) en mayores de 12 años.</p>
-      <p><strong>Paso 1-2:</strong> ICS-formoterol a demanda o dosis baja mantenida.</p>
-      <p><strong>Paso 3:</strong> ICS-formoterol dosis baja mantenida + rescate.</p>
-      <p><strong>Paso 4:</strong> ICS-formoterol dosis media (MART).</p>
-      <p><strong>Paso 5:</strong> añadir LAMA y derivar a neumología/alergología para fenotipar y valorar biológicos.</p>
-      <p class="small-note">Numeración GINA (5 pasos); GEMA usa 6 escalones.</p></div></details>
-    <details><summary>Remisión clínica (GEMA 5.5)</summary><div class="content">
-      <p>Objetivo: sin síntomas, función pulmonar normal, sin exacerbaciones y sin rescate durante ≥ 12 meses.</p></div></details>
+    <h3>Tratamiento escalonado · GEMA 6.0</h3>
+    <details open><summary>Escalones 1 a 6 (adulto y adolescente)</summary><div class="content">
+      <table>
+        <tr><th>Escalón</th><th>Mantenimiento</th><th>Rescate</th></tr>
+        <tr><td><b>1</b></td><td>Sin mantenimiento</td><td>GCI-formoterol a demanda (RAI, preferente) o GCI-SABA</td></tr>
+        <tr><td><b>2</b></td><td>GCI dosis baja (alternativa: ARLT)</td><td>GCI-formoterol o GCI-SABA</td></tr>
+        <tr><td><b>3</b></td><td>GCI dosis baja + LABA</td><td>MART (budesonida o beclometasona + formoterol)</td></tr>
+        <tr><td><b>4</b></td><td>GCI dosis media + LABA (valorar LAMA)</td><td>MART o GCI-SABA</td></tr>
+        <tr><td><b>5</b></td><td>GCI dosis alta + LABA + LAMA; derivar</td><td>Según el LABA usado</td></tr>
+        <tr><td><b>6</b></td><td>Añadir biológico según fenotipo (o GCO)</td><td>Según el LABA usado</td></tr>
+      </table>
+      <p class="small-note">SABA solo únicamente si no hay GCI-formoterol ni GCI-SABA disponible, o en pacientes muy seleccionados (síntomas infrecuentes, sin exacerbaciones ni factores de riesgo, función normal). Con un LABA que no sea formoterol, rescate con GCI-SABA, no con GCI-formoterol.</p></div></details>
+    <details><summary>Rescate antiinflamatorio (RAI) y MART</summary><div class="content">
+      <p><strong>RAI:</strong> el rescate debe aportar también GCI. En el escalón 1 el tratamiento preferente es budesonida/formoterol a demanda (recomendación A), aunque no figure en la ficha técnica para esa indicación.</p>
+      <p><strong>MART</strong> (mantenimiento y alivio con un solo inhalador): budesonida/formoterol o beclometasona extrafina/formoterol 100/6. Reduce exacerbaciones; considerar sobre todo si hubo exacerbaciones. No extrapolar a otras combinaciones. Requiere educación: dosis máxima diaria, plan de acción por escrito y actuación si aumenta el rescate.</p>
+      <p><strong>Señal de alarma:</strong> SABA más de 2 veces al mes (sin contar ejercicio ni RAI), ≥ 3 envases al año, exacerbación previa o FEV1 &lt; 80 % indican control inadecuado y necesidad de mantenimiento.</p></div></details>
+    <details><summary>Dosis de GCI (adulto)</summary><div class="content">
+      <table>
+        <tr><th>GCI (µg/día)</th><th>Baja</th><th>Media</th><th>Alta</th></tr>
+        <tr><td>Budesonida</td><td>200-400</td><td>401-800</td><td>801-1.600</td></tr>
+        <tr><td>Beclometasona</td><td>200-500</td><td>501-1.000</td><td>1.001-2.000</td></tr>
+        <tr><td>Beclometasona extrafina</td><td>100-200</td><td>201-400</td><td>&gt; 400</td></tr>
+        <tr><td>Fluticasona propionato</td><td>100-250</td><td>251-500</td><td>501-1.000</td></tr>
+        <tr><td>Fluticasona furoato</td><td>—</td><td>92</td><td>184</td></tr>
+        <tr><td>Ciclesonida</td><td>80-160</td><td>161-320</td><td>321-1.280</td></tr>
+      </table>
+      <p class="small-note">Rangos aproximados, no equivalencias exactas de potencia. Al cambiar de molécula o dispositivo, reeducar la técnica.</p></div></details>
+    <details><summary>Antes de subir y al bajar</summary><div class="content">
+      <p><strong>Antes de subir:</strong> confirmar diagnóstico, adherencia (TAI y dispensación), técnica, rescate, desencadenantes y comorbilidad. No intensificar de forma automática, sobre todo antes de dosis altas de GCI, triple terapia o biológico. La triple terapia no debe retrasar el fenotipado si se sospecha asma grave.</p>
+      <p><strong>Al bajar:</strong> con ≥ 3 meses de control, reducir de forma prudente. No bajar con exacerbaciones recientes, FEV1 bajo, mala adherencia o técnica deficiente. No retirar del todo el GCI en el adulto con diagnóstico confirmado.</p>
+      <p>Montelukast: advertir de posibles efectos neuropsiquiátricos; no sustituye al GCI.</p></div></details>
+    <details><summary>Objetivo: remisión clínica (GEMA 6.0)</summary><div class="content">
+      <p>Estrategia <em>treat-to-target</em>: alcanzar y mantener la remisión clínica lo antes posible, con inhalados o con biológicos, evitando la inercia terapéutica.</p>
+      <p><strong>Criterios de consenso SEPAR-REMAS</strong> (valorados con biológico a los 12 meses): ACT ≥ 20; sin rescate; sin exacerbaciones ni corticoides sistémicos; FEV1 ≥ 80 % (o &gt; 90 % de su mejor marca) y prueba broncodilatadora negativa; todo ello mantenido ≥ 12 meses, indicando si es con o sin tratamiento.</p></div></details>
+    <details><summary>Control del asma en el adulto</summary><div class="content">
+      <p>Dos dominios: control actual (síntomas, rescate, función) y riesgo futuro (exacerbaciones, pérdida de función, efectos adversos).</p>
+      <p><strong>Bien controlada:</strong> síntomas diurnos y rescate ≤ 2 días al mes, sin limitación ni síntomas nocturnos, FEV1 ≥ 80 % (Z-score ≥ −1,64) y sin exacerbaciones. <strong>Mal controlada:</strong> ≥ 3 características de parcialmente controlada, o ≥ 1 exacerbación al año.</p>
+      <p>ACT ≥ 20 bien controlada; 16-19 parcial; ≤ 15 mal. ACT/ACQ no deben ser la única herramienta; existe también el AIRQ (control + riesgo).</p></div></details>
+    <details><summary>Asma grave y biológicos</summary><div class="content">
+      <p>Asma grave: no controlada pese a tratamiento optimizado de alta intensidad, con buena adherencia y factores corregidos. Fenotipar (eosinófilos, FeNO, IgE) en una unidad especializada.</p>
+      <p>Biológicos: omalizumab, mepolizumab, reslizumab, benralizumab, dupilumab, tezepelumab y <strong>depemokimab</strong> (nuevo, anti-IL-5 de acción ultraprolongada, 100 mg SC cada 6 meses). Valorar respuesta a los 4-6 meses y a los 12 meses.</p></div></details>
+    <details><summary>Crisis de asma en el adulto</summary><div class="content">
+      <p><strong>Leve-moderada:</strong> salbutamol 200-800 µg con cámara (2-8 inhalaciones de 100 µg) cada 10-15 min durante la 1.ª hora; prednisona 50 mg al día 5-7 días, precoz (en la 1.ª hora); bromuro de ipratropio asociado en las moderadas. En domicilio, MART si la usa.</p>
+      <p><strong>Grave:</strong> oxígeno con saturación objetivo &gt; 92 % (&gt; 95 % en embarazo o cardiopatía), SABA + ipratropio, corticoide sistémico, sulfato de magnesio 2 g IV en 20 min solo en casos seleccionados (FEV1 &lt; 25-30 %, hipoxemia persistente o sin respuesta). Derivar a urgencias.</p>
+      <p>No usar teofilina ni antibióticos de rutina. Adrenalina solo en anafilaxia o angioedema. Al alta: revisar plan de acción y optimizar el mantenimiento.</p></div></details>
     <details><summary>Ensayo terapéutico con ICS</summary><div class="content">
       <p>Si espirometría no concluyente y sospecha alta: 4-6 semanas con ICS a dosis media-baja y reevaluar. Si mejoría significativa, apoyar diagnóstico de asma.</p></div></details>
   </div>
 </section>
+<section id="infantil">
+  <h2><svg class="ic"><use href="#i-wind"/></svg>Asma infantil · Niño y adolescente</h2>
+  <p class="small-note" style="margin:-.4rem 0 .8rem">Resumen de GEMA 6.0 (capítulos 2, 5 y 8). Dosis y escalones orientativos: comprueba siempre la ficha técnica y el peso del niño.</p>
+
+  <div class="card">
+    <h3>Diagnóstico y función pulmonar</h3>
+    <details><summary>Espirometría en el niño</summary><div class="content">
+      <p>Es la prueba básica. Fiable con buena técnica desde los 3-4 años; a partir de los 5-6 años el diagnóstico funcional es como en el adulto. Que sea normal no excluye asma, por eso se repite periódicamente.</p>
+      <p><strong>Obstrucción:</strong> FEV1/FVC por debajo del límite inferior de la normalidad (Z-score −1,64), con valores de referencia para edad, sexo, talla y etnia. El cociente FEV1/FVC se relaciona mejor con la gravedad que el FEV1. El FEF25-75 % no aporta información útil.</p>
+      <p><strong>Broncodilatación (siempre):</strong> positiva si el FEV1 sube ≥ 12 % del basal o ≥ 9 % del teórico. En niños, una espiración de 2-3 s puede valer si un experto confirma que la maniobra es correcta.</p>
+      <p>Si hay dudas: provocación con metacolina o test de ejercicio (muy específico, poco sensible).</p></div></details>
+    <details><summary>Gravedad y control</summary><div class="content">
+      <p><strong>Gravedad</strong> (según el escalón mínimo para el control): leve = escalones 1-2; moderada = 3-4; grave = 5-6. Provisional al diagnóstico: leve si solo hay síntomas episódicos; moderada si hay síntomas entre crisis (risa, llanto, ejercicio); grave si hay síntomas persistentes, ciclos de corticoide oral, sibilancias al mínimo esfuerzo o función alterada.</p>
+      <p><strong>Control:</strong> c-ACT 4-11 años (mal controlado &lt; 20); CAN 2-14 años (mal controlado ≥ 8); ACT ≥ 12 años (&lt; 20). Evaluar también el riesgo futuro.</p>
+      <p><strong>Factores de riesgo de exacerbación:</strong> sin control actual, ≥ 1 exacerbación grave el último año, no usar GCI o mala técnica/adherencia, rescate excesivo (≥ 3 inhaladores al año), inflamación tipo 2, FEV1 bajo, tabaco ambiental, alérgenos, obesidad, rinitis, problemas psicosociales.</p></div></details>
+  </div>
+
+  <div class="card">
+    <h3>Tratamiento de mantenimiento por escalones</h3>
+    <table>
+      <tr><th>Escalón</th><th>&lt; 4 años</th><th>≥ 4 años</th></tr>
+      <tr><td><b>1</b></td><td colspan="2">Sin control. SABA a demanda. Con factores de riesgo, pasar al escalón 2.</td></tr>
+      <tr><td><b>2</b></td><td colspan="2">GCI dosis baja (de elección). Alternativa: ARLT.</td></tr>
+      <tr><td><b>3</b></td><td>GCI dosis media; o GCI baja + ARLT; o GCI baja + LABA (3-4 años, individualizado)</td><td>GCI baja + LABA; o GCI media; o GCI baja + ARLT</td></tr>
+      <tr><td><b>4</b></td><td>GCI media + ARLT; o GCI media + LABA (individualizado)</td><td>GCI media + LABA; o GCI media + ARLT. ≥ 12 años: valorar MART</td></tr>
+      <tr><td><b>5</b></td><td colspan="2">GCI dosis alta + LABA (o + ARLT). Si no hay control: añadir ARLT o tiotropio. Control hospitalario coordinado con AP</td></tr>
+      <tr><td><b>6</b></td><td>Añadir ARLT, tiotropio o azitromicina; biológico o GCO como alternativa</td><td>Biológico, tiotropio o GCO (ver asma grave)</td></tr>
+    </table>
+    <details><summary>Notas de uso</summary><div class="content">
+      <ul style="padding-left:1rem">
+        <li>GCI: primera línea a cualquier edad (recomendación R1). Son seguros a dosis habituales; pueden frenar algo el crecimiento al inicio (1-3 años), sin efecto sobre la talla final a dosis habituales.</li>
+        <li>LABA: autorizado desde los 4 años; nunca en monoterapia. Tiotropio: desde los 6 años (5 µg/día) tras GCI + LABA a dosis media/alta.</li>
+        <li>ARLT: menor efecto que los GCI; vigilar irritabilidad, cefalea y trastornos del sueño. Si no hay control con GCI baja, subir GCI antes que añadir ARLT.</li>
+        <li>≥ 12 años: MART (budesonida/formoterol, hasta 12 inhalaciones al día) y rescate antiinflamatorio GCI-SABA. Entre 5 y 11 años la evidencia es insuficiente.</li>
+        <li>Rescate: SABA a demanda, con cámara. Un uso excesivo de SABA indica riesgo.</li>
+        <li>Beclometasona extrafina: no aprobada en España en menores de 18 años.</li>
+        <li>Sibilancias episódicas virales en lactantes y preescolares: respuesta limitada; hacer ensayo terapéutico y retirar si no responde. Los GCI no modifican la historia natural.</li>
+        <li>Inmunoterapia con alérgenos estandarizados (subcutánea o sublingual) en pacientes sensibilizados bien seleccionados.</li></ul></div></details>
+    <details><summary>Dosis de GCI en el niño (µg/día)</summary><div class="content">
+      <table>
+        <tr><th>&lt; 12 años</th><th>Baja</th><th>Media</th><th>Alta</th></tr>
+        <tr><td>Budesonida</td><td>100-200</td><td>&gt; 200-400</td><td>&gt; 400</td></tr>
+        <tr><td>Fluticasona propionato</td><td>50-100</td><td>&gt; 100-250</td><td>&gt; 250</td></tr>
+      </table>
+      <table style="margin-top:.6rem">
+        <tr><th>≥ 12 años</th><th>Baja</th><th>Media</th><th>Alta</th></tr>
+        <tr><td>Beclometasona (convencional)</td><td>200-500</td><td>&gt; 500-1.000</td><td>&gt; 1.000</td></tr>
+        <tr><td>Budesonida</td><td>200-400</td><td>&gt; 400-800</td><td>&gt; 800</td></tr>
+        <tr><td>Fluticasona propionato</td><td>100-250</td><td>&gt; 250-500</td><td>&gt; 500</td></tr>
+        <tr><td>Fluticasona furoato</td><td>—</td><td>92</td><td>184</td></tr>
+        <tr><td>Ciclesonida</td><td>80-160</td><td>&gt; 160-320</td><td>&gt; 320</td></tr>
+      </table></div></details>
+  </div>
+
+  <div class="card">
+    <h3>Crisis de asma en el niño</h3>
+    <p class="small-note" style="margin:-.3rem 0 .8rem">Pulmonary Score + saturación. Si no concuerdan, se usa la mayor gravedad.</p>
+    <div class="grid2">
+      <div class="field"><label for="pcAge">Edad</label>
+        <select id="pcAge"><option value="0">&lt; 6 años</option><option value="1">≥ 6 años</option></select></div>
+      <div class="field"><label for="pcFR">Frecuencia respiratoria (rpm)</label><input type="number" id="pcFR" min="0" inputmode="numeric" placeholder="Ej. 40"></div>
+      <div class="field"><label for="pcSib">Sibilancias</label>
+        <select id="pcSib"><option value="0">No</option><option value="1">Al final de la espiración</option><option value="2">Toda la espiración (fonendo)</option><option value="3">Audibles sin fonendo</option></select></div>
+      <div class="field"><label for="pcECM">Esternocleidomastoideo</label>
+        <select id="pcECM"><option value="0">Sin uso</option><option value="1">Incremento leve</option><option value="2">Aumentado</option><option value="3">Actividad máxima</option></select></div>
+      <div class="field"><label for="pcSat">SaO2 (%)</label><input type="number" id="pcSat" min="50" max="100" inputmode="numeric" placeholder="Ej. 95"></div>
+      <div class="field"><label for="pcPeso">Peso (kg, opcional)</label><input type="number" id="pcPeso" min="1" max="120" step="0.1" inputmode="decimal" placeholder="Ej. 20"></div>
+    </div>
+    <button class="btn" onclick="evalCrisisPed()">Valorar crisis</button>
+    <div id="pcResult" aria-live="polite"></div>
+    <button class="gr-link" data-go="derivar" style="margin-top:.6rem">Criterios de derivación en niños →</button>
+    <details style="margin-top:.8rem"><summary>Alta tras la crisis</summary><div class="content">
+      <ul style="padding-left:1rem">
+        <li>Rescate: broncodilatador de acción rápida (con GCI si está indicado), adaptado a la edad.</li>
+        <li>Ciclo corto de corticoide oral si precisa.</li>
+        <li>Revisar adherencia y técnica; valorar iniciar GCI de mantenimiento (una exacerbación es factor de riesgo).</li>
+        <li>Plan de acción por escrito y revisión por su pediatra en 48-72 h.</li></ul></div></details>
+  </div>
+
+  <div class="card">
+    <h3>Asma grave en el niño y educación</h3>
+    <details><summary>Biológicos por edad</summary><div class="content">
+      <p>Indicados en asma grave no controlada, en unidad especializada: <strong>omalizumab, mepolizumab y dupilumab desde 6 años</strong>; <strong>tezepelumab y depemokimab desde 12 años</strong>. Todos subcutáneos.</p>
+      <p>Antes: confirmar diagnóstico, adherencia, técnica, comorbilidades (rinitis, obesidad, reflujo) y control ambiental.</p></div></details>
+    <details><summary>Educación y seguimiento</summary><div class="content">
+      <ul style="padding-left:1rem">
+        <li>Educación del niño y la familia, con plan de acción personalizado por escrito (R1).</li>
+        <li>Revisar la técnica de inhalación en cada visita; cámara con mascarilla o boquilla según edad.</li>
+        <li>Calendario de síntomas en asma leve-moderada; PEF en asma moderada de difícil control o grave.</li>
+        <li>Valorar ansiedad, depresión, riesgos sociales y sobrecarga de los cuidadores.</li></ul></div></details>
+  </div>
+</section>
+
 <!-- ================= MEDICAMENTOS ================= -->
 <section id="medicamentos">
   <h2><svg class="ic"><use href="#i-pill"/></svg>Vademécum rápido · EPOC y Asma</h2>
@@ -514,7 +655,7 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
       <tr><td class="gen-name">Fluticasona/Salmeterol</td><td class="brand-name">Seretide, Airflusal</td><td><span class="device-tag">Accuhaler</span><span class="device-tag">MDI</span></td><td class="price">41,28 €</td></tr>
       <tr><td class="gen-name">Fluticasona furoato/Vilanterol</td><td class="brand-name">Relvar Ellipta</td><td><span class="device-tag">Ellipta</span></td><td class="price">44,80 €</td></tr>
     </table>
-    <p class="small-note">Budesonida/Formoterol es el inhalador preferente para la pauta MART (mantenimiento + rescate) según GEMA 5.5 y GINA 2026. <span class="badge asma">MART</span></p>
+    <p class="small-note">Budesonida/formoterol y beclometasona extrafina/formoterol (100/6) son las combinaciones con MART autorizado; la pauta MART y el rescate antiinflamatorio (RAI) son de elección según GEMA 6.0 y GINA 2026. <span class="badge asma">MART</span></p>
 
     <h4>ICS en monoterapia</h4>
     <table>
@@ -543,13 +684,14 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
     <table>
       <tr><th>Fármaco</th><th>Nombres comerciales</th><th>Indicación principal</th><th>PVP aprox.</th></tr>
       <tr><td class="gen-name">Montelukast</td><td class="brand-name">Singulair, Montelukast, Pluralais, Monkasta</td><td>Asma (mantenimiento)</td><td class="price">20,36 €</td></tr>
-      <tr><td class="gen-name">Omalizumab</td><td class="brand-name">Xolair</td><td>Asma grave alérgica (anti-IgE)</td><td class="price">Hospitalario</td></tr>
-      <tr><td class="gen-name">Mepolizumab</td><td class="brand-name">Nucala</td><td>Asma grave eosinofílica (anti-IL-5)</td><td class="price">Hospitalario</td></tr>
+      <tr><td class="gen-name">Omalizumab</td><td class="brand-name">Xolair</td><td>Asma grave alérgica (anti-IgE), desde 6 años</td><td class="price">Hospitalario</td></tr>
+      <tr><td class="gen-name">Mepolizumab</td><td class="brand-name">Nucala</td><td>Asma grave eosinofílica (anti-IL-5), desde 6 años</td><td class="price">Hospitalario</td></tr>
       <tr><td class="gen-name">Benralizumab</td><td class="brand-name">Fasenra</td><td>Asma grave eosinofílica (anti-IL-5R)</td><td class="price">Hospitalario</td></tr>
-      <tr><td class="gen-name">Dupilumab</td><td class="brand-name">Dupixent</td><td>Asma grave T2 (anti-IL-4/IL-13)</td><td class="price">Hospitalario</td></tr>
-      <tr><td class="gen-name">Tezepelumab</td><td class="brand-name">Tezspire</td><td>Asma grave (anti-TSLP)</td><td class="price">Hospitalario</td></tr>
+      <tr><td class="gen-name">Dupilumab</td><td class="brand-name">Dupixent</td><td>Asma grave T2 (anti-IL-4/IL-13), desde 6 años</td><td class="price">Hospitalario</td></tr>
+      <tr><td class="gen-name">Tezepelumab</td><td class="brand-name">Tezspire</td><td>Asma grave (anti-TSLP), desde 12 años</td><td class="price">Hospitalario</td></tr>
+      <tr><td class="gen-name">Depemokimab</td><td class="brand-name">—</td><td>Asma grave eosinofílica (anti-IL-5 ultraprolongado, 100 mg SC cada 6 meses), desde 12 años</td><td class="price">Hospitalario</td></tr>
     </table>
-    <p class="small-note">Los biológicos requieren derivación a Neumología y cumplimiento de criterios de asma grave. Dispensación hospitalaria. Fuente: GEMA 5.5 / GINA 2026.</p>
+    <p class="small-note">Los biológicos requieren derivación a Neumología y cumplimiento de criterios de asma grave. Dispensación hospitalaria. Fuente: GEMA 6.0 / GINA 2026.</p>
   </div>
 
   <div class="card">
@@ -734,6 +876,39 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
   </div>
 
   <div class="card">
+    <h3>Espirometría en el niño</h3>
+    <details><summary>Cuándo y cómo (GEMA 6.0)</summary><div class="content">
+      <ul style="padding-left:1rem">
+        <li>Fiable con buena técnica desde los <strong>3-4 años</strong>; desde los 5-6 años se interpreta como en el adulto. Que sea normal no excluye asma: repetir periódicamente.</li>
+        <li>Con niños pequeños, explicar con juegos y demostrar la maniobra; la enfermera debe animar y vigilar la calidad.</li>
+        <li>Una espiración de 2-3 segundos puede valer si un experto confirma visualmente que la maniobra es correcta.</li>
+        <li><strong>Siempre prueba broncodilatadora.</strong> El FEF25-75 % no aporta información útil.</li>
+        <li>Valores de referencia para edad, sexo, talla y etnia, expresados en Z-score; obstrucción si FEV1/FVC &lt; LIN (Z &lt; −1,64).</li>
+        <li>Si hay dudas: provocación con metacolina o test de esfuerzo.</li></ul></div></details>
+    <p class="small-note" style="margin-top:.6rem">Valores de referencia <strong>GLI-2012</strong> (Global Lung Function Initiative), 3-20 años, calculados en el propio dispositivo.</p>
+    <div class="grid2">
+      <div class="field"><label for="pSex">Sexo</label><select id="pSex"><option value="1">Niño</option><option value="2">Niña</option></select></div>
+      <div class="field"><label for="pEth">Etnia (GLI)</label><select id="pEth"><option value="1">Caucásica</option><option value="2">Afrodescendiente</option><option value="3">Asiática del noreste</option><option value="4">Asiática del sureste</option><option value="5">Otra o mixta</option></select></div>
+      <div class="field"><label for="pAge">Edad (años, admite decimales)</label><input type="number" id="pAge" step="0.1" min="3" max="20.9" inputmode="decimal" placeholder="Ej. 9.5"></div>
+      <div class="field"><label for="pHt">Talla (cm)</label><input type="number" id="pHt" min="80" max="220" inputmode="decimal" placeholder="Ej. 134"></div>
+      <div class="field"><label for="pFev">FEV1 pre-BD (ml)</label><input type="number" id="pFev" min="0" inputmode="numeric" placeholder="Ej. 1400"></div>
+      <div class="field"><label for="pFvc">FVC pre-BD (ml)</label><input type="number" id="pFvc" min="0" inputmode="numeric" placeholder="Ej. 1800"></div>
+    </div>
+    <div class="field"><label for="pPost">FEV1 post-BD (ml, opcional)</label><input type="number" id="pPost" min="0" inputmode="numeric" placeholder="Ej. 1600"></div>
+    <button class="btn" onclick="interpSpiroPed()">Calcular Z-score e interpretar</button>
+    <div id="spiroPedResult" aria-live="polite"></div>
+    <p class="small-note" style="margin-top:.6rem">Si tu espirómetro ya da el Z-score, úsalo. Esta calculadora aplica los mismos valores GLI-2012 y es de apoyo: la interpretación sigue siendo clínica.</p>
+    <details style="margin-top:.5rem"><summary>Validación de GLI-2012 en población española</summary>
+      <div class="small-note" style="margin-top:.4rem">
+        <p><b>3-6 años (Barcelona, 380 niños caucásicos sanos):</b> GLI se ajusta bien (Z medio FVC −0,35; FEV1 0,02). FEV1/FVC queda alto (+0,53, creciente con la edad: +0,21 a los 3 años, +0,74 a los 6), así que el LIN del cociente puede ser algo laxo. Los autores concluyen que GLI es apropiada y ajusta mejor que CANDELA a los 3-4 años. El grupo GLI recomienda FEV0,75 en vez de FEV1 de 3 a 6 años (no incluido aquí) y solo el 67,6 % logró un FEV1 válido.</p>
+        <p><b>7-14,9 años (Barcelona, resumen de congreso):</b> FVC (+0,74) y FEV1 (+0,66) quedan fuera de ±0,5 Z (los niños sanos soplan más que lo predicho); FEV1/FVC (−0,18) encaja. Los autores concluyen mal ajuste global y piden investigar antes de aplicar GLI. No hay artículo completo conocido.</p>
+        <p>Antes de GLI, en España se usaban CANDELA (&lt; 7 años) y Casan 1983 (≥ 7 años). Esta tarjeta no sustituye a la referencia de tu laboratorio.</p>
+        <p style="font-size:.74rem">Martín de Vicente C et al. Arch Bronconeumol 2018;54(1):24-30. doi:10.1016/j.arbres.2017.07.019 · Iglesias I et al. Eur Respir J 2014;44(Suppl 58):P4519. doi:10.1183/13993003/erj.44.Suppl_58.P4519 · Quanjer PH et al. Eur Respir J 2012;40:1324-43.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
     <h3>Criterios de derivación a Neumología</h3>
     <ul class="checklist" id="derivSpiro">
       <li><input type="checkbox"><span>Imposibilidad de obtener espirometría de calidad en paciente con sospecha de EPOC.</span></li>
@@ -774,6 +949,23 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
     <div class="chips" id="coachChips"><button data-k="mdi">Presurizado (IPDM)</button><button data-k="spacer">IPDM + cámara</button><button data-k="dpi">DPI genérico</button><button data-k="ellipta">Ellipta</button><button data-k="turbuhaler">Turbuhaler</button><button data-k="genuair">Genuair</button><button data-k="breezhaler">Breezhaler</button><button data-k="accuhaler">Accuhaler</button><button data-k="mist">Respimat</button></div>
     <div id="coachInh"></div>
   </div>
+  <div class="card">
+    <h3>Elección del dispositivo en el niño (AEP)</h3>
+    <table>
+      <tr><th>Edad</th><th>De elección</th><th>Alternativa</th></tr>
+      <tr><td><b>&lt; 4 años</b></td><td>Presurizado con cámara y mascarilla facial</td><td>Nebulizador con mascarilla</td></tr>
+      <tr><td><b>4-6 años</b></td><td>Presurizado con cámara y boquilla</td><td>Presurizado con cámara y mascarilla; nebulizador con mascarilla</td></tr>
+      <tr><td><b>&gt; 6 años</b></td><td>Polvo seco, o presurizado con cámara y boquilla</td><td>Presurizado activado por inspiración; nebulizador con boquilla</td></tr>
+    </table>
+    <details><summary>Notas</summary><div class="content">
+      <ul style="padding-left:1rem">
+        <li>Ningún niño que haga mal la técnica puede tener el asma controlada: enseñar y revisar en cada visita.</li>
+        <li>Polvo seco: necesita flujo inspiratorio de 30-60 l/min; no usar en niños pequeños ni en crisis moderadas o graves. Algún sistema no se recomienda antes de los 6 años.</li>
+        <li>Presurizado de autodisparo (Easy-Breathe, Autohaler): se activa con 18-30 l/min y evita la coordinación.</li>
+        <li>Mantener la cámara hasta que domine el polvo seco; el presurizado sin cámara, solo para mayores o adolescentes bien entrenados.</li>
+        <li>Nebulización: reservada a crisis graves o casos muy concretos; con cámara se logra el mismo efecto con menos efectos secundarios.</li></ul></div></details>
+  </div>
+
   <div class="card">
     <h3>Inhalador presurizado (IPDM / cartucho)</h3>
     <span class="badge epoc">Coordinación</span>
@@ -842,6 +1034,24 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
   </div>
 
   <div class="card">
+    <h3>Cámaras en el niño · mascarilla o boquilla</h3>
+    <details open><summary>Técnica según colaboración (AEP)</summary><div class="content">
+      <ul style="padding-left:1rem">
+        <li><strong>No colabora (lactantes y menores de 3-4 años):</strong> cámara con mascarilla flexible, bien ajustada cubriendo nariz y boca; unión rígida y segura cuanto menos colabore el niño. Si no respira bien a través de ella, contar 5-10 segundos de respiración.</li>
+        <li><strong>Colabora:</strong> sustituir la mascarilla por boquilla en cuanto sea capaz (la mascarilla añade espacio muerto): labios sellados, sin tapar con dientes ni lengua, disparo e inhalación lo más seguidos posible.</li>
+        <li>Una sola pulsación por dosis (más pulsaciones pierden hasta un 30 %). Después de cada una, 3-5 respiraciones a volumen corriente (2-3 si la cámara es pequeña). Agitar el cartucho entre pulsaciones.</li>
+        <li>Enjuagar la boca (o lavar la cara si usó mascarilla con corticoide) al terminar.</li></ul></div></details>
+    <details><summary>Qué cámara según edad</summary><div class="content">
+      <ul style="padding-left:1rem">
+        <li><strong>Con mascarilla incorporada:</strong> Aerochamber Plus Flow-Vu (neonato, lactante y niño) y Babyhaler.</li>
+        <li><strong>Boquilla adaptable a mascarilla</strong> (neonato, lactante, niño): Optichamber Diamond, Prochamber y Vortex.</li>
+        <li><strong>Volumatic e Inhalventus (750 ml):</strong> sin mascarilla; para niños mayores que colaboran. Hoy se usan incluso cámaras pequeñas en mayores.</li>
+        <li>Distancia ideal entre cartucho y cara del niño: 14-28 cm. Válvulas en buen estado: comprobarlas y cambiar la cámara si hay fisuras.</li>
+        <li>Las de plástico se lavan con detergente doméstico, sin secar, y se dejan secar al aire 24 h; si es nueva, cargarla con varias pulsaciones.</li></ul>
+      <p class="small-note">Financiación: ver el apartado de cámaras de adultos y la pestaña Costes (Keychamber, Volumatic y Universal Chamber figuran financiadas por el SNS con aportación especial).</p></div></details>
+  </div>
+
+  <div class="card">
     <h3>Inhalador de polvo seco (DPI)</h3>
     <span class="badge asma">Sin coordinación</span>
     <div class="step"><span class="step-num">1</span>Cargar la dosis según el dispositivo.</div>
@@ -906,6 +1116,22 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
       <li><input type="checkbox"><span>Diagnóstico dudoso o asma de difícil control.</span></li>
       <li><input type="checkbox"><span>Exacerbaciones graves recurrentes.</span></li>
       <li><input type="checkbox"><span>Sospecha de asma ocupacional o alergias complejas.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Asma infantil · derivar a Neumología o Alergia pediátrica</h3>
+    <p class="small-note" style="margin:-.3rem 0 .6rem">Criterios reunidos a partir de GEMA 6.0 (capítulos 5 y 8 y apartado de derivación); GEMA no publica una lista pediátrica única.</p>
+    <ul class="checklist" id="derivPedList">
+      <li><input type="checkbox"><span><b>Urgente:</b> crisis grave, sin respuesta al tratamiento inicial, o SaO2 &lt; 92 % tras broncodilatadores; traslado en ambulancia medicalizada acompañado por sanitarios.</span></li>
+      <li><input type="checkbox"><span>Antecedente de crisis de alto riesgo (intubación, UCI) o ciclos repetidos de corticoide oral.</span></li>
+      <li><input type="checkbox"><span>Asma grave (escalón 5-6) o sospecha de asma grave no controlada, tras comprobar adherencia, técnica, tabaco, alérgenos y comorbilidades.</span></li>
+      <li><input type="checkbox"><span>Valorar biológico: omalizumab, mepolizumab y dupilumab desde 6 años; tezepelumab y depemokimab desde 12.</span></li>
+      <li><input type="checkbox"><span>Diagnóstico dudoso, sobre todo en menores de 5 años.</span></li>
+      <li><input type="checkbox"><span>Signos de alerta de otro diagnóstico: estancamiento o caída de la curva de crecimiento, inicio neonatal, vómitos con los síntomas, sibilancias continuas, sin respuesta al tratamiento, sin desencadenantes típicos, signos focales, acropaquias, hipoxemia fuera de las crisis.</span></li>
+      <li><input type="checkbox"><span>Mal control persistente pese a escalón 3-4 con buena adherencia y técnica.</span></li>
+      <li><input type="checkbox"><span>Estudio alergológico o inmunoterapia, asma inducida por ejercicio, o comorbilidad que dificulta el control (obesidad, apnea del sueño, reflujo, rinosinusitis).</span></li>
+      <li><input type="checkbox"><span>Adolescente: valorar el paso a consultas de adultos y riesgo de abandono del tratamiento.</span></li>
     </ul>
   </div>
 
@@ -1080,37 +1306,40 @@ function evalAsma() {
   const actual = parseInt(document.getElementById('asmaTto').value);
   const act = lastACT;
   const P = [
-    {n:'Paso 1-2', t:'ICS-formoterol a demanda (o ICS dosis baja mantenida + rescate).', e:'Symbicort, DuoResp Spiromax, Rilast (budesonida/formoterol).'},
-    {n:'Paso 3', t:'ICS-formoterol dosis baja mantenida + rescate (MART).', e:'Symbicort, DuoResp Spiromax, Rilast (budesonida/formoterol).'},
-    {n:'Paso 4', t:'ICS-formoterol dosis media mantenida + rescate (MART).', e:'Budesonida/formoterol (Symbicort, DuoResp Spiromax) a dosis media.'},
-    {n:'Paso 5', t:'Añadir LAMA y derivar a neumología/alergología para fenotipar y valorar biológicos.', e:'Tiotropio (Spiriva Respimat) o triple (Trimbow, según ficha técnica).'}
+    {n:'Escalón 1-2', t:'GCI-formoterol a demanda como rescate antiinflamatorio (escalón 1), o GCI dosis baja diario con rescate GCI-formoterol o GCI-SABA (escalón 2). Evitar SABA solo.', e:'Budesonida/formoterol (Symbicort, DuoResp Spiromax, Rilast); beclometasona/salbutamol si no hay formoterol.'},
+    {n:'Escalón 3', t:'GCI dosis baja + LABA. Preferible MART con budesonida/formoterol o beclometasona/formoterol 100/6, sobre todo si hubo exacerbaciones.', e:'Symbicort, DuoResp Spiromax, Rilast, Foster/Formodual (100/6).'},
+    {n:'Escalón 4', t:'GCI dosis media + LABA (MART si hay exacerbaciones). Si sigue sin control, valorar triple con LAMA sin retrasar el fenotipado.', e:'Budesonida/formoterol o beclometasona/formoterol a dosis media; triple (Trimbow, Trelegy, Enerzair) según ficha técnica.'},
+    {n:'Escalón 5-6', t:'GCI dosis alta + LABA + LAMA y derivar a unidad de asma grave para fenotipar y valorar biológico (escalón 6).', e:'Tiotropio (Spiriva Respimat) o triple; biológicos hospitalarios.'}
   ];
-  let idx = (exac >= 2 || saba === 3) ? 2 : (saba === 2 || exac === 1) ? 1 : 0;
+  let idx = (exac >= 1 || saba === 3) ? 1 : 0;
   if (act !== null && act < 20) idx = Math.max(idx, 1);
   const controlado = exac === 0 && (act !== null ? act >= 20 : saba <= 1);
   let paso, tto, ejemplos, extra = '';
   if (actual === 0) {
     ({n:paso, t:tto, e:ejemplos} = P[idx]);
-    extra = 'Tratamiento inicial según actividad de los síntomas.';
+    extra = 'Tratamiento inicial según síntomas y riesgo de exacerbación. SABA solo está desaconsejado en el adulto.';
   } else {
     const cur = Math.min(actual - 1, 3);
     if (controlado) {
       paso = P[cur].n + ' (actual)';
-      tto = 'Control adecuado: mantener. Si lleva ≥ 3 meses controlado, valorar reducir un escalón.';
+      tto = 'Control adecuado: mantener. Si lleva ≥ 3 meses controlado, valorar reducir de forma prudente; no retirar por completo el GCI. Objetivo: remisión clínica.';
       ejemplos = '';
     } else {
       const nxt = Math.min(cur + 1, 3);
-      paso = cur === 3 ? 'Paso 5 · derivar' : P[nxt].n;
+      paso = cur === 3 ? 'Escalón 5-6 · derivar' : P[nxt].n;
       tto = P[nxt].t;
       ejemplos = P[nxt].e;
-      extra = 'Antes de subir de paso: revisar técnica inhalatoria, adherencia, comorbilidad (rinitis, reflujo, obesidad), tabaco y desencadenantes, y confirmar el diagnóstico.';
+      extra = 'Antes de subir: confirmar diagnóstico, adherencia, técnica inhalatoria, rescate, desencadenantes y comorbilidad (rinitis, reflujo, obesidad, tabaco). No subir de forma automática.';
     }
   }
-  const nota = '<br><span style="font-size:.78rem;color:var(--muted);">Numeración GINA (5 pasos); GEMA usa 6 escalones.</span>';
+  const nota = '<br><span style="font-size:.78rem;color:var(--muted);">Escalones según GEMA 6.0 (1-6); GINA usa 5 pasos.</span>';
 
   let alertaEdad = '';
+  if (edad > 0 && edad < 18 && edad >= 12) {
+    alertaEdad = '<div class="alert-critical" style="background:var(--asthma-50);color:var(--ink)">Adolescente: pauta similar al adulto (MART/RAI), pero beclometasona extrafina no está aprobada en España por debajo de los 18 años. Ver pestaña Asma infantil.</div>';
+  }
   if (edad > 0 && edad < 12) {
-    alertaEdad = '<div class="alert-critical">Edad < 12 años: seguir algoritmos pediátricos específicos de GINA/GEMA. Consultar dosis y dispositivos pediátricos.</div>';
+    alertaEdad = '<div class="alert-critical">Edad < 12 años: no usar este algoritmo de adulto. Ver la pestaña <b>Asma infantil</b> (escalones, dosis y crisis pediátricas).</div>';
   }
 
   document.getElementById('asmaResult').innerHTML = `
@@ -1149,6 +1378,16 @@ function interpSpiro() {
 }
 
 /* ---------- Generar resumen derivación ---------- */
+function criteriosMarcados(){
+  const out=[];
+  ['derivEPOCList','derivAsmaList','derivPedList','derivSpiro'].forEach(id=>{
+    const ul=document.getElementById(id);if(!ul)return;
+    const card=ul.closest('.card'),h=card&&card.querySelector('h3');
+    const items=[...ul.querySelectorAll('li')].filter(li=>{const c=li.querySelector('input[type=checkbox]');return c&&c.checked;}).map(li=>(li.querySelector('span')||li).textContent.trim());
+    if(items.length)out.push({t:h?h.textContent.trim():id,items});
+  });
+  return out;
+}
 function generarResumen() {
   const motivo = document.getElementById('motivoDeriv').value.trim();
   const notas = document.getElementById('notasDeriv').value.trim();
@@ -1158,14 +1397,39 @@ function generarResumen() {
     return;
   }
   const fecha = new Date().toLocaleDateString('es-ES');
-  const texto = `MOTIVO DE DERIVACIÓN\n${motivo}\n\nNOTAS\n${notas || '(sin notas)'}\n\nFecha: ${fecha}`;
+  const crit = criteriosMarcados();
+  const critTxt = crit.length ? '\n\nCRITERIOS DE DERIVACIÓN MARCADOS\n' + crit.map(c => c.t.toUpperCase() + '\n' + c.items.map(x => '- ' + x).join('\n')).join('\n') : '';
+  const texto = `MOTIVO DE DERIVACIÓN\n${motivo}\n\nNOTAS\n${notas || '(sin notas)'}${critTxt}\n\nFecha: ${fecha}`;
   document.getElementById('resumenDeriv').innerHTML = `
     <div class="result">
       <strong>Resumen generado:</strong>
       <pre style="white-space:pre-wrap;font-family:inherit;margin-top:.5rem;font-size:.85rem;">${esc(texto)}</pre>
     </div>
-    <button class="btn secondary small" onclick="copiarResumen()"><svg class=\"ic\"><use href=\"#i-copy\"/></svg>Copiar al portapapeles</button>`;
+    ${window._sp ? '<label style="display:flex;gap:.5rem;align-items:center;margin-top:.5rem;font-size:.85rem"><input type="checkbox" id="incSp"><span>Incluir la última espirometría pediátrica calculada ('+esc(window._sp.sx)+', '+window._sp.age+' años)</span></label>' : ''}
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem">
+    <button class="btn" type="button" onclick="exportarInforme()"><svg class="ic"><use href="#i-print"/></svg> Exportar informe en PDF</button>
+    <button class="btn secondary small" type="button" onclick="copiarResumen()"><svg class=\"ic\"><use href=\"#i-copy\"/></svg>Copiar al portapapeles</button></div>`;
   window._resumen = texto;
+  window._informe = {motivo, notas, fecha, crit};
+}
+
+function exportarInforme(){
+  const d=window._informe;if(!d)return;
+  let sh=document.getElementById('printSheet');if(!sh){sh=document.createElement('div');sh.id='printSheet';document.body.append(sh);}
+  const nl=t=>esc(t).replace(/\n/g,'<br>');
+  let h='<header><div><h1>Informe de derivación · resumen</h1><div class="cs">RESPIRAAP · ES/LD CS VENTANIELLES</div></div><div class="dt">'+d.fecha+'</div></header>'
+   +'<p style="margin:0 0 6pt"><b>Paciente / NHC:</b> ______________________________________ &nbsp; <b>Edad:</b> ________</p>'
+   +'<div class="sub">Motivo de derivación</div><p style="margin:0 0 6pt">'+nl(d.motivo)+'</p>'
+   +'<div class="sub">Notas</div><p style="margin:0 0 6pt">'+(d.notas?nl(d.notas):'(sin notas)')+'</p>';
+  if(d.crit.length){h+='<div class="sub">Criterios de derivación marcados</div>';d.crit.forEach(c=>{h+='<p style="margin:3pt 0 1pt;font-weight:700;font-size:8.4pt">'+esc(c.t)+'</p><ul>'+c.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';});}
+  const sp=(document.getElementById('incSp')||{}).checked?window._sp:null;
+  if(sp){h+='<div class="sub">Espirometría pediátrica (calculadora GLI-2012)</div><p style="margin:0 0 3pt;font-size:8.4pt">'+esc(sp.sx)+' · '+esc(sp.eth)+' · '+sp.age+' años · '+sp.ht+' cm · FEV1 '+sp.fev+' ml · FVC '+sp.fvc+' ml'+(sp.post?' · FEV1 post '+sp.post+' ml':'')+'</p>'+sp.h;}
+  h+='<p style="margin:14pt 0 0"><b>Médico / firma:</b> ______________________________________</p>'
+   +'<footer>Resumen generado con RespiraAP (GesEPOC 2025, GOLD 2026, GEMA 6.0). Herramienta de apoyo: no sustituye el juicio clínico ni un informe clínico completo.</footer>';
+  sh.innerHTML=h;
+  document.body.classList.add('pg');
+  const done=()=>{document.body.classList.remove('pg');removeEventListener('afterprint',done);};
+  addEventListener('afterprint',done);setTimeout(()=>window.print(),50);
 }
 
 function copiarResumen() {
@@ -1274,12 +1538,122 @@ document.getElementById('badGrid').innerHTML=
   mq.addEventListener&&mq.addEventListener('change',paint); paint();
 })();
 
+
+/* ---------- Crisis de asma en el niño (GEMA 6.0, Pulmonary Score) ---------- */
+function evalCrisisPed(){
+  const ge6=parseInt(document.getElementById('pcAge').value);
+  const fr=parseFloat(document.getElementById('pcFR').value);
+  let sib=parseInt(document.getElementById('pcSib').value);
+  const ecm=parseInt(document.getElementById('pcECM').value);
+  const sat=parseFloat(document.getElementById('pcSat').value);
+  const peso=parseFloat(document.getElementById('pcPeso').value);
+  const out=document.getElementById('pcResult');
+  if(isNaN(fr)){out.innerHTML='<div class="result warn">Introduce la frecuencia respiratoria.</div>';return;}
+  const th=ge6?[20,35,50]:[30,45,60];
+  const pf=fr<=th[0]?0:fr<=th[1]?1:fr<=th[2]?2:3;
+  if(sib===0&&ecm>=2)sib=3;
+  const score=pf+sib+ecm;
+  let g=score<=3?0:score<=6?1:2;
+  let gs=null;
+  if(!isNaN(sat)){gs=sat>94?0:sat>=91?1:2;g=Math.max(g,gs);}
+  const nom=['Crisis leve','Crisis moderada','Crisis grave'][g];
+  const cls=['success','warn','danger'][g];
+  const f=n=>(Math.round(n*10)/10).toString().replace('.',',');
+  let t='';
+  if(g===0){t='<li>Salbutamol con cámara: 2-4 pulsaciones (100 µg); reevaluar a los 15 min y repetir cada 20 min durante la 1.ª hora si precisa.</li><li>Corticoide oral si la respuesta es insuficiente o hay antecedente de crisis graves (en este caso, precoz).</li>';}
+  else if(g===1){t='<li>Salbutamol con cámara: 6-8 pulsaciones cada 20 min, hasta 3 tandas; reevaluar a los 15 min tras cada una (alternativa: nebulizado 0,15 mg/kg).</li><li>Corticoide oral precoz: prednisolona/prednisona 1 mg/kg (máx. 40 mg) 3-5 días, o dexametasona 0,3-0,6 mg/kg una dosis.</li><li>Si no responde al SABA: añadir ipratropio cada 20 min en las 2 primeras horas.</li>';}
+  else{t='<li>Oxígeno hasta SaO2 94-98 %.</li><li>Salbutamol con cámara: 10 pulsaciones + ipratropio 2-4 pulsaciones (20 µg) cada 20 min, hasta 3 dosis; o nebulizado (salbutamol 0,15 mg/kg, máx. 5 mg + ipratropio 250 µg si &lt; 30 kg o 500 µg si ≥ 30 kg).</li><li>Corticoide: prednisolona/prednisona 2 mg/kg (máx. 40-50 mg), o dexametasona 0,6 mg/kg, oral o IV.</li><li>Sulfato de magnesio IV 40-50 mg/kg (máx. 2 g) en 20-30 min si la respuesta es insuficiente (hospital).</li><li><b>Derivar a hospital en ambulancia medicalizada</b>, acompañado por sanitarios.</li>';}
+  let dosis='';
+  if(!isNaN(peso)&&peso>0){
+    const pred1=Math.min(peso*1,40), pred2=Math.min(peso*2,40);
+    const neb=Math.min(Math.max(peso*0.15,2),5);
+    dosis='<div style="margin-top:.5rem;font-size:.85rem"><b>Dosis para '+f(peso)+' kg:</b> '
+      +(g===2?'prednisolona 2 mg/kg = '+f(pred2)+' mg (máx. 40 mg en niño, 50 en adolescente)':'prednisolona 1 mg/kg = '+f(pred1)+' mg (máx. 40 mg)')
+      +' · dexametasona 0,3-0,6 mg/kg = '+f(Math.min(peso*0.3,12))+'-'+f(Math.min(peso*0.6,12))+' mg (máx. 12 mg)'
+      +' · salbutamol nebulizado = '+f(neb)+' mg (diluir hasta 3 ml)'
+      +(g===2?' · magnesio IV = '+f(Math.min(peso*40,2000))+'-'+f(Math.min(peso*50,2000))+' mg':'')+'.</div>';
+  }
+  const satNote=(!isNaN(sat)&&sat<94)?'<div style="margin-top:.4rem;font-size:.85rem"><b>SaO2 &lt; 94 %:</b> administrar oxígeno para mantenerla entre 94 y 98 %. Una SaO2 &lt; 92 % tras el tratamiento inicial indica hospitalización.</div>':'';
+  const pre=ge6?'':'<div style="margin-top:.4rem;font-size:.85rem">Menor de 6 años: los corticoides sistémicos en sibilancias víricas leves-moderadas tienen eficacia discutida; reservarlos para las crisis más graves.</div>';
+  out.innerHTML='<div class="result '+cls+'"><strong>'+nom+'</strong> · Pulmonary Score '+score+'/9'+(gs!==null?' · SaO2 '+sat+' %':'')+'<ul style="padding-left:1rem;margin-top:.4rem">'+t+'</ul>'+dosis+satNote+pre+'<div style="margin-top:.4rem;font-size:.8rem;color:var(--muted)">Leve 0-3 y SaO2 &gt; 94 %; moderada 4-6 y 91-94 %; grave 7-9 y &lt; 91 %. Fuente: GEMA 6.0, tablas 5.8-5.10.</div></div>';
+}
+
+
+/* ---------- Espirometría en el niño · GLI-2012 ---------- */
+const GLI={"1FEV1":{"c":[-10.342,2.2196,0.0574,-0.1589,-0.0351,-0.0881,-0.0708,-2.3268,0.0798,0.1096,-0.3973,0.0327,0.0114,0.8866,0.085],"r":[[0.0,0.0,-0.1133,-0.1073,0.2143,0.2043],[0.0,0.0,-0.1073,-0.1011,0.2043,0.1954],[0.0,0.0,-0.1011,-0.0951,0.1954,0.1872],[0.0,0.0,-0.0951,-0.0893,0.1872,0.1794],[0.0,0.0,-0.0893,-0.0841,0.1794,0.1721],[0.0,0.0,-0.0841,-0.0799,0.1721,0.1653],[0.0,0.0,-0.0799,-0.0769,0.1653,0.1592],[0.0,0.0,-0.0769,-0.0752,0.1592,0.1535],[0.0,0.0,-0.0752,-0.075,0.1535,0.1479],[0.0,0.0,-0.075,-0.0758,0.1479,0.1421],[0.0,0.0,-0.0758,-0.0771,0.1421,0.1356],[0.0,0.0,-0.0771,-0.0787,0.1356,0.1285],[0.0,0.0,-0.0787,-0.0803,0.1285,0.1205],[0.0,0.0,-0.0803,-0.0816,0.1205,0.1115],[0.0,0.0,-0.0816,-0.0823,0.1115,0.1016],[0.0,0.0,-0.0823,-0.0822,0.1016,0.0912],[0.0,0.0,-0.0822,-0.0815,0.0912,0.0801],[0.0,0.0,-0.0815,-0.0804,0.0801,0.0685],[0.0,0.0,-0.0804,-0.0792,0.0685,0.0565],[0.0,0.0,-0.0792,-0.0778,0.0565,0.0439],[0.0,0.0,-0.0778,-0.0763,0.0439,0.0308],[0.0,0.0,-0.0763,-0.0745,0.0308,0.0174],[0.0,0.0,-0.0745,-0.0721,0.0174,0.0039],[0.0,0.0,-0.0721,-0.0691,0.0039,-0.0092],[0.0,0.0,-0.0691,-0.0658,-0.0092,-0.021],[0.0,0.0,-0.0658,-0.0622,-0.021,-0.0313],[0.0,0.0,-0.0622,-0.0586,-0.0313,-0.0397],[0.0,0.0,-0.0586,-0.0549,-0.0397,-0.0461],[0.0,0.0,-0.0549,-0.0513,-0.0461,-0.0504],[0.0,0.0,-0.0513,-0.0476,-0.0504,-0.0528],[0.0,0.0,-0.0476,-0.0437,-0.0528,-0.0535],[0.0,0.0,-0.0437,-0.0395,-0.0535,-0.0525],[0.0,0.0,-0.0395,-0.035,-0.0525,-0.0503],[0.0,0.0,-0.035,-0.0299,-0.0503,-0.0472],[0.0,0.0,-0.0299,-0.0241,-0.0472,-0.0432],[0.0,0.0,-0.0241,-0.0176,-0.0432,-0.0387],[0.0,0.0,-0.0176,-0.0101,-0.0387,-0.0339],[0.0,0.0,-0.0101,-0.0019,-0.0339,-0.029],[0.0,0.0,-0.0019,0.0071,-0.029,-0.0243],[0.0,0.0,0.0071,0.0169,-0.0243,-0.0199],[0.0,0.0,0.0169,0.0274,-0.0199,-0.0162],[0.0,0.0,0.0274,0.0384,-0.0162,-0.013],[0.0,0.0,0.0384,0.0497,-0.013,-0.0107],[0.0,0.0,0.0497,0.0612,-0.0107,-0.0091],[0.0,0.0,0.0612,0.0728,-0.0091,-0.0083],[0.0,0.0,0.0728,0.0844,-0.0083,-0.0084],[0.0,0.0,0.0844,0.0958,-0.0084,-0.0092],[0.0,0.0,0.0958,0.1068,-0.0092,-0.0108],[0.0,0.0,0.1068,0.1175,-0.0108,-0.0131],[0.0,0.0,0.1175,0.1276,-0.0131,-0.016],[0.0,0.0,0.1276,0.1371,-0.016,-0.0195],[0.0,0.0,0.1371,0.146,-0.0195,-0.0234],[0.0,0.0,0.146,0.1542,-0.0234,-0.0278],[0.0,0.0,0.1542,0.1616,-0.0278,-0.0324],[0.0,0.0,0.1616,0.1684,-0.0324,-0.0372],[0.0,0.0,0.1684,0.1744,-0.0372,-0.0421],[0.0,0.0,0.1744,0.1798,-0.0421,-0.0471],[0.0,0.0,0.1798,0.1845,-0.0471,-0.052],[0.0,0.0,0.1845,0.1887,-0.052,-0.0568],[0.0,0.0,0.1887,0.1924,-0.0568,-0.0614],[0.0,0.0,0.1924,0.1956,-0.0614,-0.0659],[0.0,0.0,0.1956,0.1984,-0.0659,-0.0702],[0.0,0.0,0.1984,0.2008,-0.0702,-0.0743],[0.0,0.0,0.2008,0.2029,-0.0743,-0.0781],[0.0,0.0,0.2029,0.2046,-0.0781,-0.0816],[0.0,0.0,0.2046,0.206,-0.0816,-0.0848],[0.0,0.0,0.206,0.2072,-0.0848,-0.0876],[0.0,0.0,0.2072,0.2081,-0.0876,-0.0901],[0.0,0.0,0.2081,0.2087,-0.0901,-0.0922],[0.0,0.0,0.2087,0.209,-0.0922,-0.094],[0.0,0.0,0.209,0.2092,-0.094,-0.0954],[0.0,0.0,0.2092,0.2091,-0.0954,-0.0965]],"a":3.0,"n":72},"1FVC":{"c":[-11.2281,2.4135,0.0865,-0.1684,-0.0405,-0.1177,-0.0825,-2.2963,0.0718,0.0794,-0.46,0.0325,-0.0503,0.9481,0.0],"r":[[0.0,0.0,-0.0938,-0.0888,0.2986,0.2785],[0.0,0.0,-0.0888,-0.0836,0.2785,0.2598],[0.0,0.0,-0.0836,-0.0783,0.2598,0.2425],[0.0,0.0,-0.0783,-0.0731,0.2425,0.2263],[0.0,0.0,-0.0731,-0.0683,0.2263,0.2109],[0.0,0.0,-0.0683,-0.0642,0.2109,0.1963],[0.0,0.0,-0.0642,-0.0611,0.1963,0.1824],[0.0,0.0,-0.0611,-0.0589,0.1824,0.1691],[0.0,0.0,-0.0589,-0.0578,0.1691,0.1562],[0.0,0.0,-0.0578,-0.0576,0.1562,0.1439],[0.0,0.0,-0.0576,-0.0581,0.1439,0.1318],[0.0,0.0,-0.0581,-0.0591,0.1318,0.1202],[0.0,0.0,-0.0591,-0.0605,0.1202,0.1088],[0.0,0.0,-0.0605,-0.0618,0.1088,0.0978],[0.0,0.0,-0.0618,-0.0627,0.0978,0.0871],[0.0,0.0,-0.0627,-0.0632,0.0871,0.0766],[0.0,0.0,-0.0632,-0.0633,0.0766,0.0665],[0.0,0.0,-0.0633,-0.0631,0.0665,0.0567],[0.0,0.0,-0.0631,-0.0628,0.0567,0.0472],[0.0,0.0,-0.0628,-0.0622,0.0472,0.0381],[0.0,0.0,-0.0622,-0.0613,0.0381,0.0292],[0.0,0.0,-0.0613,-0.0598,0.0292,0.0207],[0.0,0.0,-0.0598,-0.0576,0.0207,0.0126],[0.0,0.0,-0.0576,-0.0547,0.0126,0.0048],[0.0,0.0,-0.0547,-0.0515,0.0048,-0.0024],[0.0,0.0,-0.0515,-0.0482,-0.0024,-0.0092],[0.0,0.0,-0.0482,-0.0449,-0.0092,-0.0155],[0.0,0.0,-0.0449,-0.0418,-0.0155,-0.0211],[0.0,0.0,-0.0418,-0.0389,-0.0211,-0.0262],[0.0,0.0,-0.0389,-0.0361,-0.0262,-0.0308],[0.0,0.0,-0.0361,-0.0334,-0.0308,-0.0348],[0.0,0.0,-0.0334,-0.0308,-0.0348,-0.0383],[0.0,0.0,-0.0308,-0.028,-0.0383,-0.0414],[0.0,0.0,-0.028,-0.025,-0.0414,-0.0441],[0.0,0.0,-0.025,-0.0217,-0.0441,-0.0464],[0.0,0.0,-0.0217,-0.0178,-0.0464,-0.0484],[0.0,0.0,-0.0178,-0.0134,-0.0484,-0.0502],[0.0,0.0,-0.0134,-0.0083,-0.0502,-0.0517],[0.0,0.0,-0.0083,-0.0026,-0.0517,-0.053],[0.0,0.0,-0.0026,0.0038,-0.053,-0.0542],[0.0,0.0,0.0038,0.0108,-0.0542,-0.0553],[0.0,0.0,0.0108,0.0184,-0.0553,-0.0563],[0.0,0.0,0.0184,0.0263,-0.0563,-0.0571],[0.0,0.0,0.0263,0.0346,-0.0571,-0.058],[0.0,0.0,0.0346,0.0431,-0.058,-0.0588],[0.0,0.0,0.0431,0.0518,-0.0588,-0.0596],[0.0,0.0,0.0518,0.0606,-0.0596,-0.0603],[0.0,0.0,0.0606,0.0693,-0.0603,-0.0611],[0.0,0.0,0.0693,0.0779,-0.0611,-0.0618],[0.0,0.0,0.0779,0.0862,-0.0618,-0.0626],[0.0,0.0,0.0862,0.0943,-0.0626,-0.0634],[0.0,0.0,0.0943,0.102,-0.0634,-0.0641],[0.0,0.0,0.102,0.1094,-0.0641,-0.0649],[0.0,0.0,0.1094,0.1163,-0.0649,-0.0657],[0.0,0.0,0.1163,0.1227,-0.0657,-0.0665],[0.0,0.0,0.1227,0.1287,-0.0665,-0.0673],[0.0,0.0,0.1287,0.1342,-0.0673,-0.0682],[0.0,0.0,0.1342,0.1392,-0.0682,-0.069],[0.0,0.0,0.1392,0.1437,-0.069,-0.0698],[0.0,0.0,0.1437,0.1478,-0.0698,-0.0706],[0.0,0.0,0.1478,0.1515,-0.0706,-0.0714],[0.0,0.0,0.1515,0.1548,-0.0714,-0.0722],[0.0,0.0,0.1548,0.1578,-0.0722,-0.073],[0.0,0.0,0.1578,0.1603,-0.073,-0.0738],[0.0,0.0,0.1603,0.1625,-0.0738,-0.0746],[0.0,0.0,0.1625,0.1644,-0.0746,-0.0753],[0.0,0.0,0.1644,0.1659,-0.0753,-0.076],[0.0,0.0,0.1659,0.1672,-0.076,-0.0767],[0.0,0.0,0.1672,0.1681,-0.0767,-0.0773],[0.0,0.0,0.1681,0.1689,-0.0773,-0.0779],[0.0,0.0,0.1689,0.1694,-0.0779,-0.0785],[0.0,0.0,0.1694,0.1697,-0.0785,-0.079]],"a":3.0,"n":72},"1FEV1FVC":{"c":[0.7403,-0.1595,-0.0366,0.0079,0.0055,0.0283,0.0106,-2.9595,0.1156,-0.0381,-0.2227,-0.1414,-0.086,4.7101,-0.6774],"r":[[1.3876,1.2621,-0.0221,-0.0191,-0.0832,-0.0616],[1.2621,1.146,-0.0191,-0.0167,-0.0616,-0.042],[1.146,1.0382,-0.0167,-0.0147,-0.042,-0.0242],[1.0382,0.9377,-0.0147,-0.0132,-0.0242,-0.0085],[0.9377,0.8437,-0.0132,-0.0122,-0.0085,0.0047],[0.8437,0.7556,-0.0122,-0.0117,0.0047,0.0153],[0.7556,0.6729,-0.0117,-0.0119,0.0153,0.0232],[0.6729,0.5953,-0.0119,-0.0125,0.0232,0.0287],[0.5953,0.5227,-0.0125,-0.0136,0.0287,0.0323],[0.5227,0.4549,-0.0136,-0.0148,0.0323,0.0342],[0.4549,0.3918,-0.0148,-0.0159,0.0342,0.0351],[0.3918,0.3331,-0.0159,-0.0167,0.0351,0.035],[0.3331,0.2788,-0.0167,-0.0171,0.035,0.0345],[0.2788,0.2285,-0.0171,-0.0173,0.0345,0.0339],[0.2285,0.1822,-0.0173,-0.0172,0.0339,0.0332],[0.1822,0.1397,-0.0172,-0.0169,0.0332,0.0327],[0.1397,0.1008,-0.0169,-0.0163,0.0327,0.0323],[0.1008,0.0651,-0.0163,-0.0156,0.0323,0.0318],[0.0651,0.0324,-0.0156,-0.0148,0.0318,0.031],[0.0324,0.0026,-0.0148,-0.014,0.031,0.0298],[0.0026,-0.0244,-0.014,-0.0134,0.0298,0.0278],[-0.0244,-0.049,-0.0134,-0.0131,0.0278,0.0249],[-0.049,-0.0712,-0.0131,-0.0132,0.0249,0.0208],[-0.0712,-0.0912,-0.0132,-0.0135,0.0208,0.0159],[-0.0912,-0.1092,-0.0135,-0.0139,0.0159,0.0104],[-0.1092,-0.1254,-0.0139,-0.0142,0.0104,0.0048],[-0.1254,-0.14,-0.0142,-0.0143,0.0048,-0.0007],[-0.14,-0.1533,-0.0143,-0.0143,-0.0007,-0.0058],[-0.1533,-0.1653,-0.0143,-0.0139,-0.0058,-0.0103],[-0.1653,-0.1762,-0.0139,-0.0132,-0.0103,-0.0143],[-0.1762,-0.1862,-0.0132,-0.0122,-0.0143,-0.0177],[-0.1862,-0.1953,-0.0122,-0.0108,-0.0177,-0.0204],[-0.1953,-0.2036,-0.0108,-0.0091,-0.0204,-0.0223],[-0.2036,-0.2112,-0.0091,-0.007,-0.0223,-0.0235],[-0.2112,-0.218,-0.007,-0.0047,-0.0235,-0.0239],[-0.218,-0.224,-0.0047,-0.0021,-0.0239,-0.0238],[-0.224,-0.2294,-0.0021,0.0006,-0.0238,-0.023],[-0.2294,-0.234,0.0006,0.0035,-0.023,-0.0217],[-0.234,-0.2378,0.0035,0.0065,-0.0217,-0.0199],[-0.2378,-0.241,0.0065,0.0095,-0.0199,-0.0177],[-0.241,-0.2434,0.0095,0.0126,-0.0177,-0.0153],[-0.2434,-0.2451,0.0126,0.0156,-0.0153,-0.0126],[-0.2451,-0.2462,0.0156,0.0186,-0.0126,-0.0098],[-0.2462,-0.2466,0.0186,0.0215,-0.0098,-0.0068],[-0.2466,-0.2465,0.0215,0.0242,-0.0068,-0.0038],[-0.2465,-0.2457,0.0242,0.0268,-0.0038,-0.0007],[-0.2457,-0.2445,0.0268,0.0293,-0.0007,0.0024],[-0.2445,-0.2427,0.0293,0.0315,0.0024,0.0054],[-0.2427,-0.2405,0.0315,0.0336,0.0054,0.0082],[-0.2405,-0.2378,0.0336,0.0354,0.0082,0.011],[-0.2378,-0.2348,0.0354,0.037,0.011,0.0135],[-0.2348,-0.2313,0.037,0.0385,0.0135,0.0159],[-0.2313,-0.2275,0.0385,0.0396,0.0159,0.018],[-0.2275,-0.2234,0.0396,0.0406,0.018,0.02],[-0.2234,-0.2189,0.0406,0.0414,0.02,0.0218],[-0.2189,-0.2142,0.0414,0.0421,0.0218,0.0233],[-0.2142,-0.2091,0.0421,0.0425,0.0233,0.0247],[-0.2091,-0.2039,0.0425,0.0429,0.0247,0.0258],[-0.2039,-0.1983,0.0429,0.0431,0.0258,0.0268],[-0.1983,-0.1926,0.0431,0.0432,0.0268,0.0275],[-0.1926,-0.1867,0.0432,0.0432,0.0275,0.028],[-0.1867,-0.1805,0.0432,0.0431,0.028,0.0283],[-0.1805,-0.1742,0.0431,0.0429,0.0283,0.0285],[-0.1742,-0.1678,0.0429,0.0427,0.0285,0.0284],[-0.1678,-0.1612,0.0427,0.0424,0.0284,0.0282],[-0.1612,-0.1544,0.0424,0.0421,0.0282,0.0278],[-0.1544,-0.1476,0.0421,0.0418,0.0278,0.0272],[-0.1476,-0.1406,0.0418,0.0414,0.0272,0.0265],[-0.1406,-0.1335,0.0414,0.041,0.0265,0.0257],[-0.1335,-0.1264,0.041,0.0406,0.0257,0.0248],[-0.1264,-0.1192,0.0406,0.0401,0.0248,0.0238],[-0.1192,-0.1119,0.0401,0.0397,0.0238,0.0226]],"a":3.0,"n":72},"2FEV1":{"c":[-9.6987,2.1211,-0.027,-0.1484,-0.0149,-0.1208,-0.0708,-2.3765,0.0972,0.1016,-0.0109,0.0733,0.0114,1.154,0.0],"r":[[0.0,0.0,-0.2311,-0.217,0.3351,0.3098],[0.0,0.0,-0.217,-0.204,0.3098,0.2862],[0.0,0.0,-0.204,-0.1922,0.2862,0.2643],[0.0,0.0,-0.1922,-0.1817,0.2643,0.2439],[0.0,0.0,-0.1817,-0.1727,0.2439,0.2248],[0.0,0.0,-0.1727,-0.1651,0.2248,0.2071],[0.0,0.0,-0.1651,-0.1592,0.2071,0.1905],[0.0,0.0,-0.1592,-0.1548,0.1905,0.1749],[0.0,0.0,-0.1548,-0.1518,0.1749,0.1602],[0.0,0.0,-0.1518,-0.1494,0.1602,0.1464],[0.0,0.0,-0.1494,-0.1474,0.1464,0.1333],[0.0,0.0,-0.1474,-0.1452,0.1333,0.1208],[0.0,0.0,-0.1452,-0.1426,0.1208,0.1091],[0.0,0.0,-0.1426,-0.1393,0.1091,0.0981],[0.0,0.0,-0.1393,-0.1354,0.0981,0.0877],[0.0,0.0,-0.1354,-0.131,0.0877,0.078],[0.0,0.0,-0.131,-0.1264,0.078,0.069],[0.0,0.0,-0.1264,-0.1217,0.069,0.0605],[0.0,0.0,-0.1217,-0.1171,0.0605,0.0526],[0.0,0.0,-0.1171,-0.1125,0.0526,0.0452],[0.0,0.0,-0.1125,-0.1076,0.0452,0.0383],[0.0,0.0,-0.1076,-0.1022,0.0383,0.0319],[0.0,0.0,-0.1022,-0.0963,0.0319,0.026],[0.0,0.0,-0.0963,-0.0897,0.026,0.0206],[0.0,0.0,-0.0897,-0.0825,0.0206,0.0157],[0.0,0.0,-0.0825,-0.0747,0.0157,0.0112],[0.0,0.0,-0.0747,-0.0663,0.0112,0.0072],[0.0,0.0,-0.0663,-0.0573,0.0072,0.0037],[0.0,0.0,-0.0573,-0.0479,0.0037,0.0004],[0.0,0.0,-0.0479,-0.038,0.0004,-0.0025],[0.0,0.0,-0.038,-0.0278,-0.0025,-0.0052],[0.0,0.0,-0.0278,-0.0172,-0.0052,-0.0076],[0.0,0.0,-0.0172,-0.0063,-0.0076,-0.0099],[0.0,0.0,-0.0063,0.0048,-0.0099,-0.012],[0.0,0.0,0.0048,0.0161,-0.012,-0.014],[0.0,0.0,0.0161,0.0274,-0.014,-0.016],[0.0,0.0,0.0274,0.0386,-0.016,-0.0178],[0.0,0.0,0.0386,0.0496,-0.0178,-0.0197],[0.0,0.0,0.0496,0.0604,-0.0197,-0.0215],[0.0,0.0,0.0604,0.0709,-0.0215,-0.0233],[0.0,0.0,0.0709,0.081,-0.0233,-0.0251],[0.0,0.0,0.081,0.0907,-0.0251,-0.0269],[0.0,0.0,0.0907,0.0999,-0.0269,-0.0287],[0.0,0.0,0.0999,0.1086,-0.0287,-0.0305],[0.0,0.0,0.1086,0.1168,-0.0305,-0.0322],[0.0,0.0,0.1168,0.1244,-0.0322,-0.0339],[0.0,0.0,0.1244,0.1315,-0.0339,-0.0356],[0.0,0.0,0.1315,0.1379,-0.0356,-0.0373],[0.0,0.0,0.1379,0.1438,-0.0373,-0.039],[0.0,0.0,0.1438,0.1492,-0.039,-0.0406],[0.0,0.0,0.1492,0.154,-0.0406,-0.0422],[0.0,0.0,0.154,0.1583,-0.0422,-0.0437],[0.0,0.0,0.1583,0.1621,-0.0437,-0.0452],[0.0,0.0,0.1621,0.1655,-0.0452,-0.0467],[0.0,0.0,0.1655,0.1684,-0.0467,-0.0481],[0.0,0.0,0.1684,0.1711,-0.0481,-0.0495],[0.0,0.0,0.1711,0.1733,-0.0495,-0.0509],[0.0,0.0,0.1733,0.1753,-0.0509,-0.0522],[0.0,0.0,0.1753,0.177,-0.0522,-0.0534],[0.0,0.0,0.177,0.1785,-0.0534,-0.0546],[0.0,0.0,0.1785,0.1797,-0.0546,-0.0558],[0.0,0.0,0.1797,0.1808,-0.0558,-0.0569],[0.0,0.0,0.1808,0.1816,-0.0569,-0.0579],[0.0,0.0,0.1816,0.1823,-0.0579,-0.059],[0.0,0.0,0.1823,0.1829,-0.059,-0.06],[0.0,0.0,0.1829,0.1833,-0.06,-0.0609],[0.0,0.0,0.1833,0.1837,-0.0609,-0.0618],[0.0,0.0,0.1837,0.1839,-0.0618,-0.0627],[0.0,0.0,0.1839,0.1841,-0.0627,-0.0636],[0.0,0.0,0.1841,0.1842,-0.0636,-0.0644],[0.0,0.0,0.1842,0.1842,-0.0644,-0.0652],[0.0,0.0,0.1842,0.1841,-0.0652,-0.066]],"a":3.0,"n":72},"2FVC":{"c":[-10.403,2.2633,0.0234,-0.1555,-0.0262,-0.1516,-0.0833,-2.3549,0.1017,0.081,-0.1809,0.0459,-0.0503,0.8236,0.0],"r":[[0.0,0.0,-0.194,-0.1824,0.3694,0.3431],[0.0,0.0,-0.1824,-0.1717,0.3431,0.3186],[0.0,0.0,-0.1717,-0.1619,0.3186,0.2958],[0.0,0.0,-0.1619,-0.153,0.2958,0.2744],[0.0,0.0,-0.153,-0.1451,0.2744,0.2542],[0.0,0.0,-0.1451,-0.1382,0.2542,0.2352],[0.0,0.0,-0.1382,-0.1324,0.2352,0.217],[0.0,0.0,-0.1324,-0.1276,0.217,0.1995],[0.0,0.0,-0.1276,-0.1238,0.1995,0.1827],[0.0,0.0,-0.1238,-0.1206,0.1827,0.1664],[0.0,0.0,-0.1206,-0.1179,0.1664,0.1507],[0.0,0.0,-0.1179,-0.1153,0.1507,0.1355],[0.0,0.0,-0.1153,-0.1128,0.1355,0.1209],[0.0,0.0,-0.1128,-0.1102,0.1209,0.1069],[0.0,0.0,-0.1102,-0.1074,0.1069,0.0938],[0.0,0.0,-0.1074,-0.1045,0.0938,0.0815],[0.0,0.0,-0.1045,-0.1014,0.0815,0.07],[0.0,0.0,-0.1014,-0.0983,0.07,0.0592],[0.0,0.0,-0.0983,-0.0952,0.0592,0.0491],[0.0,0.0,-0.0952,-0.0918,0.0491,0.0396],[0.0,0.0,-0.0918,-0.0881,0.0396,0.0307],[0.0,0.0,-0.0881,-0.0838,0.0307,0.0223],[0.0,0.0,-0.0838,-0.0787,0.0223,0.0145],[0.0,0.0,-0.0787,-0.0731,0.0145,0.0074],[0.0,0.0,-0.0731,-0.0669,0.0074,0.001],[0.0,0.0,-0.0669,-0.0604,0.001,-0.0046],[0.0,0.0,-0.0604,-0.0534,-0.0046,-0.0095],[0.0,0.0,-0.0534,-0.0461,-0.0095,-0.0137],[0.0,0.0,-0.0461,-0.0386,-0.0137,-0.0173],[0.0,0.0,-0.0386,-0.031,-0.0173,-0.0203],[0.0,0.0,-0.031,-0.0232,-0.0203,-0.0227],[0.0,0.0,-0.0232,-0.0154,-0.0227,-0.0246],[0.0,0.0,-0.0154,-0.0074,-0.0246,-0.0261],[0.0,0.0,-0.0074,0.0006,-0.0261,-0.0273],[0.0,0.0,0.0006,0.0086,-0.0273,-0.0282],[0.0,0.0,0.0086,0.0166,-0.0282,-0.0289],[0.0,0.0,0.0166,0.0244,-0.0289,-0.0294],[0.0,0.0,0.0244,0.0322,-0.0294,-0.0298],[0.0,0.0,0.0322,0.0399,-0.0298,-0.0301],[0.0,0.0,0.0399,0.0473,-0.0301,-0.0304],[0.0,0.0,0.0473,0.0546,-0.0304,-0.0306],[0.0,0.0,0.0546,0.0616,-0.0306,-0.0307],[0.0,0.0,0.0616,0.0684,-0.0307,-0.0308],[0.0,0.0,0.0684,0.0749,-0.0308,-0.031],[0.0,0.0,0.0749,0.0811,-0.031,-0.0311],[0.0,0.0,0.0811,0.087,-0.0311,-0.0312],[0.0,0.0,0.087,0.0925,-0.0312,-0.0314],[0.0,0.0,0.0925,0.0977,-0.0314,-0.0316],[0.0,0.0,0.0977,0.1026,-0.0316,-0.0318],[0.0,0.0,0.1026,0.1071,-0.0318,-0.032],[0.0,0.0,0.1071,0.1113,-0.032,-0.0323],[0.0,0.0,0.1113,0.1151,-0.0323,-0.0326],[0.0,0.0,0.1151,0.1186,-0.0326,-0.0329],[0.0,0.0,0.1186,0.1217,-0.0329,-0.0332],[0.0,0.0,0.1217,0.1247,-0.0332,-0.0336],[0.0,0.0,0.1247,0.1273,-0.0336,-0.0339],[0.0,0.0,0.1273,0.1297,-0.0339,-0.0343],[0.0,0.0,0.1297,0.1318,-0.0343,-0.0346],[0.0,0.0,0.1318,0.1338,-0.0346,-0.035],[0.0,0.0,0.1338,0.1355,-0.035,-0.0354],[0.0,0.0,0.1355,0.137,-0.0354,-0.0358],[0.0,0.0,0.137,0.1384,-0.0358,-0.0362],[0.0,0.0,0.1384,0.1396,-0.0362,-0.0366],[0.0,0.0,0.1396,0.1406,-0.0366,-0.0371],[0.0,0.0,0.1406,0.1415,-0.0371,-0.0375],[0.0,0.0,0.1415,0.1423,-0.0375,-0.038],[0.0,0.0,0.1423,0.143,-0.038,-0.0385],[0.0,0.0,0.143,0.1436,-0.0385,-0.0391],[0.0,0.0,0.1436,0.1442,-0.0391,-0.0396],[0.0,0.0,0.1442,0.1446,-0.0396,-0.0402],[0.0,0.0,0.1446,0.145,-0.0402,-0.0408],[0.0,0.0,0.145,0.1453,-0.0408,-0.0414]],"a":3.0,"n":72},"2FEV1FVC":{"c":[0.5506,-0.1078,-0.0544,0.0055,0.0088,0.0285,0.0106,-3.2395,0.185,0.03072,-0.164,-0.1521,-0.086,7.032,-1.197],"r":[[0.0,0.0,-0.0443,-0.0397,0.0305,0.0359],[0.0,0.0,-0.0397,-0.0356,0.0359,0.0406],[0.0,0.0,-0.0356,-0.0318,0.0406,0.0447],[0.0,0.0,-0.0318,-0.0286,0.0447,0.048],[0.0,0.0,-0.0286,-0.0261,0.048,0.0506],[0.0,0.0,-0.0261,-0.0244,0.0506,0.0523],[0.0,0.0,-0.0244,-0.0235,0.0523,0.0532],[0.0,0.0,-0.0235,-0.0233,0.0532,0.0534],[0.0,0.0,-0.0233,-0.0237,0.0534,0.0528],[0.0,0.0,-0.0237,-0.0244,0.0528,0.0515],[0.0,0.0,-0.0244,-0.0252,0.0515,0.0496],[0.0,0.0,-0.0252,-0.0259,0.0496,0.0473],[0.0,0.0,-0.0259,-0.0262,0.0473,0.0448],[0.0,0.0,-0.0262,-0.026,0.0448,0.0423],[0.0,0.0,-0.026,-0.0253,0.0423,0.0399],[0.0,0.0,-0.0253,-0.0243,0.0399,0.0376],[0.0,0.0,-0.0243,-0.023,0.0376,0.0355],[0.0,0.0,-0.023,-0.0215,0.0355,0.0334],[0.0,0.0,-0.0215,-0.02,0.0334,0.0312],[0.0,0.0,-0.02,-0.0185,0.0312,0.0289],[0.0,0.0,-0.0185,-0.0172,0.0289,0.0265],[0.0,0.0,-0.0172,-0.0161,0.0265,0.0238],[0.0,0.0,-0.0161,-0.0152,0.0238,0.0207],[0.0,0.0,-0.0152,-0.0145,0.0207,0.0175],[0.0,0.0,-0.0145,-0.0137,0.0175,0.0142],[0.0,0.0,-0.0137,-0.0129,0.0142,0.0108],[0.0,0.0,-0.0129,-0.0119,0.0108,0.0076],[0.0,0.0,-0.0119,-0.0106,0.0076,0.0045],[0.0,0.0,-0.0106,-0.0091,0.0045,0.0017],[0.0,0.0,-0.0091,-0.0073,0.0017,-0.0009],[0.0,0.0,-0.0073,-0.0052,-0.0009,-0.0033],[0.0,0.0,-0.0052,-0.0029,-0.0033,-0.0055],[0.0,0.0,-0.0029,-0.0004,-0.0055,-0.0074],[0.0,0.0,-0.0004,0.0023,-0.0074,-0.0092],[0.0,0.0,0.0023,0.0051,-0.0092,-0.0107],[0.0,0.0,0.0051,0.008,-0.0107,-0.0121],[0.0,0.0,0.008,0.0109,-0.0121,-0.0134],[0.0,0.0,0.0109,0.0138,-0.0134,-0.0145],[0.0,0.0,0.0138,0.0167,-0.0145,-0.0155],[0.0,0.0,0.0167,0.0194,-0.0155,-0.0163],[0.0,0.0,0.0194,0.0221,-0.0163,-0.0171],[0.0,0.0,0.0221,0.0245,-0.0171,-0.0178],[0.0,0.0,0.0245,0.0268,-0.0178,-0.0184],[0.0,0.0,0.0268,0.0289,-0.0184,-0.019],[0.0,0.0,0.0289,0.0309,-0.019,-0.0194],[0.0,0.0,0.0309,0.0326,-0.0194,-0.0198],[0.0,0.0,0.0326,0.0342,-0.0198,-0.02],[0.0,0.0,0.0342,0.0355,-0.02,-0.0203],[0.0,0.0,0.0355,0.0367,-0.0203,-0.0204],[0.0,0.0,0.0367,0.0377,-0.0204,-0.0205],[0.0,0.0,0.0377,0.0386,-0.0205,-0.0205],[0.0,0.0,0.0386,0.0393,-0.0205,-0.0204],[0.0,0.0,0.0393,0.0399,-0.0204,-0.0203],[0.0,0.0,0.0399,0.0403,-0.0203,-0.0202],[0.0,0.0,0.0403,0.0407,-0.0202,-0.0199],[0.0,0.0,0.0407,0.0409,-0.0199,-0.0196],[0.0,0.0,0.0409,0.0411,-0.0196,-0.0193],[0.0,0.0,0.0411,0.0411,-0.0193,-0.0188],[0.0,0.0,0.0411,0.0411,-0.0188,-0.0184],[0.0,0.0,0.0411,0.0411,-0.0184,-0.0179],[0.0,0.0,0.0411,0.0409,-0.0179,-0.0173],[0.0,0.0,0.0409,0.0408,-0.0173,-0.0168],[0.0,0.0,0.0408,0.0406,-0.0168,-0.0162],[0.0,0.0,0.0406,0.0403,-0.0162,-0.0156],[0.0,0.0,0.0403,0.04,-0.0156,-0.0149],[0.0,0.0,0.04,0.0396,-0.0149,-0.0143],[0.0,0.0,0.0396,0.0393,-0.0143,-0.0137],[0.0,0.0,0.0393,0.0389,-0.0137,-0.0131],[0.0,0.0,0.0389,0.0384,-0.0131,-0.0125],[0.0,0.0,0.0384,0.038,-0.0125,-0.0119],[0.0,0.0,0.038,0.0375,-0.0119,-0.0113],[0.0,0.0,0.0375,0.037,-0.0113,-0.0108]],"a":3.0,"n":72}};
+function gliLMS(sex,f,age,hCm,eth){
+  const o=GLI[sex+f],c=o.c;
+  let i=Math.floor((age-o.a)/0.25);if(i<0)i=0;if(i>=o.n)i=o.n-1;
+  const t=(age-(o.a+i*0.25))/0.25,r=o.r[i];
+  const Ls=r[0]+(r[1]-r[0])*t,Ms=r[2]+(r[3]-r[2])*t,Ss=r[4]+(r[5]-r[4])*t;
+  const L=c[13]+c[14]*Math.log(age)+Ls;
+  const eM=eth>=2?c[eth+1]:0, eS=eth>=2?c[eth+7]:0;
+  const M=Math.exp(c[0]+c[1]*Math.log(hCm)+c[2]*Math.log(age)+eM+Ms);
+  const S=Math.exp(c[7]+c[8]*Math.log(age)+eS+Ss);
+  return {L,M,S};
+}
+function gliZ(x,p){return p.L===0?Math.log(x/p.M)/p.S:(Math.pow(x/p.M,p.L)-1)/(p.L*p.S);}
+function gliLLN(p){return p.M*Math.pow(1-1.645*p.L*p.S,1/p.L);}
+function interpSpiroPed(){
+  const out=document.getElementById('spiroPedResult');
+  const sex=document.getElementById('pSex').value,eth=parseInt(document.getElementById('pEth').value);
+  const age=parseFloat(document.getElementById('pAge').value),ht=parseFloat(document.getElementById('pHt').value);
+  const fev=parseFloat(document.getElementById('pFev').value),fvc=parseFloat(document.getElementById('pFvc').value),post=parseFloat(document.getElementById('pPost').value);
+  const f1=n=>(Math.round(n*10)/10).toString().replace('.',','), f2=n=>(Math.round(n*100)/100).toString().replace('.',',');
+  if(isNaN(age)||age<3||age>=21||isNaN(ht)||isNaN(fev)||isNaN(fvc)||fev<=0||fvc<=0){out.innerHTML='<div class="result warn">Introduce edad (3 a 20 años), talla, FEV1 y FVC. Fuera de ese rango GLI-2012 de 3 a 20 años no se aplica aquí.</div>';return;}
+  const pe=gliLMS(sex,'FEV1',age,ht,eth),pv=gliLMS(sex,'FVC',age,ht,eth),pr=gliLMS(sex,'FEV1FVC',age,ht,eth);
+  const e=fev/1000,v=fvc/1000,ratio=e/v;
+  const zE=gliZ(e,pe),zV=gliZ(v,pv),zR=gliZ(ratio,pr);
+  const row=(n,val,u,p,z)=>'<tr><td><b>'+n+'</b></td><td>'+f2(val)+u+'</td><td>'+f2(p.M)+u+'</td><td>'+f2(gliLLN(p))+u+'</td><td>'+f1(val/p.M*100)+' %</td><td><b>'+f1(z)+'</b></td></tr>';
+  let h='<table><tr><th></th><th>Obs.</th><th>Teórico</th><th>LIN</th><th>% teór.</th><th>Z</th></tr>'
+   +row('FEV1',e,' L',pe,zE).replace(/<td>[\d,]+ L<\/td><td>/,m=>m)
+   +row('FVC',v,' L',pv,zV)
+   +'<tr><td><b>FEV1/FVC</b></td><td>'+f2(ratio)+'</td><td>'+f2(pr.M)+'</td><td>'+f2(gliLLN(pr))+'</td><td>'+f1(ratio/pr.M*100)+' %</td><td><b>'+f1(zR)+'</b></td></tr></table>';
+  let cls='success',txt;
+  if(zR<-1.64){cls='warn';txt='<b>Patrón obstructivo:</b> FEV1/FVC por debajo del LIN (Z &lt; −1,64)'+(zE<-1.64?', con FEV1 reducido (repercusión funcional).':'.');}
+  else if(zV<-1.64){cls='warn';txt='FEV1/FVC normal con <b>FVC baja</b>: puede ser una maniobra incompleta o un patrón restrictivo; repetir y confirmar con pruebas completas.';}
+  else{txt='Dentro del margen de referencia. No descarta asma.';}
+  h+='<div style="margin-top:.5rem">'+txt+'</div>';
+  if(age<7)h+='<div style="margin-top:.4rem;font-size:.85rem"><b>Menor de 7 años:</b> en preescolares españoles el FEV1/FVC sale ~0,5 Z por encima de GLI, por lo que el LIN puede ser laxo y un cociente normal no descarta obstrucción. GLI recomienda FEV0,75 (no disponible aquí) en lugar de FEV1 de 3 a 6 años.</div>';
+  else if(age<15)h+='<div style="margin-top:.4rem;font-size:.85rem"><b>7-14 años:</b> en escolares de Barcelona FVC y FEV1 salieron ~0,4-0,7 Z por encima de GLI (resumen de congreso); el cociente encaja. Un Z normal de FVC o FEV1 puede sobrestimar la función; apóyate sobre todo en el cociente.</div>';
+  if(!isNaN(post)&&post>0){
+    const d=(post-fev)/fev*100,dt=(post/1000-e)/pe.M*100,pos=d>=12||dt>=9;
+    h+='<div style="margin-top:.4rem"><b>Broncodilatación:</b> ΔFEV1 '+f1(d)+' % del basal · '+f1(dt)+' % del teórico → '+(pos?'<b>positiva</b> (≥ 12 % del basal o ≥ 9 % del teórico).':'negativa. Una prueba aislada negativa no excluye asma.')+'</div>';
+    if(pos)cls='warn';
+  }
+  const selTxt=id=>{const e=document.getElementById(id);return e.options[e.selectedIndex].text;};
+  window._sp={sx:selTxt('pSex'),eth:selTxt('pEth'),age:age,ht:ht,fev:fev,fvc:fvc,post:isNaN(post)?null:post,h:h};
+  out.innerHTML='<div class="result '+cls+'">'+h+'<div style="margin-top:.4rem;font-size:.8rem;color:var(--muted)">GLI-2012 (Quanjer et al.); LIN = percentil 5. Criterios de GEMA 6.0, apartado 2.3.</div></div>'
+   +'<button class="btn" type="button" style="margin-top:.6rem" onclick="exportSpiroPed()"><svg class="ic"><use href="#i-print"/></svg> Exportar resumen en PDF</button>';
+}
+function exportSpiroPed(){
+  const d=window._sp;if(!d)return;
+  let sh=document.getElementById('printSheet');if(!sh){sh=document.createElement('div');sh.id='printSheet';document.body.append(sh);}
+  const fecha=new Date().toLocaleDateString('es-ES');
+  const f1=n=>(Math.round(n*10)/10).toString().replace('.',',');
+  sh.innerHTML='<header><div><h1>Espirometría en el niño · resumen</h1><div class="cs">RESPIRAAP · ES/LD CS VENTANIELLES</div></div><div class="dt">'+fecha+'</div></header>'
+   +'<p style="margin:0 0 6pt"><b>Paciente / NHC:</b> ______________________________________</p>'
+   +'<table><tr><th>Sexo</th><th>Etnia (GLI)</th><th>Edad</th><th>Talla</th><th>FEV1 pre</th><th>FVC pre</th><th>FEV1 post</th></tr><tr><td>'+d.sx+'</td><td>'+d.eth+'</td><td>'+f1(d.age)+' años</td><td>'+f1(d.ht)+' cm</td><td>'+d.fev+' ml</td><td>'+d.fvc+' ml</td><td>'+(d.post?d.post+' ml':'—')+'</td></tr></table>'
+   +'<div class="sub">Resultado</div>'+d.h
+   +'<div class="sub" style="margin-top:8pt">Validación de GLI-2012 en población española</div><ul><li>3-6 años (Barcelona, 380 niños): GLI apropiada; FEV1/FVC +0,53 Z, el LIN del cociente puede ser laxo. GLI recomienda FEV0,75 en esta edad.</li><li>7-14,9 años (resumen de congreso): FVC +0,74 y FEV1 +0,66 Z sobre lo predicho; FEV1/FVC encaja (−0,18).</li></ul>'
+   +'<footer>GLI-2012 (Quanjer et al. Eur Respir J 2012;40:1324-43); LIN = percentil 5. Criterios GEMA 6.0, apdo. 2.3. Martín de Vicente et al. Arch Bronconeumol 2018;54:24-30; Iglesias et al. Eur Respir J 2014;44(Suppl 58):P4519. Herramienta de apoyo: la interpretación es clínica.</footer>';
+  document.body.classList.add('pg');
+  const done=()=>{document.body.classList.remove('pg');removeEventListener('afterprint',done);};
+  addEventListener('afterprint',done);setTimeout(()=>window.print(),50);
+}
+
 /* ---------- Glosario de siglas ---------- */
 const GLOSARIO={
  'EPOC':'Enfermedad pulmonar obstructiva crónica',
  'GOLD':'Global Initiative for Chronic Obstructive Lung Disease (guía internacional de EPOC)',
  'GesEPOC':'Guía española de la EPOC (SEPAR y sociedades de AP)',
  'GEMA':'Guía española para el manejo del asma',
+ 'RAI':'Rescate antiinflamatorio (GCI-formoterol o GCI-SABA a demanda)',
+ 'LIN':'Límite inferior de la normalidad',
+ 'GLI':'Global Lung Function Initiative (valores de referencia espirométricos)',
+ 'GCO':'Glucocorticoides orales',
+ 'GCI':'Glucocorticoides inhalados',
+ 'c-ACT':'Childhood Asthma Control Test (niños de 4-11 años)',
  'GINA':'Global Initiative for Asthma (guía internacional de asma)',
  'mMRC':'Escala de disnea modificada del Medical Research Council (0-4)',
  'CAT':'COPD Assessment Test: impacto de la EPOC en la vida diaria (0-40)',
@@ -1581,9 +1955,9 @@ const CHK='<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
 const D={
  epoc:{steps:[['Sospecha','Fumador o exposición, con disnea, tos o expectoración.'],['Confirma','Espirometría con broncodilatador: FEV1/FVC &lt; 0,70.'],['Clasifica','Disnea (mMRC), CAT y exacerbaciones del último año.'],['Trata según grupo','Elige el grupo GOLD abajo.','Según el grupo GOLD (tabla).'],['Siempre','Dejar de fumar, vacunas, ejercicio y revisar la técnica de inhalación.'],['Pide','Alfa-1 antitripsina una vez; cultivo de esputo si hay exacerbaciones.']],
   seg:[['A','A · Pocos síntomas','Un broncodilatador, preferible de larga duración en mantenimiento.'],['B','B · Más síntomas','LABA/LAMA (mMRC ≥ 2 o CAT ≥ 10).'],['E','E · Exacerbaciones','LABA/LAMA y añadir ICS si eosinófilos ≥ 300/µL o exacerbaciones repetidas.']]},
- asma:{steps:[['Sospecha','Sibilancias, tos, disnea u opresión variables y nocturnas.'],['Confirma','Variabilidad en espirometría con broncodilatador, FeNO o PEF; ensayo con ICS si no es concluyente.'],['Evita el SABA solo','Empieza con ICS-formoterol a demanda.'],['Escala según GINA','Pulsa un escalón abajo.','Según el escalón GINA (tabla).'],['Antes de subir de paso','Comprueba técnica, adherencia, comorbilidades y ACT.']],
-  lad:[['1-2','Pasos 1-2','ICS-formoterol a demanda.'],['3','Paso 3','MART con dosis baja.'],['4','Paso 4','MART con dosis media.'],['5','Paso 5','Añadir LAMA y derivar a neumología o alergología para fenotipar y valorar biológicos.']]},
- der:{epoc:['Diagnóstico dudoso o diferencial complejo','EPOC grave, o moderada mal controlada','≥ 2 exacerbaciones al año','Sospecha de déficit de alfa-1 antitripsina','Oxígeno, ventilación no invasiva o trasplante'],asma:['Paso 5 o asma grave no controlada','Valorar biológicos','Exacerbaciones graves recurrentes','Sospecha de asma ocupacional']}};
+ asma:{steps:[['Sospecha','Sibilancias, tos, disnea u opresión variables y nocturnas.'],['Confirma','Espirometría con broncodilatador (FEV1/FVC &lt; LIN; ΔFEV1 ≥ 12 % y ≥ 200 ml). Si no es concluyente: PEF, FeNO ≥ 40 ppb o provocación.'],['Evita el SABA solo','Rescate antiinflamatorio: GCI-formoterol a demanda (preferente).'],['Escala según GEMA 6.0','Pulsa un escalón abajo.','Según el escalón GEMA (tabla).'],['Antes de subir','Comprueba técnica, adherencia, comorbilidades y ACT.'],['Meta','Remisión: ACT ≥ 20, sin rescate ni exacerbaciones, FEV1 ≥ 80 %. Niño: ver Asma infantil.']],
+  lad:[['1','Escalón 1','GCI-formoterol a demanda (RAI).'],['2','Escalón 2','GCI dosis baja y rescate GCI-formoterol o GCI-SABA.'],['3','Escalón 3','GCI dosis baja + LABA (MART).'],['4','Escalón 4','GCI dosis media + LABA (MART).'],['5','Escalón 5','GCI dosis alta + LABA + LAMA; derivar.'],['6','Escalón 6','Biológico según fenotipo, en unidad de asma grave.']]},
+ der:{epoc:['Diagnóstico dudoso o diferencial complejo','EPOC grave, o moderada mal controlada','≥ 2 exacerbaciones al año','Sospecha de déficit de alfa-1 antitripsina','Oxígeno, ventilación no invasiva o trasplante'],asma:['Escalón 5-6 o asma grave no controlada (valorar biológicos)','Niño con asma grave (escalón 5-6) o crisis grave','Exacerbaciones graves recurrentes','Sospecha de asma ocupacional']}};
 let tab='epoc';const st={epoc:new Set(),asma:new Set(),disp:new Set(),der:new Set()};
 const tot=()=>tab==='epoc'?D.epoc.steps.length:tab==='asma'?D.asma.steps.length:tab==='disp'?2:0;
 function prog(){const t=tot();const p=t?Math.round(st[tab].size/t*100):0;
@@ -1594,7 +1968,7 @@ let sel={epoc:null,asma:null},dv={c:null,f:null};
 function render(){
  root.dataset.p=tab;let h='';
  if(tab==='epoc'){h=steps('epoc')+'<div class="gr-sub">Grupo GOLD del paciente</div><div class="gr-seg">'+D.epoc.seg.map(x=>`<button data-s="${x[0]}" class="${sel.epoc===x[0]?'on':''}">${x[1].split(' · ')[0]}<br><small style="font-weight:500">${x[1].split(' · ')[1]}</small></button>`).join('')+'</div>'+(sel.epoc?`<div class="gr-res"><b>Grupo ${sel.epoc}</b>${D.epoc.seg.find(x=>x[0]===sel.epoc)[2]}</div>`:'')+'<button class="gr-link" data-go="epoc">Abrir evaluación completa de EPOC →</button>';}
- else if(tab==='asma'){h=steps('asma')+'<div class="gr-sub">Escalones GINA</div><div class="gr-ladder">'+D.asma.lad.map((x,i)=>`<button data-l="${i}" class="${sel.asma===i?'on':''}" style="height:${40+i*20}%">${x[0]}</button>`).join('')+'</div>'+(sel.asma!=null?`<div class="gr-res"><b>${D.asma.lad[sel.asma][1]}</b>${D.asma.lad[sel.asma][2]}</div>`:'')+'<button class="gr-link" data-go="asma">Abrir control y escalada del asma →</button>';}
+ else if(tab==='asma'){h=steps('asma')+'<div class="gr-sub">Escalones GEMA 6.0</div><div class="gr-ladder">'+D.asma.lad.map((x,i)=>`<button data-l="${i}" class="${sel.asma===i?'on':''}" style="height:${34+i*13}%">${x[0]}</button>`).join('')+'</div>'+(sel.asma!=null?`<div class="gr-res"><b>${D.asma.lad[sel.asma][1]}</b>${D.asma.lad[sel.asma][2]}</div>`:'')+'<button class="gr-link" data-go="asma">Abrir control y escalada del asma →</button>';}
  else if(tab==='disp'){
   const q=(k,t,o)=>`<div class="gr-sub">${t}</div><div class="gr-seg">`+o.map(x=>`<button data-q="${k}" data-v="${x[0]}" class="${dv[k]===x[0]?'on':''}">${x[1]}</button>`).join('')+'</div>';
   h=q('c','¿Coordina pulsación e inspiración?',[['s','Sí'],['n','No']])+q('f','¿Inspira rápido y profundo?',[['s','Sí'],['n','No'],['x','No sé']]);
@@ -1630,13 +2004,33 @@ const SHEET=()=>{
  const d=new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'long',year:'numeric'});
  return `<header><div><h1>RespiraAP · Guía rápida EPOC y asma</h1><div class="cs">ES/LD CS VENTANIELLES</div></div><div class="dt">Impreso el ${d}</div></header>
  <div class="cols"><div><h2 class="e">EPOC</h2><ol>${li(D.epoc.steps)}</ol><table><tr><th>Grupo GOLD</th><th>Tratamiento</th></tr>${ep}</table></div>
- <div><h2 class="a">Asma</h2><ol>${li(D.asma.steps)}</ol><table><tr><th>Escalón GINA</th><th>Tratamiento</th></tr>${as}</table></div></div>
+ <div><h2 class="a">Asma</h2><ol>${li(D.asma.steps)}</ol><table><tr><th>Escalón GEMA</th><th>Tratamiento</th></tr>${as}</table></div></div>
  <div class="cols"><div><h2 class="d">Elegir dispositivo</h2><table><tr><th>Coordina</th><th>Inspira rápido y profundo</th><th>Orientación</th></tr>
  <tr><td>Sí</td><td>Sí</td><td>Polvo seco o presurizado (con cámara)</td></tr><tr><td>No</td><td>Sí</td><td>Polvo seco</td></tr>
  <tr><td>Sí</td><td>No o dudoso</td><td>Presurizado con cámara, o vapor suave</td></tr><tr><td>No</td><td>No o dudoso</td><td>Presurizado con cámara, o vapor suave; evitar polvo seco</td></tr></table>
  <p style="font-size:8.2pt">Individualiza por edad, destreza, cognición y preferencia. Mismo tipo de dispositivo para todos sus fármacos, sin cambios innecesarios. Revisa la técnica en cada visita.</p></div>
  <div><h2 class="x">Derivar a neumología</h2><div class="sub">EPOC</div><ul>${ul(D.der.epoc)}</ul><div class="sub">Asma</div><ul>${ul(D.der.asma)}</ul></div></div>
- <footer>Basada en GesEPOC 2025, GOLD 2026, GEMA 5.5 y GINA 2026. Herramienta de apoyo a la decisión clínica: no sustituye el juicio clínico ni las guías originales.</footer>`;};
+ <div style="break-before:page;page-break-before:always"><header><div><h1>RespiraAP · Asma infantil</h1><div class="cs">ES/LD CS VENTANIELLES</div></div><div class="dt">Niño y adolescente · GEMA 6.0</div></header>
+ <div class="cols"><div><h2 class="a">Mantenimiento por escalones</h2><table><tr><th>Esc.</th><th>&lt; 4 años</th><th>≥ 4 años</th></tr>
+ <tr><td><b>1</b></td><td colspan="2">SABA a demanda; con factores de riesgo, escalón 2</td></tr>
+ <tr><td><b>2</b></td><td colspan="2">GCI dosis baja (o ARLT)</td></tr>
+ <tr><td><b>3</b></td><td>GCI media; o baja + ARLT; o baja + LABA (3-4 años, individualizado)</td><td>GCI baja + LABA; o GCI media; o baja + ARLT</td></tr>
+ <tr><td><b>4</b></td><td>GCI media + ARLT; o + LABA (individualizado)</td><td>GCI media + LABA (≥ 12 años: MART); o + ARLT</td></tr>
+ <tr><td><b>5-6</b></td><td colspan="2">GCI alta + LABA (o + ARLT); añadir ARLT o tiotropio; biológico o GCO (derivar)</td></tr></table>
+ <p style="font-size:8.2pt">GCI primera línea. LABA desde 4 años, nunca solo; tiotropio desde 6. Biológicos: omalizumab, mepolizumab y dupilumab desde 6 años; tezepelumab y depemokimab desde 12. Control: c-ACT &lt; 20 (4-11 años), ACT &lt; 20 (≥ 12).</p>
+ <h2 class="d">Dispositivo según edad</h2><table><tr><th>Edad</th><th>De elección</th></tr>
+ <tr><td><b>&lt; 4 años</b></td><td>Presurizado con cámara y mascarilla</td></tr>
+ <tr><td><b>4-6 años</b></td><td>Presurizado con cámara y boquilla</td></tr>
+ <tr><td><b>&gt; 6 años</b></td><td>Polvo seco, o presurizado con cámara y boquilla</td></tr></table>
+ <p style="font-size:8.2pt">Cámara: una pulsación por dosis, 3-5 respiraciones a volumen corriente (2-3 si es pequeña); mascarilla ajustada si no colabora; boquilla en cuanto colabore.</p></div>
+ <div><h2 class="x">Crisis en el niño</h2><table><tr><th>Grado</th><th>Score · SaO2</th><th>Tratamiento</th></tr>
+ <tr><td><b>Leve</b></td><td>0-3 · &gt; 94 %</td><td>Salbutamol con cámara 2-4 pulsaciones</td></tr>
+ <tr><td><b>Moderada</b></td><td>4-6 · 91-94 %</td><td>6-8 pulsaciones/20 min (3 tandas) + prednisolona 1 mg/kg (máx. 40 mg)</td></tr>
+ <tr><td><b>Grave</b></td><td>7-9 · &lt; 91 %</td><td>O2 + salbutamol 10 puls. + ipratropio 2-4 puls./20 min + prednisolona 2 mg/kg</td></tr></table>
+ <p style="font-size:8.2pt">Vale la mayor gravedad entre Pulmonary Score y saturación. Alternativa: dexametasona 0,3-0,6 mg/kg, dosis única. Alta con plan escrito y revisión en 48-72 h.</p>
+ <h2 class="e">Espirometría en el niño</h2><ul><li>Fiable desde los 3-4 años; siempre con broncodilatador.</li><li>Obstrucción: FEV1/FVC &lt; LIN (Z &lt; −1,64).</li><li>Broncodilatación positiva: ΔFEV1 ≥ 12 % del basal o ≥ 9 % del teórico.</li></ul>
+ <h2 class="x">Derivar</h2><ul><li>Crisis grave o SaO2 &lt; 92 % tras tratamiento: hospital en ambulancia medicalizada.</li><li>Asma grave (escalón 5-6) o candidato a biológico.</li><li>Diagnóstico dudoso (sobre todo &lt; 5 años) o signos de alerta: estancamiento ponderal, inicio neonatal, vómitos, sibilancias continuas, acropaquias.</li><li>Mal control pese a escalón 3-4 con buena técnica y adherencia.</li></ul></div></div></div>
+  <footer>Basada en GesEPOC 2025, GOLD 2026, GEMA 6.0 y GINA 2026. Herramienta de apoyo a la decisión clínica: no sustituye el juicio clínico ni las guías originales.</footer>`;};
 document.getElementById('grPrint').addEventListener('click',()=>{
  let sh=document.getElementById('printSheet');if(!sh){sh=document.createElement('div');sh.id='printSheet';document.body.append(sh);}
  sh.innerHTML=SHEET();document.body.classList.add('pg');
