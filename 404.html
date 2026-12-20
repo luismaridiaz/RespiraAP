@@ -121,13 +121,32 @@ td.price,td.eur{text-align:right;white-space:nowrap;font-weight:700;color:var(--
  table td{border:0;padding:.2rem 0;text-align:left!important;display:flex;gap:.6rem;justify-content:space-between}
  table td::before{content:attr(data-label);color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;flex:none;padding-top:.15rem}
 }
+
+.sx-plots{display:grid;grid-template-columns:1fr;gap:.6rem;margin:.6rem 0}
+.sx-plots svg{width:100%;height:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:10px}
+.sx-ax{stroke:var(--muted);stroke-width:1}.sx-gd{stroke:var(--line);stroke-width:.6}
+.sx-cv{fill:none;stroke:var(--brand);stroke-width:2.2;stroke-linejoin:round}
+.sx-mk{stroke:var(--danger);stroke-width:1.2;stroke-dasharray:4 3;fill:none}
+.sx-lb{font:600 9px sans-serif;fill:var(--ink)}.sx-lm{font:9px sans-serif;fill:var(--muted)}
+.sx-band{fill:var(--brand-50);opacity:.9}
+.sx-out{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:.4rem;margin:.5rem 0}
+.sx-out div{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:.35rem .5rem}
+.sx-out small{display:block;color:var(--muted);font-size:.68rem}.sx-out b{font-size:1rem}
+.sx-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}
+.sx-chips button{padding:.35rem .7rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.82rem;cursor:pointer}
+.sx-chips button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.sx-flag{display:inline-block;font-size:.78rem;padding:.15rem .5rem;border-radius:999px;margin:.15rem .25rem .15rem 0}
+.sx-flag.ok{background:var(--ok-bg);color:var(--ok)}.sx-flag.bad{background:var(--danger-bg);color:var(--danger)}
+.sx-rng{display:grid;grid-template-columns:7.5rem 1fr 3.2rem;gap:.5rem;align-items:center;font-size:.85rem;margin:.25rem 0}
+.sx-rng input{width:100%}.sx-rng output{text-align:right;font-weight:600}
+#sxSheet{overflow-x:auto}#sxSheet table{font-size:.62rem;min-width:0;table-layout:fixed;width:100%}#sxSheet td,#sxSheet th{padding:.3rem .1rem!important;word-break:normal;overflow:hidden}#sxSheet th:first-child,#sxSheet td:first-child{width:21%}
 @media(max-width:560px){
- #infantil table,#asma table,#spiroPedResult table{display:table;width:100%;font-size:.8rem}
- #infantil tbody,#asma tbody,#spiroPedResult tbody{display:table-row-group}
- #infantil table tr:first-child:has(th),#asma table tr:first-child:has(th),#spiroPedResult table tr:first-child:has(th){display:table-row}
- #infantil table tr,#asma table tr,#spiroPedResult table tr{display:table-row;border:0;padding:0;margin:0;background:none}
- #infantil table td,#infantil table th,#asma table td,#asma table th,#spiroPedResult table td,#spiroPedResult table th{display:table-cell;width:auto;padding:.35rem .35rem;border-bottom:1px solid var(--line);vertical-align:top}
- #infantil table td::before,#asma table td::before,#spiroPedResult table td::before{content:none}
+ #infantil table,#asma table,#spiroPedResult table,#sxSheet table{display:table;width:100%;font-size:.8rem}
+ #infantil tbody,#asma tbody,#spiroPedResult tbody,#sxSheet tbody{display:table-row-group}
+ #infantil table tr:first-child:has(th),#asma table tr:first-child:has(th),#spiroPedResult table tr:first-child:has(th),#sxSheet table tr:first-child:has(th){display:table-row}
+ #infantil table tr,#asma table tr,#spiroPedResult table tr,#sxSheet table tr{display:table-row;border:0;padding:0;margin:0;background:none}
+ #infantil table td,#infantil table th,#asma table td,#asma table th,#spiroPedResult table td,#spiroPedResult table th,#sxSheet table td,#sxSheet table th{display:table-cell;width:auto;padding:.35rem .35rem;border-bottom:1px solid var(--line);vertical-align:top}
+ #infantil table td::before,#asma table td::before,#spiroPedResult table td::before,#sxSheet table td::before{content:none}
 }
 .ccaa-item{background:var(--surface-2);border-left:3px solid var(--brand);border-radius:8px;padding:.6rem .85rem;margin-top:.5rem;font-size:.85rem}
 .svg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.8rem;margin-top:.7rem}
@@ -871,7 +890,7 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
     <h3>Ejecución de la maniobra</h3>
     <div class="step"><span class="step-num">1</span><strong>Inspiración máxima</strong> hasta capacidad pulmonar total.</div>
     <div class="step"><span class="step-num">2</span><strong>Sellado de la boquilla</strong>: morder suavemente y sellar labios sin fugas.</div>
-    <div class="step"><span class="step-num">3</span><strong>Espiración forzada</strong>: orden enérgica y ánimo insistente durante al menos 6 segundos.</div>
+    <div class="step"><span class="step-num">3</span><strong>Espiración forzada</strong>: orden enérgica y ánimo insistente hasta que no salga más aire (meseta). Ya no se exige un mínimo de 6 s en adultos.</div>
     <div class="step"><span class="step-num">4</span>Realizar un <strong>mínimo de 3 maniobras aceptables</strong> (máximo 8).</div>
     <div class="step"><span class="step-num">5</span>Repetir tras broncodilatador si está indicado (esperar 15 min con SABA).</div>
   </div>
@@ -879,10 +898,11 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
   <div class="card">
     <h3>Criterios de aceptabilidad (calidad)</h3>
     <ul class="checklist" id="calidadList">
-      <li><input type="checkbox"><span><strong>Inicio:</strong> sin vacilaciones ni tos en el primer segundo.</span></li>
-      <li><input type="checkbox"><span><strong>Finalización:</strong> curva volumen-tiempo asintótica o el paciente no puede seguir.</span></li>
+      <li><input type="checkbox"><span><strong>Inicio:</strong> sin vacilaciones ni tos en el primer segundo. Volumen de extrapolación retrógrada ≤ 5 % de la FVC o 0,100 L (el mayor de los dos).</span></li>
+      <li><input type="checkbox"><span><strong>Finalización:</strong> meseta (cambio &lt; 25 ml durante al menos 1 s) o 15 s de espiración. Si no hay meseta, la FVC debe repetirse dentro de la tolerancia.</span></li>
       <li><input type="checkbox"><span><strong>Sin artefactos:</strong> sin fugas, cierre de glotis ni obstrucción por lengua.</span></li>
-      <li><input type="checkbox"><span><strong>Repetibilidad:</strong> dos mejores FEV1 y FVC con diferencia ≤ 150 ml.</span></li>
+      <li><input type="checkbox"><span><strong>Repetibilidad:</strong> al menos 3 maniobras aceptables (máximo 8 en adultos). Dos mejores FVC y dos mejores FEV1 con diferencia ≤ 150 ml (≤ 100 ml o 10 % hasta los 6 años).</span></li>
+      <li><input type="checkbox"><span><strong>Resultado:</strong> se informa la mayor FVC y el mayor FEV1 aceptables, aunque sean de curvas distintas.</span></li>
     </ul>
   </div>
 
@@ -904,6 +924,52 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
     </div>
     <button class="btn" onclick="interpSpiro()">Interpretar</button>
     <div id="spiroResult"></div>
+  </div>
+
+  <div class="card">
+    <h3>Cómo se calcula cada parámetro</h3>
+    <p class="small-note" style="margin:-.3rem 0 .5rem">Simulación didáctica con curvas sintéticas (no son datos de un paciente). El espirómetro mide flujo o volumen en el tiempo y todo lo demás sale de esa curva.</p>
+    <div class="sx-chips" id="sxPre">
+      <button type="button" data-p="n" class="on">Normal</button><button type="button" data-p="o">Obstructivo</button><button type="button" data-p="r">FVC baja</button>
+    </div>
+    <div class="sx-rng"><label for="sxFvc">FVC (L)</label><input type="range" id="sxFvc" min="1.5" max="6" step="0.1" value="4.4"><output id="sxFvcO"></output></div>
+    <div class="sx-rng"><label for="sxPef">PEF (L/s)</label><input type="range" id="sxPef" min="2" max="14" step="0.5" value="7"><output id="sxPefO"></output></div>
+    <div class="sx-rng"><label for="sxP">Obstrucción</label><input type="range" id="sxP" min="1.05" max="3" step="0.05" value="1.1"><output id="sxPO"></output></div>
+    <div class="sx-chips" id="sxErr">
+      <button type="button" data-e="slow">Inicio vacilante</button><button type="button" data-e="cut">Corte precoz (1,6 s)</button>
+    </div>
+    <div class="sx-plots"><svg id="sxVt" viewBox="0 0 320 175" role="img" aria-label="Curva volumen-tiempo"></svg><svg id="sxFv" viewBox="0 0 320 175" role="img" aria-label="Curva flujo-volumen"></svg></div>
+    <div class="sx-out" id="sxOut"></div>
+    <div id="sxFlags"></div>
+    <details><summary>Cómo sale cada valor</summary><div class="content">
+      <ul style="padding-left:1rem">
+        <li><strong>Tiempo cero:</strong> se traza la tangente en el punto de mayor pendiente de la curva volumen-tiempo y se busca donde cruza el eje del tiempo. Ese cruce es el inicio real de la espiración.</li>
+        <li><strong>Volumen de extrapolación retrógrada:</strong> el volumen ya exhalado en ese tiempo cero. Mide cuánto vacilaste al empezar.</li>
+        <li><strong>FEV1:</strong> volumen exhalado 1 s después del tiempo cero.</li>
+        <li><strong>FVC:</strong> volumen total exhalado hasta el final de la maniobra.</li>
+        <li><strong>FEV1/FVC:</strong> FEV1 dividido por FVC.</li>
+        <li><strong>PEF:</strong> flujo máximo, el pico de la curva flujo-volumen.</li>
+        <li><strong>FEF25-75:</strong> flujo medio entre el 25 % y el 75 % de la FVC. Depende mucho de la FVC y del esfuerzo, por eso no debe decidir nada por sí solo.</li>
+        <li><strong>Obstrucción:</strong> la curva flujo-volumen se curva hacia dentro (cóncava) y el FEV1 cae más que la FVC, así que baja el cociente.</li>
+        <li><strong>FVC baja con cociente normal:</strong> sugiere restricción, pero solo se confirma con volúmenes pulmonares (capacidad pulmonar total).</li>
+      </ul></div></details>
+    <p class="small-note" style="margin-top:.5rem">Probar «Inicio vacilante» y «Corte precoz»: el primero aumenta el volumen de extrapolación y puede invalidar la maniobra; el segundo acorta la FVC y sube el cociente de forma falsa.</p>
+  </div>
+
+  <div class="card">
+    <h3>Cómo leer la hoja del espirómetro (ejemplo)</h3>
+    <p class="small-note" style="margin:-.3rem 0 .5rem">Niño de 12 años y 152 cm. Los valores teóricos, LIN y Z-score se calculan aquí con GLI-2012; los observados son inventados.</p>
+    <div id="sxSheet"></div>
+    <ul style="padding-left:1rem;margin-top:.6rem">
+      <li><strong>Teórico:</strong> valor esperado para su edad, sexo, talla y etnia, según la referencia que use el equipo.</li>
+      <li><strong>LIN:</strong> límite inferior de la normalidad (percentil 5). Por debajo, el valor está fuera de lo normal (Z-score por debajo de −1,64).</li>
+      <li><strong>%T (% teórico):</strong> observado dividido por el teórico, por 100.</li>
+      <li><strong>Z-score:</strong> a cuántas desviaciones estándar está del valor esperado. Corrige por edad, sexo y talla, a diferencia del porcentaje.</li>
+      <li><strong>Pre / Post:</strong> antes y después del broncodilatador. <strong>Δ% (% cambio)</strong> = (post − pre) / pre × 100. En niños se considera positiva si sube ≥ 12 % del basal o ≥ 9 % del teórico (GEMA 6.0).</li>
+      <li><strong>Qué valor se imprime:</strong> la mayor FVC y el mayor FEV1 de las maniobras aceptables, aunque vengan de curvas distintas. El cociente se calcula con esos dos.</li>
+      <li><strong>PEF y FEF25-75:</strong> muchos equipos imprimen también su teórico. Aquí solo mostramos los tres parámetros con referencia GLI.</li>
+    </ul>
+    <p class="small-note">Criterios de calidad según ATS/ERS 2019 (Am J Respir Crit Care Med 2019;200:e70-e88, doi:10.1164/rccm.201908-1590ST).</p>
   </div>
 
   <div class="card">
@@ -1630,7 +1696,7 @@ function interpSpiroPed(){
   const sex=document.getElementById('pSex').value,eth=parseInt(document.getElementById('pEth').value);
   const age=parseFloat(document.getElementById('pAge').value),ht=parseFloat(document.getElementById('pHt').value);
   const fev=parseFloat(document.getElementById('pFev').value),fvc=parseFloat(document.getElementById('pFvc').value),post=parseFloat(document.getElementById('pPost').value);
-  const f1=n=>(Math.round(n*10)/10).toString().replace('.',','), f2=n=>(Math.round(n*100)/100).toString().replace('.',',');
+  const f1=n=>n.toFixed(1).replace('.',','), f2=n=>n.toFixed(2).replace('.',',');
   if(isNaN(age)||age<3||age>=21||isNaN(ht)||isNaN(fev)||isNaN(fvc)||fev<=0||fvc<=0){out.innerHTML='<div class="result warn">Introduce edad (3 a 20 años), talla, FEV1 y FVC. Fuera de ese rango GLI-2012 de 3 a 20 años no se aplica aquí.</div>';return;}
   const pe=gliLMS(sex,'FEV1',age,ht,eth),pv=gliLMS(sex,'FVC',age,ht,eth),pr=gliLMS(sex,'FEV1FVC',age,ht,eth);
   const e=fev/1000,v=fvc/1000,ratio=e/v;
@@ -1657,11 +1723,90 @@ function interpSpiroPed(){
   out.innerHTML='<div class="result '+cls+'">'+h+'<div style="margin-top:.4rem;font-size:.8rem;color:var(--muted)">GLI-2012 (Quanjer et al.); LIN = percentil 5. Criterios de GEMA 6.0, apartado 2.3.</div></div>'
    +'<button class="btn" type="button" style="margin-top:.6rem" onclick="exportSpiroPed()"><svg class="ic"><use href="#i-print"/></svg> Exportar resumen en PDF</button>';
 }
+
+/* ---------- Simulación espirometría ---------- */
+const SXP={n:{FVC:4.4,PEF:7,p:1.1},o:{FVC:4.0,PEF:4.2,p:2.0},r:{FVC:2.9,PEF:6,p:1.1}};
+const SX={FVC:4.4,PEF:7,p:1.1,slow:false,cut:false};
+function sxModel(){
+  const tp=SX.slow?0.45:0.08,FVC=SX.FVC,p=SX.p;
+  let PEF=SX.slow?SX.PEF*0.9:SX.PEF;PEF=Math.min(PEF,0.45*FVC*3/(2*tp));
+  const vp=2*PEF*tp/3,D=FVC-vp;
+  const V=t=>{if(t<=0)return 0;if(t<=tp)return PEF*(t-(tp/3)*(1-Math.pow(1-t/tp,3)));
+    const inner=Math.pow(D,1-p)+(t-tp)*PEF*(p-1)/Math.pow(D,p);return FVC-Math.pow(inner,1/(1-p));};
+  const T=SX.cut?1.6:12,t0=tp-V(tp)/PEF,fvc=V(T),fev=V(t0+1);
+  const tv=v=>{let lo=0,hi=T;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(V(m)<v)lo=m;else hi=m;}return hi;};
+  const fef=0.5*fvc/(tv(0.75*fvc)-tv(0.25*fvc));
+  return {V,T,tp,PEF,t0,fvc,fev,fef,vext:V(t0),naive:V(1),plateau:(V(T)-V(T-1))*1000};
+}
+function sxRender(){
+  const m=sxModel(),f2=n=>n.toFixed(2).replace('.',','),f1=n=>n.toFixed(1).replace('.',',');
+  document.getElementById('sxFvcO').textContent=f1(SX.FVC);document.getElementById('sxPefO').textContent=f1(SX.PEF);document.getElementById('sxPO').textContent=f2(SX.p);
+  const W=320,H=175,l=34,r=8,t=10,b=24,pw=W-l-r,ph=H-t-b;
+  const N=160,ts=[],vs=[],fs=[];for(let i=0;i<=N;i++){const tt=m.T*i/N;ts.push(tt);vs.push(m.V(tt));}
+  for(let i=0;i<=N;i++){const a=m.V(Math.max(0,ts[i]-0.01)),c=m.V(ts[i]+0.01);fs.push(Math.max(0,(c-a)/(ts[i]===0?0.01:0.02)));}
+  // volumen-tiempo (ejes fijos 0-12 s, 0-6,5 L)
+  const X=x=>l+pw*x/12,Y=y=>t+ph*(1-y/6.5);
+  let g='';for(let y=0;y<=6;y+=2)g+='<line class="sx-gd" x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(y)+'" y2="'+Y(y)+'"/><text class="sx-lm" x="'+(l-4)+'" y="'+(Y(y)+3)+'" text-anchor="end">'+y+'</text>';
+  for(let x=0;x<=12;x+=3)g+='<text class="sx-lm" x="'+X(x)+'" y="'+(H-10)+'" text-anchor="middle">'+x+'</text>';
+  g+='<line class="sx-ax" x1="'+l+'" x2="'+l+'" y1="'+t+'" y2="'+(t+ph)+'"/><line class="sx-ax" x1="'+l+'" x2="'+(W-r)+'" y1="'+(t+ph)+'" y2="'+(t+ph)+'"/>';
+  g+='<text class="sx-lm" x="'+(W-r)+'" y="'+(H-1)+'" text-anchor="end">segundos</text><text class="sx-lm" x="2" y="9">L</text>';
+  const tg=Math.min(1.2,6.4/m.PEF);
+  g+='<line class="sx-mk" x1="'+X(m.t0)+'" y1="'+Y(0)+'" x2="'+X(m.t0+tg)+'" y2="'+Y(m.PEF*tg)+'" opacity=".7"/>';
+  g+='<line class="sx-mk" x1="'+X(m.t0)+'" x2="'+X(m.t0)+'" y1="'+Y(0)+'" y2="'+Y(m.fev)+'"/><line class="sx-mk" x1="'+X(m.t0+1)+'" x2="'+X(m.t0+1)+'" y1="'+Y(0)+'" y2="'+Y(m.fev)+'"/><line class="sx-mk" x1="'+X(m.t0)+'" x2="'+X(m.t0+1)+'" y1="'+Y(m.fev)+'" y2="'+Y(m.fev)+'"/>';
+  g+='<line class="sx-gd" x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(m.fvc)+'" y2="'+Y(m.fvc)+'" stroke-dasharray="2 3"/>';
+  g+='<polyline class="sx-cv" points="'+ts.map((x,i)=>X(x).toFixed(1)+','+Y(vs[i]).toFixed(1)).join(' ')+'"/>';
+  g+='<text class="sx-lb" x="'+(X(m.t0+1)+4)+'" y="'+(Y(m.fev)+11)+'">FEV1 '+f2(m.fev)+'</text><text class="sx-lb" x="'+(W-r-2)+'" y="'+(Y(m.fvc)-4)+'" text-anchor="end">FVC '+f2(m.fvc)+'</text>';
+  g+='<text class="sx-lm" x="'+(X(m.t0)+3)+'" y="'+(Y(0)-4)+'">tiempo cero</text>';
+  document.getElementById('sxVt').innerHTML=g;
+  // flujo-volumen (ejes fijos 0-6,5 L, 0-14 L/s)
+  const X2=x=>l+pw*x/6.5,Y2=y=>t+ph*(1-y/14);
+  let h='';for(let y=0;y<=14;y+=7)h+='<line class="sx-gd" x1="'+l+'" x2="'+(W-r)+'" y1="'+Y2(y)+'" y2="'+Y2(y)+'"/><text class="sx-lm" x="'+(l-4)+'" y="'+(Y2(y)+3)+'" text-anchor="end">'+y+'</text>';
+  for(let x=0;x<=6;x+=2)h+='<text class="sx-lm" x="'+X2(x)+'" y="'+(H-10)+'" text-anchor="middle">'+x+'</text>';
+  h+='<line class="sx-ax" x1="'+l+'" x2="'+l+'" y1="'+t+'" y2="'+(t+ph)+'"/><line class="sx-ax" x1="'+l+'" x2="'+(W-r)+'" y1="'+(t+ph)+'" y2="'+(t+ph)+'"/>';
+  h+='<text class="sx-lm" x="'+(W-r)+'" y="'+(H-1)+'" text-anchor="end">litros exhalados</text><text class="sx-lm" x="2" y="9">L/s</text>';
+  h+='<rect class="sx-band" x="'+X2(0.25*m.fvc)+'" y="'+t+'" width="'+(X2(0.75*m.fvc)-X2(0.25*m.fvc))+'" height="'+ph+'"/>';
+  h+='<line class="sx-mk" x1="'+X2(0.25*m.fvc)+'" x2="'+X2(0.75*m.fvc)+'" y1="'+Y2(m.fef)+'" y2="'+Y2(m.fef)+'"/>';
+  h+='<polyline class="sx-cv" points="'+vs.map((v,i)=>X2(v).toFixed(1)+','+Y2(fs[i]).toFixed(1)).join(' ')+'"/>';
+  const pk=Math.max(...fs);h+='<circle cx="'+X2(vs[fs.indexOf(pk)])+'" cy="'+Y2(pk)+'" r="3.2" fill="var(--danger)"/><text class="sx-lb" x="'+(X2(vs[fs.indexOf(pk)])+6)+'" y="'+(Y2(pk)+3)+'">PEF</text>';
+  h+='<text class="sx-lb" x="'+(X2(0.5*m.fvc))+'" y="'+(Y2(m.fef)-4)+'" text-anchor="middle">FEF25-75 '+f1(m.fef)+'</text>';
+  document.getElementById('sxFv').innerHTML=h;
+  const cell=(a,b)=>'<div><small>'+a+'</small><b>'+b+'</b></div>';
+  document.getElementById('sxOut').innerHTML=cell('FVC',f2(m.fvc)+' L')+cell('FEV1',f2(m.fev)+' L')+cell('FEV1/FVC',f2(m.fev/m.fvc))+cell('PEF',f1(m.PEF)+' L/s')+cell('FEF25-75',f1(m.fef)+' L/s')+cell('Extrapolación',f2(m.vext)+' L ('+f1(100*m.vext/m.fvc)+' %)');
+  const okS=m.vext<=Math.max(0.05*m.fvc,0.1),okE=m.plateau<25;
+  let fl='<span class="sx-flag '+(okS?'ok':'bad')+'">Inicio '+(okS?'aceptable':'inaceptable')+': extrapolación '+f2(m.vext)+' L (límite '+f2(Math.max(0.05*m.fvc,0.1))+' L)</span>'
+   +'<span class="sx-flag '+(okE?'ok':'bad')+'">'+(okE?'Meseta alcanzada':'Sin meseta')+': cambio en el último segundo '+Math.round(m.plateau)+' ml</span>';
+  if(SX.slow)fl+='<span class="sx-flag bad">Medido desde el inicio de la maniobra, el FEV1 saldría '+f2(m.naive)+' L en vez de '+f2(m.fev)+' L (con tiempo cero corregido). Con esta maniobra no se debe aceptar el resultado</span>';
+  if(SX.cut)fl+='<span class="sx-flag bad">Corte precoz: la FVC queda corta y el cociente sube</span>';
+  document.getElementById('sxFlags').innerHTML=fl;
+}
+function sxInit(){
+  const $=id=>document.getElementById(id);if(!$('sxPre'))return;
+  const set=k=>{Object.assign(SX,SXP[k]);$('sxFvc').value=SX.FVC;$('sxPef').value=SX.PEF;$('sxP').value=SX.p;
+    [...$('sxPre').children].forEach(b=>b.classList.toggle('on',b.dataset.p===k));sxRender();};
+  $('sxPre').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.p);});
+  $('sxErr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SX[b.dataset.e]=!SX[b.dataset.e];b.classList.toggle('on',SX[b.dataset.e]);sxRender();});
+  [['sxFvc','FVC'],['sxPef','PEF'],['sxP','p']].forEach(([id,k])=>$(id).addEventListener('input',()=>{SX[k]=parseFloat($(id).value);[...$('sxPre').children].forEach(b=>b.classList.remove('on'));sxRender();}));
+  sxRender();
+  // hoja de ejemplo con GLI-2012 (niño de 12 años, 152 cm)
+  const age=12,ht=152,sx='1',eth=1,f2=n=>n.toFixed(2).replace('.',','),f1=n=>n.toFixed(1).replace('.',',');
+  const pr=f=>gliLMS(sx,f,age,ht,eth);
+  const O={FEV1:1.62,FVC:2.35,POST:1.88};
+  const rows=[['FVC',O.FVC,null,'FVC'],['FEV1',O.FEV1,O.POST,'FEV1'],['FEV1/FVC',O.FEV1/O.FVC,O.POST/O.FVC,'FEV1FVC']];
+  let h='<table><tr><th>Param.</th><th>Teór.</th><th>LIN</th><th>Pre</th><th>%T</th><th>Z</th><th>Post</th><th>Δ%</th></tr>';
+  rows.forEach(r=>{const p=pr(r[3]),M=p.M,lin=gliLLN(p),z=gliZ(r[1],p),u=r[0]==='FEV1/FVC'?'':' L',fm=r[0]==='FEV1/FVC'?f2:f2;
+    h+='<tr><td><b>'+r[0]+'</b></td><td>'+fm(M)+'</td><td>'+fm(lin)+'</td><td>'+fm(r[1])+'</td><td>'+Math.round(100*r[1]/M)+'</td><td>'+f1(z)+'</td><td>'+(r[2]?fm(r[2]):'—')+'</td><td>'+(r[2]?'+'+Math.round(100*(r[2]-r[1])/r[1])+'%':'—')+'</td></tr>';});
+  h+='<tr><td><b>PEF</b></td><td>—</td><td>—</td><td>4,1</td><td>—</td><td>—</td><td>4,6</td><td>+12%</td></tr><tr><td><b>FEF25-75</b></td><td>—</td><td>—</td><td>1,0</td><td>—</td><td>—</td><td>1,5</td><td>+50%</td></tr></table>';
+  const pf=pr('FEV1FVC'),zr=gliZ(O.FEV1/O.FVC,pf),pe=pr('FEV1'),dm=100*(O.POST-O.FEV1)/O.FEV1,dt=100*(O.POST-O.FEV1)/pe.M;
+  h+='<p style="margin:.5rem 0 0;font-size:.85rem"><b>Lectura:</b> el cociente FEV1/FVC está por debajo del LIN (Z '+f1(zr)+'): patrón obstructivo. El FEV1 sube '+f1(dm)+' % del basal y '+f1(dt)+' % del teórico tras el broncodilatador: prueba broncodilatadora '+((dm>=12||dt>=9)?'positiva':'negativa')+'. Los datos de este ejemplo son ilustrativos.</p>';
+  $('sxSheet').innerHTML=h;
+}
+document.addEventListener('DOMContentLoaded',sxInit);
+
 function exportSpiroPed(){
   const d=window._sp;if(!d)return;
   let sh=document.getElementById('printSheet');if(!sh){sh=document.createElement('div');sh.id='printSheet';document.body.append(sh);}
   const fecha=new Date().toLocaleDateString('es-ES');
-  const f1=n=>(Math.round(n*10)/10).toString().replace('.',',');
+  const f1=n=>n.toFixed(1).replace('.',',');
   sh.innerHTML='<header><div><h1>Espirometría en el niño · resumen</h1><div class="cs">RESPIRAAP · ES/LD CS VENTANIELLES</div></div><div class="dt">'+fecha+'</div></header>'
    +'<p style="margin:0 0 6pt"><b>Paciente / NHC:</b> ______________________________________</p>'
    +'<table><tr><th>Sexo</th><th>Etnia (GLI)</th><th>Edad</th><th>Talla</th><th>FEV1 pre</th><th>FVC pre</th><th>FEV1 post</th></tr><tr><td>'+d.sx+'</td><td>'+d.eth+'</td><td>'+f1(d.age)+' años</td><td>'+f1(d.ht)+' cm</td><td>'+d.fev+' ml</td><td>'+d.fvc+' ml</td><td>'+(d.post?d.post+' ml':'—')+'</td></tr></table>'
@@ -1711,6 +1856,48 @@ const GLOSARIO={
  'T2':'Inflamación de tipo 2 (eosinofílica / alérgica)',
  'SNS':'Sistema Nacional de Salud',
  'PVP':'Precio de venta al público',
+ 'ARLT':'Antagonista de los receptores de leucotrienos (montelukast)',
+ 'TSN':'Terapia sustitutiva de nicotina',
+ 'AEP':'Asociación Española de Pediatría',
+ 'AEPap':'Asociación Española de Pediatría de Atención Primaria',
+ 'SEICAP':'Sociedad Española de Inmunología Clínica, Alergología y Asma Pediátrica',
+ 'SEPEAP':'Sociedad Española de Pediatría Extrahospitalaria y de Atención Primaria',
+ 'SEPAR':'Sociedad Española de Neumología y Cirugía Torácica',
+ 'SEPAR-REMAS':'Criterios SEPAR de remisión clínica del asma (consenso REMAS)',
+ 'REMAS':'Consenso español de remisión en asma',
+ 'SESPA':'Servicio de Salud del Principado de Asturias',
+ 'SAS':'Servicio Andaluz de Salud',
+ 'SERMAS':'Servicio Madrileño de Salud',
+ 'CatSalut':'Servei Català de la Salut',
+ 'CADIME':'Centro Andaluz de Documentación e Información de Medicamentos',
+ 'INFAC':'Boletín de información farmacoterapéutica (Euskadi)',
+ 'CN':'Código Nacional del medicamento',
+ 'RADAR':'Puntuación de control clínico de la EPOC (0-8): medicación de rescate, agudizaciones, disnea, actividad física y riesgo. ≥ 4 indica mal control',
+ 'REGAP':'Red española de grupos de trabajo sobre asma en pediatría',
+ 'FeNO':'Fracción exhalada de óxido nítrico (marcador de inflamación tipo 2)',
+ 'SC':'Subcutánea',
+ 'IV':'Intravenosa',
+ 'FEF25-75':'Flujo espiratorio forzado entre el 25 y el 75 % de la FVC',
+ 'FEV0,75':'Volumen espiratorio forzado en los primeros 0,75 segundos',
+ 'SaO2':'Saturación arterial de oxígeno (pulsioximetría)',
+ 'CANDELA':'Ecuaciones españolas de referencia espirométrica para preescolares (estudio CANDELA)',
+ 'AAT':'Alfa-1 antitripsina',
+ 'T1':'Inflamación de tipo 1 (no eosinofílica)',
+ 'IMC':'Índice de masa corporal',
+ 'TAI':'Test de adhesión a los inhaladores',
+ 'ACQ':'Cuestionario de control del asma (Asthma Control Questionnaire)',
+ 'AIRQ':'Cuestionario de deterioro y riesgo del asma (Asthma Impairment and Risk Questionnaire)',
+ 'CAN':'Cuestionario de control del asma en niños (2-14 años)',
+ 'AP':'Atención Primaria',
+ 'UCI':'Unidad de cuidados intensivos',
+ 'R1':'Recomendación robusta (GEMA 6.0)',
+ 'ATS':'American Thoracic Society (Sociedad Torácica Americana)',
+ 'ERS':'European Respiratory Society (Sociedad Respiratoria Europea)',
+ 'FEV0':'Volumen espiratorio forzado en el primer 0,75 s (FEV0,75), útil en preescolares',
+ 'FET':'Tiempo espiratorio forzado',
+ 'FEF':'Flujo espiratorio forzado',
+ 'BTPS':'Condiciones corporales (temperatura corporal, presión ambiente, saturado de vapor de agua)',
+ 'PRISm':'Cociente conservado con espirometría reducida (FEV1 y FVC bajos con cociente normal)',
  'CCAA':'Comunidades Autónomas',
  'IVA':'Impuesto sobre el valor añadido'
 };
@@ -1726,12 +1913,10 @@ const GLOSARIO={
       re.lastIndex=0; return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
     const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
     nodes.forEach(n=>{
-      const scope=n.parentElement.closest('.result,.alert-critical,.card,.home-grid')||document.body;
-      let set=seen.get(scope);if(!set){set=new Set();seen.set(scope,set);}
       const frag=document.createDocumentFragment();let last=0,did=false;const t=n.nodeValue;re.lastIndex=0;let m;
-      while((m=re.exec(t))){ if(set.has(m[1]))continue; set.add(m[1]); did=true;
+      while((m=re.exec(t))){ did=true;
         frag.append(t.slice(last,m.index));const a=document.createElement('abbr');a.dataset.g=m[1];a.tabIndex=0;a.textContent=m[1];frag.append(a);last=m.index+m[1].length;}
-      if(did){frag.append(t.slice(last));n.replaceWith(frag);}
+      if(did){frag.append(t.slice(last));const w=document.createElement('g-t');w.append(frag);n.replaceWith(w);}
     });
   }
   const tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.append(tip);
@@ -2061,6 +2246,33 @@ const SHEET=()=>{
  <p style="font-size:8.2pt">Vale la mayor gravedad entre Pulmonary Score y saturación. Alternativa: dexametasona 0,3-0,6 mg/kg, dosis única. Alta con plan escrito y revisión en 48-72 h.</p>
  <h2 class="e">Espirometría en el niño</h2><ul><li>Fiable desde los 3-4 años; siempre con broncodilatador.</li><li>Obstrucción: FEV1/FVC &lt; LIN (Z &lt; −1,64).</li><li>Broncodilatación positiva: ΔFEV1 ≥ 12 % del basal o ≥ 9 % del teórico.</li></ul>
  <h2 class="x">Derivar</h2><ul><li>Crisis grave o SaO2 &lt; 92 % tras tratamiento: hospital en ambulancia medicalizada.</li><li>Asma grave (escalón 5-6) o candidato a biológico.</li><li>Diagnóstico dudoso (sobre todo &lt; 5 años) o signos de alerta: estancamiento ponderal, inicio neonatal, vómitos, sibilancias continuas, acropaquias.</li><li>Mal control pese a escalón 3-4 con buena técnica y adherencia.</li></ul></div></div></div>
+
+ <div style="break-before:page;page-break-before:always"><header><div><h1>RespiraAP · Espirometría y fenotipos</h1><div class="cs">ES/LD CS VENTANIELLES</div></div><div class="dt">ATS/ERS 2019 · GLI-2012 · GesEPOC 2025</div></header>
+ <div class="cols"><div><h2 class="d">Calidad de la maniobra (ATS/ERS 2019)</h2><ul>
+ <li><b>Inicio:</b> volumen de extrapolación retrógrada ≤ 5 % de la FVC o 0,100 L (el mayor).</li>
+ <li><b>Final:</b> meseta (cambio &lt; 25 ml durante ≥ 1 s) o 15 s de espiración. Ya no hay mínimo de 6 s en adultos.</li>
+ <li><b>Repetibilidad:</b> ≥ 3 maniobras aceptables (máx. 8 en adultos). Dos mejores FVC y dos mejores FEV1 con diferencia ≤ 150 ml (≤ 100 ml o 10 % hasta los 6 años).</li>
+ <li><b>Resultado:</b> mayor FVC y mayor FEV1 aceptables, aunque vengan de curvas distintas; el cociente usa esos dos.</li></ul>
+ <h2 class="d">Leer la hoja del espirómetro</h2><table><tr><th>Dato</th><th>Cómo se calcula o qué significa</th></tr>
+ <tr><td><b>FEV1</b></td><td>Volumen exhalado 1 s después del tiempo cero (corregido por extrapolación).</td></tr>
+ <tr><td><b>FEV1/FVC</b></td><td>FEV1 dividido por FVC. Obstrucción si está por debajo del LIN.</td></tr>
+ <tr><td><b>LIN</b></td><td>Límite inferior de la normalidad (percentil 5; Z &lt; −1,64).</td></tr>
+ <tr><td><b>% teórico</b></td><td>Observado / teórico × 100. No corrige bien por edad y talla.</td></tr>
+ <tr><td><b>Z-score</b></td><td>Desviaciones estándar respecto al esperado para edad, sexo, talla y etnia.</td></tr>
+ <tr><td><b>% cambio</b></td><td>(post − pre) / pre × 100.</td></tr>
+ <tr><td><b>FEF25-75</b></td><td>Flujo medio entre el 25 y el 75 % de la FVC. Muy dependiente del esfuerzo: no decide nada por sí solo.</td></tr></table>
+ <p style="font-size:8.2pt">FVC baja con cociente normal solo sugiere restricción (patrón PRISm): se confirma con volúmenes pulmonares.</p></div>
+ <div><h2 class="a">Z-score en el niño (GLI-2012)</h2><ul>
+ <li>Tablas GLI-2012 de 3 a 20 años, con FEV1, FVC y cociente. No incluyen PEF ni FEF25-75.</li>
+ <li><b>3-6 años:</b> validado en Barcelona (380 niños). FVC y FEV1 ajustan bien; el cociente sale algo alto (Z +0,53). El FEV1 fue válido solo en el 67,6 %; el grupo GLI propone FEV0,75.</li>
+ <li><b>7-14 años:</b> en un resumen de congreso, FVC y FEV1 salen altos (Z +0,74 y +0,66), es decir, se subestima la alteración. Interpretar con cautela.</li>
+ <li>En España se han usado CANDELA (&lt; 7 años) y Casan 1983 (desde 7).</li></ul>
+ <h2 class="e">EPOC: fenotipos y rasgos tratables</h2><ul>
+ <li><b>No usar</b> «blue bloater» ni «pink puffer» para decidir tratamiento.</li>
+ <li><b>GesEPOC 2025:</b> riesgo bajo o alto. En alto riesgo: no agudizador, agudizador eosinofílico o no eosinofílico.</li>
+ <li><b>Eosinófilos (/µL):</b> &gt; 300 mejor respuesta al ICS; 100-300 puede ayudar; &lt; 100 sin beneficio, mejor LABA + LAMA.</li>
+ <li><b>GOLD 2026:</b> grupo E = ≥ 1 exacerbación moderada o grave el último año.</li>
+ <li><b>Rasgos tratables:</b> déficit de alfa-1 antitripsina, disnea refractaria, bronquitis crónica, enfisema grave con hiperinsuflación, infección bronquial crónica y bronquiectasias, hipertensión pulmonar precapilar, insuficiencia respiratoria crónica, caquexia.</li></ul></div></div></div>
   <footer>Basada en GesEPOC 2025, GOLD 2026, GEMA 6.0 y GINA 2026. Herramienta de apoyo a la decisión clínica: no sustituye el juicio clínico ni las guías originales.</footer>`;};
 document.getElementById('grPrint').addEventListener('click',()=>{
  let sh=document.getElementById('printSheet');if(!sh){sh=document.createElement('div');sh.id='printSheet';document.body.append(sh);}
