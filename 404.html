@@ -18,7 +18,7 @@
   --bg:#f1f4f7;--surface:#fff;--surface-2:#f7fafb;--ink:#0f1f2b;--muted:#52606d;
   --line:#dbe2e9;--line-2:#c9d4dc;--illus:#eef4f7;
   --warn:#9a5b00;--warn-bg:#fff6e0;--warn-line:#e8a317;
-  --danger:#b42318;--danger-bg:#feefed;--ok:#067647;--ok-bg:#e8f6ee;
+  --danger:#b42318;--danger-bg:#feefed;--ok:#067647;--ok-bg:#e8f6ee;--act:#9f1239;--marca:#1d4ed8;
   --r:14px;--sh:0 1px 2px rgba(15,31,43,.05),0 4px 16px rgba(15,31,43,.05);
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)
 }
@@ -28,7 +28,7 @@
   --bg:#0b1419;--surface:#121e25;--surface-2:#16252d;--ink:#e8eff3;--muted:#9fb0bb;
   --line:#22343e;--line-2:#34495a;--illus:#1a2a33;
   --warn:#f5c04a;--warn-bg:#33290f;--warn-line:#b5841d;
-  --danger:#ff8a80;--danger-bg:#3a1a18;--ok:#5fd39a;--ok-bg:#0f2f21;
+  --danger:#ff8a80;--danger-bg:#3a1a18;--ok:#5fd39a;--ok-bg:#0f2f21;--act:#ff9db5;--marca:#8ab4ff;
   --sh:0 1px 2px rgba(0,0,0,.4)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){
   --brand:#46b5cf;--brand-d:#07202a;--brand-50:#12303a;--brand-100:#1b4553;
@@ -36,8 +36,11 @@
   --bg:#0b1419;--surface:#121e25;--surface-2:#16252d;--ink:#e8eff3;--muted:#9fb0bb;
   --line:#22343e;--line-2:#34495a;--illus:#1a2a33;
   --warn:#f5c04a;--warn-bg:#33290f;--warn-line:#b5841d;
-  --danger:#ff8a80;--danger-bg:#3a1a18;--ok:#5fd39a;--ok-bg:#0f2f21;
+  --danger:#ff8a80;--danger-bg:#3a1a18;--ok:#5fd39a;--ok-bg:#0f2f21;--act:#ff9db5;--marca:#8ab4ff;
   --sh:0 1px 2px rgba(0,0,0,.4)}}
+.fa{color:var(--act);font-weight:600;overflow-wrap:anywhere}.gen-name,.brand-name{overflow-wrap:anywhere}.mc{color:var(--marca);font-style:italic}f-t{display:inline}
+#printSheet .fa{color:#9f1239!important}#printSheet .mc{color:#1d4ed8!important}
+.leyenda-fm{font-size:.8rem;color:var(--muted);margin:.3rem 0 .6rem}
 :root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html{-webkit-text-size-adjust:100%}
 body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;min-height:100vh;font-size:15px}
@@ -439,21 +442,31 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
         <li><strong>Agudizador no eosinofílico:</strong> cumple criterios de agudizador, con perfil predominantemente T1.</li>
       </ul>
       <p><strong>Eosinófilos en fase estable (/µL):</strong> &gt; 300 define el perfil eosinofílico y es donde mejor responde el ICS. Entre 100 y 300 el ICS puede ayudar, con menor eficacia. &lt; 100 no hay evidencia de beneficio del ICS y se prefiere LABA + LAMA. Si &lt; 300 y pocas exacerbaciones, se puede retirar el ICS manteniendo los broncodilatadores.</p></div></details>
-    <details><summary>Rasgos tratables (GesEPOC 2025)</summary><div class="content">
+    <details><summary>Rasgos tratables (GesEPOC 2025, tabla 5)</summary><div class="content">
       <ul style="padding-left:1rem">
-        <li>Déficit de alfa-1 antitripsina (comprobar en todo paciente con EPOC).</li>
-        <li>Disnea refractaria.</li>
-        <li>Bronquitis crónica.</li>
-        <li>Enfisema grave con hiperinsuflación.</li>
-        <li>Infección bronquial crónica y bronquiectasias.</li>
-        <li>Hipertensión pulmonar precapilar.</li>
-        <li>Insuficiencia respiratoria crónica.</li>
-        <li>Caquexia (IMC ≤ 20 kg/m²).</li>
+        <li><strong>Déficit de alfa-1 antitripsina:</strong> alfa-1 sérica; investigar en todo paciente con EPOC. Terapia aumentativa.</li>
+        <li><strong>Disnea refractaria:</strong> escalas de disnea. Rehabilitación, teofilina, reducción de volumen en seleccionados; opioides a dosis bajas.</li>
+        <li><strong>Bronquitis crónica:</strong> tos y expectoración ≥ 3 meses durante 2 años. En agudizador, roflumilast; mucolíticos o antioxidantes.</li>
+        <li><strong>Enfisema grave e hiperinsuflación:</strong> TC, volúmenes pulmonares y DLCO. Reducción de volumen en seleccionados.</li>
+        <li><strong>Infección bronquial crónica:</strong> microorganismos potencialmente patógenos en muestras respiratorias. Antibioterapia prolongada puede reducir exacerbaciones.</li>
+        <li><strong>Bronquiectasias:</strong> TC. Manejo según guías de bronquiectasias.</li>
+        <li><strong>Hipertensión pulmonar precapilar:</strong> ecocardiografía, péptidos natriuréticos, cateterismo.</li>
+        <li><strong>Insuficiencia respiratoria crónica:</strong> PaO₂ &lt; 60 mmHg y/o PaCO₂ &gt; 45 mmHg. Oxigenoterapia domiciliaria; ventilación no invasiva si hipercapnia persistente.</li>
+        <li><strong>Caquexia:</strong> IMC ≤ 20 kg/m². Suplementos, dieta y actividad física.</li>
       </ul>
-      <p class="small-note">Lista según el texto de GesEPOC 2025 consultado; la tabla original puede incluir más.</p></div></details>
-    <details><summary>GOLD 2026: grupos A, B y E</summary><div class="content">
-      <p>El grupo E se define por <strong>≥ 1 exacerbación moderada o grave</strong> en el último año (antes se exigían ≥ 2 moderadas o ≥ 1 con ingreso). En el grupo E, con eosinófilos ≥ 300/µL se puede iniciar triple terapia; si el paciente exacerba con LABA + LAMA, se pasa a triple con eosinófilos ≥ 100/µL.</p></div></details>
-    <p class="small-note" style="margin-top:.5rem">Miravitlles M et al. GesEPOC 2025: tratamiento farmacológico de la EPOC estable. Arch Bronconeumol 2025;61(12):766-782. doi:10.1016/j.arbres.2025.10.008. GOLD 2026 según resúmenes secundarios del informe.</p>
+      <p><strong>Figura 3 (considerar en cualquier momento):</strong> además de los anteriores, rasgos <em>respiratorios</em> (insuficiencia respiratoria hipoxémica e hipercápnica, baja actividad física), <em>cardiometabólicos</em> (riesgo cardiovascular, insuficiencia cardiaca, arritmia, cardiopatía isquémica, hiperglucemia, anemia, déficit de vitamina D) y <em>sociales, educativos y conductuales</em> (tabaquismo, problemas sociales, ansiedad-depresión, adherencia, técnica inhalatoria incorrecta, fragilidad).</p>
+      <p class="small-note">Tabla 5 y figura 3 de GesEPOC 2025 (Arch Bronconeumol 2025;61:766-782), comprobadas en el PDF original.</p></div></details>
+    <details><summary>GOLD 2026: grupos A, B y E y rasgos tratables</summary><div class="content">
+      <p>El grupo E se define por <strong>≥ 1 exacerbación moderada o grave</strong> en el último año (antes se exigían ≥ 2 moderadas o ≥ 1 con ingreso). Inicio preferente: LABA + LAMA. LABA + ICS no se recomienda. Con eosinófilos ≥ 300/µL se puede plantear triple terapia inicial. Si hay asma concomitante, se trata como asma y el ICS es obligatorio.</p>
+      <p><strong>Seguimiento:</strong> GOLD destaca dos rasgos tratables, la <strong>disnea persistente</strong> y las <strong>exacerbaciones</strong>.</p>
+      <ul style="padding-left:1rem">
+        <li><strong>Disnea</strong> con un broncodilatador: pasar a LABA + LAMA. Si no mejora: cambiar dispositivo o molécula, rehabilitación y valorar ensifentrina si está disponible.</li>
+        <li><strong>Exacerbaciones</strong> con un broncodilatador: LABA + LAMA. Con LABA + LAMA: triple terapia (efecto del ICS desde 100 eosinófilos/µL, mayor cuanto más altos).</li>
+        <li>Con LABA + LAMA y eosinófilos &lt; 100/µL: azitromicina en no fumadores, o roflumilast si FEV1 &lt; 50 %, bronquitis crónica y una exacerbación con ingreso previa.</li>
+        <li>Con triple terapia y eosinófilos ≥ 300/µL: dupilumab (si hay bronquitis crónica) o mepolizumab; también azitromicina o roflumilast según los criterios anteriores.</li>
+      </ul>
+      <p class="small-note">GOLD 2026 (informe v1.3, 8 dic 2025), comprobado en el PDF original.</p></div></details>
+    <p class="small-note" style="margin-top:.5rem">Miravitlles M et al. GesEPOC 2025: tratamiento farmacológico de la EPOC estable. Arch Bronconeumol 2025;61(12):766-782. doi:10.1016/j.arbres.2025.10.008. GOLD 2026: informe original v1.3 (8 dic 2025).</p>
   </div>
 
   <div class="card">
@@ -652,6 +665,7 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
 
 <!-- ================= MEDICAMENTOS ================= -->
 <section id="medicamentos">
+  <p class="leyenda-fm">Colores: <span class="fa">principio activo</span> · <span class="mc">marca comercial</span></p>
   <h2><svg class="ic"><use href="#i-pill"/></svg>Vademécum rápido · EPOC y Asma</h2>
   <p class="small-note">Principios activos y nombres comerciales comercializados en España. PVP con IVA según el Nomenclátor de Facturación del Ministerio de Sanidad (19/12/2026), presentación principal de cada marca; varían con la dosis y el envase. Beclometasona (Qvar, Clenil) no figura en ese Nomenclátor. Consultar ficha técnica para dosis y ajustes.</p>
 
@@ -999,8 +1013,9 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
       <div class="small-note" style="margin-top:.4rem">
         <p><b>3-6 años (Barcelona, 380 niños caucásicos sanos):</b> GLI se ajusta bien (Z medio FVC −0,35; FEV1 0,02). FEV1/FVC queda alto (+0,53, creciente con la edad: +0,21 a los 3 años, +0,74 a los 6), así que el LIN del cociente puede ser algo laxo. Los autores concluyen que GLI es apropiada y ajusta mejor que CANDELA a los 3-4 años. El grupo GLI recomienda FEV0,75 en vez de FEV1 de 3 a 6 años (no incluido aquí) y solo el 67,6 % logró un FEV1 válido.</p>
         <p><b>7-14,9 años (Barcelona, resumen de congreso):</b> FVC (+0,74) y FEV1 (+0,66) quedan fuera de ±0,5 Z (los niños sanos soplan más que lo predicho); FEV1/FVC (−0,18) encaja. Los autores concluyen mal ajuste global y piden investigar antes de aplicar GLI. No hay artículo completo conocido.</p>
+        <p><b>Escolares europeos (Zúrich, Mozun 2022):</b> 2.036 niños blancos sanos de 6 a 17 años. De 6 a 11 años GLI ajusta bien (Z medios FEV1 −0,37, FVC −0,26, FEF25-75 −0,49). De 12 a 17 años solo ajusta el cociente (−0,09); FEV1 (−0,62), FVC (−0,60) y FEF25-75 (−0,54) salen más bajos de lo esperado, con un 14-15 % por debajo del LIN en vez del 5 %. El ajuste mejora con el IMC (más alto) y es peor en delgados. Es el sentido contrario al de Barcelona: el ajuste de GLI cambia según la población y la edad, y en escolares españoles solo hay el resumen de congreso.</p>
         <p>Antes de GLI, en España se usaban CANDELA (&lt; 7 años) y Casan 1983 (≥ 7 años). Esta tarjeta no sustituye a la referencia de tu laboratorio.</p>
-        <p style="font-size:.74rem">Martín de Vicente C et al. Arch Bronconeumol 2018;54(1):24-30. doi:10.1016/j.arbres.2017.07.019 · Iglesias I et al. Eur Respir J 2014;44(Suppl 58):P4519. doi:10.1183/13993003/erj.44.Suppl_58.P4519 · Quanjer PH et al. Eur Respir J 2012;40:1324-43.</p>
+        <p style="font-size:.74rem">Martín de Vicente C et al. Arch Bronconeumol 2018;54(1):24-30. doi:10.1016/j.arbres.2017.07.019 · Iglesias I et al. Eur Respir J 2014;44(Suppl 58):P4519. doi:10.1183/13993003/erj.44.Suppl_58.P4519 · Mozun R et al. ERJ Open Res 2022;8(2):00618-2021. doi:10.1183/23120541.00618-2021 · Quanjer PH et al. Eur Respir J 2012;40:1324-43.</p>
       </div>
     </details>
   </div>
@@ -1016,6 +1031,7 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
 </section>
 
 <section id="inhaladores">
+  <p class="leyenda-fm">Colores: <span class="fa">principio activo</span> · <span class="mc">marca comercial</span></p>
   <h2><svg class="ic"><use href="#i-inhaler"/></svg>Terapia inhalada · Módulo de Enfermería</h2>
   <p class="lead">Verificar la técnica en cada visita es un acto asistencial de primer orden.</p>
   <div class="card">
@@ -1935,6 +1951,43 @@ const GLOSARIO={
   run();new MutationObserver(ms=>{if(busy)return;if(ms.some(m=>{const e=m.target.nodeType===1?m.target:m.target.parentElement;return e&&!e.closest('svg');}))run();}).observe(main,{childList:true,subtree:true});
 })();
 
+
+/* ---------- Colores: principio activo y marca ---------- */
+(function(){
+  const ACT=['salbutamol','terbutalina','formoterol','salmeterol','indacaterol','olodaterol','vilanterol','tiotropio','aclidinio','glicopirronio','umeclidinio','ipratropio','budesonida','beclometasona','fluticasona','mometasona','ciclesonida','montelukast','omalizumab','mepolizumab','benralizumab','dupilumab','tezepelumab','reslizumab','depemokimab','roflumilast','azitromicina','teofilina','ensifentrina','prednisona','metilprednisolona','prednisolona','adrenalina','carbocisteína','acetilcisteína','vareniclina','citisina'];
+  const MC=['Tiotropio Mylan','Airflusal','Airomir','Alvesco','Anoro','Atrovent','Beglan','Betamican','Braltus','Bretaris','Brimica','Bufomix','Buto-Asma','Clenil','Daxas','Duaklir','DuoResp','Dupixent','Eklira','Enerzair','Enurev','Fasenra','Flixotide','Foradil','Formatris','Formodual','Foster','Gibiter','Hirobriz','Inaspir','Incruse','Monkasta','Nucala','Onbrez','Oslif','Oxis','Pluralais','Pulmicort','Qvar','Relvar','Rilast','Rolufta','Salamol','Seebri','Seretide','Serevent','Singulair','Spiolto','Spiriva','Striverdi','Symbicort','Terbasmin','Tezspire','Tovanor','Trelegy','Trimbow','Ulunar','Ultibro','Ventolin','Xolair','Xoterna','Yanimo','Zimbus'];
+  const reA=new RegExp('(?<![A-Za-zÁÉÍÓÚáéíóúñÑ0-9])('+ACT.join('|')+')(?![A-Za-zÁÉÍÓÚáéíóúñÑ0-9])','gi');
+  const reM=new RegExp('(?<![A-Za-zÁÉÍÓÚáéíóúñÑ0-9])('+MC.map(x=>x.replace('-','\\-')).join('|')+')(?![A-Za-zÁÉÍÓÚáéíóúñÑ0-9])','g');
+  const reAll=new RegExp(reM.source+'|'+reA.source,'gi');
+  const skip=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','SVG','BUTTON','H1','DT','DD','TITLE','CODE']);
+  const mcSet=new Set(MC.map(x=>x.toLowerCase()));
+  function farma(root){
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
+      if(!/[A-Za-z]/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
+      for(let p=n.parentNode;p;p=p.parentNode){ if(p.nodeType===1){ if(skip.has(p.tagName.toUpperCase())||p.id==='glosario'||p.id==='tip'||p.classList.contains('top')||p.classList.contains('fa')||p.classList.contains('mc')||p.classList.contains('leyenda-fm')||p.tagName==='SVG'||p.tagName==='svg')return NodeFilter.FILTER_REJECT; if(p===root.parentNode)break; } }
+      reAll.lastIndex=0;return reAll.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+    const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+    nodes.forEach(n=>{
+      const t=n.nodeValue,frag=document.createDocumentFragment();let last=0,m;reAll.lastIndex=0;
+      while((m=reAll.exec(t))){
+        const word=m[0];const isM=MC.includes(word);
+        const isA=!isM&&ACT.includes(word.toLowerCase());
+        if(!isM&&!isA)continue;
+        frag.append(t.slice(last,m.index));
+        const e=document.createElement(isM?'i':'span');e.className=isM?'mc':'fa';e.textContent=word;frag.append(e);last=m.index+word.length;
+      }
+      if(last===0)return;frag.append(t.slice(last));
+      const wr=document.createElement('f-t');wr.append(frag);n.replaceWith(wr);
+    });
+  }
+  window.farmaColor=farma;
+  const main=document.querySelector('main');let busy=false;
+  const run=()=>{if(busy)return;busy=true;try{farma(main);}finally{busy=false;}};
+  run();
+  new MutationObserver(ms=>{if(busy)return;if(ms.some(m=>{const e=m.target.nodeType===1?m.target:m.target.parentElement;return e&&!e.closest('svg');}))run();}).observe(main,{childList:true,subtree:true});
+  new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.id==='printSheet')farma(n);}));}).observe(document.body,{childList:true});
+})();
+
 /* ---------- Coach: muñeco animado paso a paso ---------- */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const easeIO=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2, lerp=(a,b,k)=>a+(b-a)*k, cl=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -2266,6 +2319,7 @@ const SHEET=()=>{
  <li>Tablas GLI-2012 de 3 a 20 años, con FEV1, FVC y cociente. No incluyen PEF ni FEF25-75.</li>
  <li><b>3-6 años:</b> validado en Barcelona (380 niños). FVC y FEV1 ajustan bien; el cociente sale algo alto (Z +0,53). El FEV1 fue válido solo en el 67,6 %; el grupo GLI propone FEV0,75.</li>
  <li><b>7-14 años:</b> en un resumen de congreso, FVC y FEV1 salen altos (Z +0,74 y +0,66), es decir, se subestima la alteración. Interpretar con cautela.</li>
+ <li><b>Suiza (Mozun 2022, 6-17 años):</b> ajusta bien hasta los 11 años; desde los 12, FEV1 y FVC salen bajos (Z −0,6) y se sobrediagnostica alteración, sobre todo en delgados. El sesgo cambia de sentido según la población.</li>
  <li>En España se han usado CANDELA (&lt; 7 años) y Casan 1983 (desde 7).</li></ul>
  <h2 class="e">EPOC: fenotipos y rasgos tratables</h2><ul>
  <li><b>No usar</b> «blue bloater» ni «pink puffer» para decidir tratamiento.</li>
