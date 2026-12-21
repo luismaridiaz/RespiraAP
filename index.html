@@ -40,6 +40,7 @@
   --sh:0 1px 2px rgba(0,0,0,.4)}}
 .fa{color:var(--act);font-weight:600;overflow-wrap:anywhere}.gen-name,.brand-name{overflow-wrap:anywhere}.mc{color:var(--marca);font-style:italic}f-t{display:inline}
 #printSheet .fa{color:#9f1239!important}#printSheet .mc{color:#1d4ed8!important}
+.dv{min-width:0;text-align:right}.dosis{font-size:.68rem;color:var(--muted);font-weight:400;margin-top:.15rem}@media(min-width:561px){.dv{text-align:left}}
 .leyenda-fm{font-size:.8rem;color:var(--muted);margin:.3rem 0 .6rem}
 :root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html{-webkit-text-size-adjust:100%}
@@ -393,13 +394,13 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
   </div>
   <div class="card">
     <h3>Evaluación del paciente</h3>
-    <div class="field"><label for="mmrc">Disnea (mMRC)</label>
+    <div class="field"><label for="mmrc">Disnea (mMRC · Mahler y Wells, Chest 1988)</label>
       <select id="mmrc">
         <option value="0">0 · Solo con ejercicio intenso</option>
         <option value="1">1 · Al andar rápido o subir leve</option>
-        <option value="2">2 · Anda más lento o para a los 100 m</option>
-        <option value="3">3 · Para a los 100 m</option>
-        <option value="4">4 · No sale de casa por disnea</option>
+        <option value="2">2 · Anda en llano más lento que los de su edad, o para a respirar a su paso</option>
+        <option value="3">3 · Para a respirar tras ~100 m o a los pocos minutos en llano</option>
+        <option value="4">4 · No sale de casa por la disnea, o la tiene al vestirse</option>
       </select></div>
     <div class="grid2">
       <div class="field"><label for="exac">Exacerbaciones último año</label>
@@ -416,6 +417,7 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
     <div id="catContainer"></div>
     <button class="btn secondary" onclick="calcCAT()">Calcular CAT</button>
     <div id="catResult" aria-live="polite"></div>
+    <p class="small-note">Fuente: Jones PW et al., Eur Respir J 2009;34:648-654. Corte de síntomas GOLD/GesEPOC: CAT ≥ 10.</p>
   </div>
   <div class="card">
     <h3>Pruebas complementarias en EPOC</h3>
@@ -504,6 +506,7 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
     <div id="actContainer"></div>
     <button class="btn" onclick="calcACT()">Calcular ACT</button>
     <div id="actResult" aria-live="polite"></div>
+    <p class="small-note">Fuente: Nathan RA et al., J Allergy Clin Immunol 2004;113:59-65. Control bueno ≥ 20 (GEMA 6.0).</p>
   </div>
   <div class="card">
     <h3>Evaluación rápida</h3>
@@ -584,6 +587,7 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
     <details><summary>Gravedad y control</summary><div class="content">
       <p><strong>Gravedad</strong> (según el escalón mínimo para el control): leve = escalones 1-2; moderada = 3-4; grave = 5-6. Provisional al diagnóstico: leve si solo hay síntomas episódicos; moderada si hay síntomas entre crisis (risa, llanto, ejercicio); grave si hay síntomas persistentes, ciclos de corticoide oral, sibilancias al mínimo esfuerzo o función alterada.</p>
       <p><strong>Control:</strong> c-ACT 4-11 años (mal controlado &lt; 20); CAN 2-14 años (mal controlado ≥ 8); ACT ≥ 12 años (&lt; 20). Evaluar también el riesgo futuro.</p>
+      <p class="small-note">Fuentes: GEMA 6.0 (cap. 2, tablas 2.11-2.12). CAN: Pérez-Yarza EG et al., Pediatr Pulmonol 2009;44:54-63. c-ACT: Liu AH et al., J Allergy Clin Immunol 2007;119:817-25; validación española: Pérez-Yarza EG et al., An Pediatr 2015;83:94-103 (propone ≥ 21 como buen control; GEMA mantiene &lt; 20). Los cortes del c-ACT varían entre estudios (≤ 18 a ≤ 24): usar con criterio clínico.</p>
       <p><strong>Factores de riesgo de exacerbación:</strong> sin control actual, ≥ 1 exacerbación grave el último año, no usar GCI o mala técnica/adherencia, rescate excesivo (≥ 3 inhaladores al año), inflamación tipo 2, FEV1 bajo, tabaco ambiental, alérgenos, obesidad, rinitis, problemas psicosociales.</p></div></details>
   </div>
 
@@ -675,7 +679,7 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
     <h4>LAMA (monoterapia)</h4>
     <table>
       <tr><th>Principio activo</th><th>Nombres comerciales</th><th>Dispositivo</th><th>PVP aprox.</th></tr>
-      <tr><td class="gen-name">Tiotropio</td><td class="brand-name">Spiriva Respimat, Braltus, Tiotropio Mylan</td><td><span class="device-tag">HandiHaler</span><span class="device-tag">Respimat</span></td><td class="price">39,25 €</td></tr>
+      <tr><td class="gen-name">Tiotropio</td><td class="brand-name">Spiriva Respimat, Braltus, Tiotropio Mylan</td><td><div class="dv"><span class="device-tag">HandiHaler</span><span class="device-tag">Respimat</span></div></td><td class="price">39,25 €</td></tr>
       <tr><td class="gen-name">Aclidinio</td><td class="brand-name">Eklira Genuair, Bretaris Genuair</td><td><span class="device-tag">Genuair</span></td><td class="price">47,61 €</td></tr>
       <tr><td class="gen-name">Glicopirronio</td><td class="brand-name">Seebri Breezhaler, Enurev, Tovanor</td><td><span class="device-tag">Breezhaler</span></td><td class="price">47,61 €</td></tr>
       <tr><td class="gen-name">Umeclidinio</td><td class="brand-name">Incruse Ellipta, Rolufta Ellipta</td><td><span class="device-tag">Ellipta</span></td><td class="price">45,27 €</td></tr>
@@ -686,8 +690,8 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
       <tr><th>Principio activo</th><th>Nombres comerciales</th><th>Dispositivo</th><th>PVP aprox.</th></tr>
       <tr><td class="gen-name">Indacaterol</td><td class="brand-name">Onbrez Breezhaler, Hirobriz, Oslif</td><td><span class="device-tag">Breezhaler</span></td><td class="price">50,13 €</td></tr>
       <tr><td class="gen-name">Olodaterol</td><td class="brand-name">Striverdi Respimat</td><td><span class="device-tag">Respimat</span></td><td class="price">41,68 €</td></tr>
-      <tr><td class="gen-name">Salmeterol</td><td class="brand-name">Serevent, Beglan, Betamican, Inaspir</td><td><span class="device-tag">Accuhaler</span><span class="device-tag">MDI</span></td><td class="price">29,58 €</td></tr>
-      <tr><td class="gen-name">Formoterol</td><td class="brand-name">Oxis Turbuhaler, Foradil Aerolizer, Formatris Novolizer</td><td><span class="device-tag">Turbuhaler</span><span class="device-tag">Aerolizer</span></td><td class="price">22,57 €</td></tr>
+      <tr><td class="gen-name">Salmeterol</td><td class="brand-name">Serevent, Beglan, Betamican, Inaspir</td><td><div class="dv"><span class="device-tag">Accuhaler</span><span class="device-tag">MDI</span></div></td><td class="price">29,58 €</td></tr>
+      <tr><td class="gen-name">Formoterol</td><td class="brand-name">Oxis Turbuhaler, Foradil Aerolizer, Formoterol Aldo-Unión, Formoterol Stada, Formatris Novolizer, Broncoral Neo</td><td><div class="dv"><span class="device-tag">Turbuhaler</span><span class="device-tag">Aerolizer</span><span class="device-tag">Novolizer</span><span class="device-tag">MDI</span></div></td><td class="price">22,57 €</td></tr>
     </table>
 
     <h4>LABA + LAMA (doble terapia)</h4>
@@ -696,14 +700,14 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
       <tr><td class="gen-name">Tiotropio/Olodaterol</td><td class="brand-name">Spiolto Respimat, Yanimo Respimat</td><td><span class="device-tag">Respimat</span></td><td class="price">70,25 €<br><span style="font-weight:400;font-size:.68rem;color:var(--muted)">recambio 62,44 €</span></td></tr>
       <tr><td class="gen-name">Aclidinio/Formoterol</td><td class="brand-name">Duaklir Genuair, Brimica Genuair</td><td><span class="device-tag">Genuair</span></td><td class="price">70,25 €</td></tr>
       <tr><td class="gen-name">Glicopirronio/Indacaterol</td><td class="brand-name">Ultibro Breezhaler, Ulunar, Xoterna</td><td><span class="device-tag">Breezhaler</span></td><td class="price">70,25 €</td></tr>
-      <tr><td class="gen-name">Umeclidinio/Vilanterol</td><td class="brand-name">Anoro Ellipta</td><td><span class="device-tag">Ellipta</span></td><td class="price">70,25 €</td></tr>
+      <tr><td class="gen-name">Umeclidinio/Vilanterol</td><td class="brand-name">Anoro Ellipta, Laventair Ellipta</td><td><span class="device-tag">Ellipta</span></td><td class="price">70,25 €</td></tr>
     </table>
 
     <h4>Triple terapia (LABA + LAMA + ICS)</h4>
     <table>
       <tr><th>Combinación</th><th>Nombres comerciales</th><th>Dispositivo</th><th>PVP aprox.</th></tr>
       <tr><td class="gen-name">Beclometasona/Formoterol/Glicopirronio</td><td class="brand-name">Trimbow</td><td><span class="device-tag">MDI</span></td><td class="price">72,59 €</td></tr>
-      <tr><td class="gen-name">Fluticasona furoato/Umeclidinio/Vilanterol</td><td class="brand-name">Trelegy Ellipta</td><td><span class="device-tag">Ellipta</span></td><td class="price">72,59 €</td></tr>
+      <tr><td class="gen-name">Fluticasona furoato/Umeclidinio/Vilanterol</td><td class="brand-name">Trelegy Ellipta, Elebrato Ellipta</td><td><span class="device-tag">Ellipta</span></td><td class="price">72,59 €</td></tr>
     </table>
     <p class="small-note">Fuente: GesEPOC 2025 / GOLD 2026. <span class="badge euro">PVP del Nomenclátor de 19/12/2026</span> <span class="badge gold">Verificar financiación autonómica y visados</span></p>
   </div>
@@ -714,12 +718,14 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
     <h4>ICS + LABA (base del tratamiento)</h4>
     <table>
       <tr><th>Combinación</th><th>Nombres comerciales</th><th>Dispositivo</th><th>PVP aprox.</th></tr>
-      <tr><td class="gen-name">Budesonida/Formoterol</td><td class="brand-name">Symbicort, DuoResp Spiromax, Rilast, Bufomix Easyhaler, Gibiter</td><td><span class="device-tag">Turbuhaler</span><span class="device-tag">Spiromax</span><span class="device-tag">Easyhaler</span></td><td class="price">39,56 €<br><span style="font-weight:400;font-size:.68rem;color:var(--muted)">(120 dosis 160/4,5)</span></td></tr>
-      <tr><td class="gen-name">Beclometasona/Formoterol</td><td class="brand-name">Foster, Formodual, Foster Nexthaler, Formodual Nexthaler</td><td><span class="device-tag">MDI</span><span class="device-tag">Nexthaler</span></td><td class="price">40,29 €</td></tr>
-      <tr><td class="gen-name">Fluticasona/Salmeterol</td><td class="brand-name">Seretide, Airflusal</td><td><span class="device-tag">Accuhaler</span><span class="device-tag">MDI</span></td><td class="price">41,28 €</td></tr>
-      <tr><td class="gen-name">Fluticasona furoato/Vilanterol</td><td class="brand-name">Relvar Ellipta</td><td><span class="device-tag">Ellipta</span></td><td class="price">44,80 €</td></tr>
+      <tr><td class="gen-name">Budesonida/Formoterol</td><td class="brand-name">Symbicort, Rilast, DuoResp Spiromax, BiResp Spiromax, Bufomix Easyhaler, Gibiter, Budesonida/Formoterol Cipla</td><td><div class="dv"><span class="device-tag">Turbuhaler</span><span class="device-tag">MDI</span><span class="device-tag">Spiromax</span><span class="device-tag">Easyhaler</span><span class="device-tag">Forspiro</span><div class="dosis">Turbuhaler 80/4,5; 160/4,5; 320/9 · MDI 80/2,25 · Spiromax, Easyhaler y Forspiro 160/4,5; 320/9 µg</div></div></td><td class="price">39,56 €<br><span style="font-weight:400;font-size:.68rem;color:var(--muted)">(120 dosis 160/4,5)</span></td></tr>
+      <tr><td class="gen-name">Beclometasona/Formoterol</td><td class="brand-name">Foster, Formodual, Foster Nexthaler, Formodual Nexthaler</td><td><div class="dv"><span class="device-tag">MDI</span><span class="device-tag">Nexthaler</span><div class="dosis">100/6; 200/6 µg</div></div></td><td class="price">40,29 €</td></tr>
+      <tr><td class="gen-name">Fluticasona/Salmeterol</td><td class="brand-name">Seretide, Anasma, Inaladuo, Plusvent, Airflusal Forspiro, Inhalok Airmaster, Amaira Airmaster, Flusamix Easyhaler, Seffalair Spiromax, Salmeterol/Fluticasona Cipla</td><td><div class="dv"><span class="device-tag">Accuhaler</span><span class="device-tag">MDI</span><span class="device-tag">Forspiro</span><span class="device-tag">Airmaster</span><span class="device-tag">Easyhaler</span><span class="device-tag">Spiromax</span><div class="dosis">Accuhaler 50/100; 50/250; 50/500 · MDI 25/50; 25/125; 25/250 · Forspiro y Airmaster 50/250; 50/500 · Easyhaler 50/500 · Spiromax 12,75/100; 12,75/202 µg</div></div></td><td class="price">41,28 €</td></tr>
+      <tr><td class="gen-name">Fluticasona furoato/Vilanterol</td><td class="brand-name">Relvar Ellipta, Revinty Ellipta</td><td><div class="dv"><span class="device-tag">Ellipta</span><div class="dosis">92/22; 184/22 µg</div></div></td><td class="price">44,80 €</td></tr>
+      <tr><td class="gen-name">Fluticasona propionato/Formoterol</td><td class="brand-name">Flutiform</td><td><div class="dv"><span class="device-tag">MDI</span><div class="dosis">50/5; 125/5; 250/10 µg</div></div></td><td class="price">consultar</td></tr>
+      <tr><td class="gen-name">Mometasona/Indacaterol</td><td class="brand-name">Atectura Breezhaler, Bemrist Breezhaler</td><td><div class="dv"><span class="device-tag">Breezhaler</span><div class="dosis">125/62,5; 125/127,5; 125/260 µg</div></div></td><td class="price">consultar</td></tr>
     </table>
-    <p class="small-note">Budesonida/formoterol y beclometasona extrafina/formoterol (100/6) son las combinaciones con MART autorizado; la pauta MART y el rescate antiinflamatorio (RAI) son de elección según GEMA 6.0 y GINA 2026. <span class="badge asma">MART</span></p>
+    <p class="small-note">Marcas, dispositivos y dosis ampliados con un cartel de tratamientos inhalados en asma; las filas sin precio no están verificadas en el Nomenclátor. Budesonida/formoterol y beclometasona extrafina/formoterol (100/6) son las combinaciones con MART autorizado; la pauta MART y el rescate antiinflamatorio (RAI) son de elección según GEMA 6.0 y GINA 2026. <span class="badge asma">MART</span></p>
 
     <h4>ICS en monoterapia</h4>
     <table>
@@ -733,8 +739,20 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
     <h4>SABA (rescate)</h4>
     <table>
       <tr><th>Principio activo</th><th>Nombres comerciales</th><th>Dispositivo</th><th>PVP aprox.</th></tr>
-      <tr><td class="gen-name">Salbutamol</td><td class="brand-name">Ventolin, Salamol, Airomir, Buto-Asma</td><td><span class="device-tag">MDI</span></td><td class="price">4,09 € (Ventolin)</td></tr>
-      <tr><td class="gen-name">Terbutalina</td><td class="brand-name">Terbasmin Turbuhaler</td><td><span class="device-tag">Turbuhaler</span></td><td class="price">6,93 €</td></tr>
+      <tr><td class="gen-name">Salbutamol</td><td class="brand-name">Ventolin, Ventoaldo, Salbutamol Aldo-Unión, Salbutamol Sandoz, Salamol, Airomir, Buto-Asma, Ventilastin Novolizer, Salbutamol Clickhaler</td><td><div class="dv"><span class="device-tag">MDI</span><span class="device-tag">Novolizer</span><span class="device-tag">Clickhaler</span><div class="dosis">MDI y Novolizer 100 · Clickhaler 114 µg</div></div></td><td class="price">4,09 € (Ventolin)</td></tr>
+      <tr><td class="gen-name">Terbutalina</td><td class="brand-name">Terbasmin Turbuhaler</td><td><div class="dv"><span class="device-tag">Turbuhaler</span><div class="dosis">500 µg</div></div></td><td class="price">6,93 €</td></tr>
+    </table>
+
+    <h4>SABA + ICS (rescate)</h4>
+    <table>
+      <tr><th>Combinación</th><th>Nombres comerciales</th><th>Dispositivo</th><th>PVP aprox.</th></tr>
+      <tr><td class="gen-name">Salbutamol/Beclometasona</td><td class="brand-name">Ventoduo</td><td><div class="dv"><span class="device-tag">MDI</span><div class="dosis">100/50 µg</div></div></td><td class="price">consultar</td></tr>
+    </table>
+
+    <h4>LAMA añadido (solo asma grave)</h4>
+    <table>
+      <tr><th>Principio activo</th><th>Nombres comerciales</th><th>Dispositivo</th><th>PVP aprox.</th></tr>
+      <tr><td class="gen-name">Tiotropio</td><td class="brand-name">Spiriva Respimat</td><td><div class="dv"><span class="device-tag">Respimat</span><div class="dosis">2,5 µg</div></div></td><td class="price">ver EPOC</td></tr>
     </table>
 
     <h4>Triple terapia en asma grave (ICS + LABA + LAMA)</h4>
@@ -1054,12 +1072,38 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
         <div class="dname">Genuair</div><div class="dtech">Inspiración fuerte · color del botón según marca</div><div class="dbrands">Eklira · Duaklir · Brimica</div></div>
       <div class="device-card"><svg viewBox="0 0 150 130" role="img" aria-label="Inhalador Respimat" filter="url(#shd)"><rect x="42" y="4" width="44" height="38" rx="15" fill="url(#gBody)"/><path d="M52 12h24" stroke="#fff" stroke-width="2.500" opacity=".35" stroke-linecap="round"/><rect x="44" y="36" width="40" height="44" rx="9" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><rect x="51" y="48" width="26" height="15" rx="3" fill="#fff" stroke="#1d5b7a" stroke-width="1.200"/><rect x="51" y="48" width="17" height="15" rx="3" fill="#46c08a" opacity=".6"/><rect x="40" y="76" width="48" height="36" rx="13" fill="url(#gClear)" stroke="#1d5b7a" stroke-width="1.500"/><path d="M50 96h28" stroke="#1d5b7a" stroke-width="1.400" opacity=".5"/><circle cx="92" cy="58" r="4" fill="#0f2a43"/><path class="dlead" d="M86 20L102 18"/><text class="dl" x="104" y="21" text-anchor="start">Tapa</text><path class="dlead" d="M78 56L102 66"/><text class="dl" x="104" y="69" text-anchor="start">Dosis</text><path class="dlead" d="M88 98L102 98"/><text class="dl" x="104" y="101" text-anchor="start">Base</text></svg>
         <div class="dname">Respimat</div><div class="dtech">Inspiración lenta y pulsar</div><div class="dbrands">Spiriva · Spiolto · Striverdi</div></div>
+      <div class="device-card"><svg viewBox="0 0 150 130" role="img" aria-label="Inhalador Spiromax" filter="url(#shd)"><rect x="36" y="8" width="60" height="92" rx="22" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><path d="M46 24v52" stroke="#fff" stroke-width="2.4" opacity=".55" stroke-linecap="round" fill="none"/><rect x="48" y="22" width="36" height="16" rx="4" fill="#fff" stroke="#1d5b7a" stroke-width="1.2"/><path d="M53 26v8M58 26v8M63 26v8M68 26v8M73 26v8M78 26v8" stroke="#9fb0ba" stroke-width="1"/><rect x="53" y="26" width="10" height="8" rx="1" fill="#e8871a" opacity=".55"/><path d="M38 50h7M38 55h7M38 60h7M87 50h7M87 55h7M87 60h7" stroke="#8da1ac" stroke-width="1.6" stroke-linecap="round"/><rect x="46" y="92" width="40" height="10" rx="4" fill="url(#gClear)" stroke="#1d5b7a" stroke-width="1"/><rect x="34" y="86" width="64" height="36" rx="17" fill="#8e2c48" stroke="#6b1f35" stroke-width=".8" opacity=".94"/><path d="M44 96h44" stroke="#fff" stroke-width="2" opacity=".3" stroke-linecap="round"/><circle cx="66" cy="84" r="2.6" fill="#6b1f35"/><path class="dlead" d="M84 30L102 24"/><text class="dl" x="104" y="27" text-anchor="start">Indicador</text><path class="dlead" d="M94 57L102 57"/><text class="dl" x="104" y="60" text-anchor="start">Entradas</text><text class="dl" x="104" y="69" text-anchor="start">de aire</text><path class="dlead" d="M98 104L102 106"/><text class="dl" x="104" y="109" text-anchor="start">Tapa vino</text></svg>
+        <div class="dname">Spiromax</div><div class="dtech">Abrir la tapa hacia abajo hasta el clic</div><div class="dbrands">DuoResp · BiResp · Seffalair</div></div>
+      <div class="device-card"><svg viewBox="0 0 150 130" role="img" aria-label="Inhalador Easyhaler" filter="url(#shd)"><rect x="52" y="22" width="30" height="74" rx="12" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><path d="M59 34v46" stroke="#fff" stroke-width="2.4" opacity=".55" stroke-linecap="round" fill="none"/><rect x="56" y="6" width="22" height="20" rx="8" fill="url(#gBody)" stroke="#fff" stroke-width="1"/><rect x="58" y="44" width="18" height="14" rx="3" fill="#fff" stroke="#1d5b7a" stroke-width="1.2"/><path d="M62 47v8M67 47v8M72 47v8" stroke="#9fb0ba" stroke-width="1"/><rect x="28" y="80" width="26" height="14" rx="5" fill="url(#gClear)" stroke="#1d5b7a" stroke-width="1"/><rect x="14" y="76" width="22" height="22" rx="8" fill="#2a63a0" stroke="#fff" stroke-width="1.2" opacity=".95"/><path class="dlead" d="M78 14L102 14"/><text class="dl" x="104" y="17" text-anchor="start">Pulsador</text><path class="dlead" d="M77 51L102 51"/><text class="dl" x="104" y="54" text-anchor="start">Contador</text><path class="dlead" d="M24 100L40 112"/><text class="dl" x="12" y="118" text-anchor="start">Tapón</text><path class="dlead" d="M40 87L52 87"/><text class="dl" x="56" y="105" text-anchor="start"></text></svg>
+        <div class="dname">Easyhaler</div><div class="dtech">Se agita · pulsar hasta el clic</div><div class="dbrands">Bufomix · Gibiter · Flusamix</div></div>
+      <div class="device-card"><svg viewBox="0 0 150 130" role="img" aria-label="Inhalador Nexthaler" filter="url(#shd)"><rect x="38" y="30" width="58" height="82" rx="22" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><path d="M48 46v50" stroke="#fff" stroke-width="2.4" opacity=".55" stroke-linecap="round" fill="none"/><rect x="52" y="52" width="30" height="16" rx="3" fill="#fff" stroke="#c8423a" stroke-width="1.4"/><text x="67" y="64" text-anchor="middle" style="font:700 9px Inter,sans-serif;fill:#16323d">120</text><rect x="52" y="14" width="30" height="22" rx="8" fill="url(#gClear)" stroke="#1d5b7a" stroke-width="1"/><rect x="36" y="2" width="62" height="36" rx="16" fill="#c8423a" stroke="#8f2d27" stroke-width=".8"/><path d="M46 12h42" stroke="#fff" stroke-width="2" opacity=".3" stroke-linecap="round"/><path class="dlead" d="M98 18L104 16"/><text class="dl" x="106" y="19" text-anchor="start">Tapa</text><path class="dlead" d="M82 60L102 60"/><text class="dl" x="104" y="63" text-anchor="start">Contador</text><path class="dlead" d="M82 22L102 36"/><text class="dl" x="104" y="39" text-anchor="start">Boquilla</text></svg>
+        <div class="dname">Nexthaler</div><div class="dtech">Abrir tapa · clic al inhalar</div><div class="dbrands">Foster · Formodual (Nexthaler)</div></div>
+      <div class="device-card"><svg viewBox="0 0 150 130" role="img" aria-label="Inhalador Novolizer" filter="url(#shd)"><rect x="30" y="50" width="68" height="40" rx="16" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><path d="M42 58h40" stroke="#fff" stroke-width="2.4" opacity=".55" stroke-linecap="round" fill="none"/><rect x="10" y="60" width="22" height="20" rx="7" fill="url(#gBody)"/><rect x="2" y="56" width="16" height="28" rx="7" fill="#cdd9df" stroke="#8da1ac" stroke-width=".8"/><rect x="52" y="32" width="30" height="20" rx="8" fill="url(#gOrange)" stroke="#fff" stroke-width="1.6"/><rect x="70" y="64" width="20" height="14" rx="3" fill="#fff" stroke="#1d5b7a" stroke-width="1.2"/><rect x="72" y="66" width="8" height="10" rx="1.5" fill="#d64545"/><rect x="80" y="66" width="8" height="10" rx="1.5" fill="#2e9e5f" opacity=".4"/><rect x="40" y="64" width="22" height="14" rx="3" fill="#fff" stroke="#8da1ac" stroke-width="1"/><path d="M45 68v6M50 68v6M55 68v6" stroke="#9fb0ba" stroke-width="1"/><path class="dlead" d="M80 36L102 36"/><text class="dl" x="104" y="39" text-anchor="start">Botón</text><path class="dlead" d="M90 72L102 72"/><text class="dl" x="104" y="75" text-anchor="start">Ventana</text><path class="dlead" d="M50 84L60 110"/><text class="dl" x="48" y="118" text-anchor="start">Contador</text></svg>
+        <div class="dname">Novolizer</div><div class="dtech">Botón coloreado · ventana rojo/verde</div><div class="dbrands">Ventilastin · Formatris</div></div>
+      <div class="device-card"><svg viewBox="0 0 150 130" role="img" aria-label="Inhalador Clickhaler" filter="url(#shd)"><rect x="46" y="30" width="38" height="74" rx="14" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><path d="M54 44v44" stroke="#fff" stroke-width="2.4" opacity=".55" stroke-linecap="round" fill="none"/><rect x="50" y="8" width="30" height="26" rx="10" fill="url(#gBody)" stroke="#fff" stroke-width="1"/><path d="M58 16h14" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/><rect x="54" y="52" width="22" height="14" rx="3" fill="#fff" stroke="#1d5b7a" stroke-width="1.2"/><path d="M58 55v8M63 55v8M68 55v8M72 55v8" stroke="#9fb0ba" stroke-width="1"/><rect x="22" y="82" width="26" height="14" rx="5" fill="url(#gClear)" stroke="#1d5b7a" stroke-width="1"/><rect x="10" y="76" width="22" height="26" rx="8" fill="#cdd9df" stroke="#8da1ac" stroke-width=".8"/><path class="dlead" d="M80 20L102 18"/><text class="dl" x="104" y="21" text-anchor="start">Pulsador</text><path class="dlead" d="M76 59L102 59"/><text class="dl" x="104" y="62" text-anchor="start">Contador</text><path class="dlead" d="M20 104L30 112"/><text class="dl" x="12" y="118" text-anchor="start">Cubierta</text></svg>
+        <div class="dname">Clickhaler</div><div class="dtech">Se agita · pulsar una vez</div><div class="dbrands">Salbutamol Clickhaler</div></div>
+      <div class="device-card"><svg viewBox="0 0 150 130" role="img" aria-label="Inhalador Aerolizer" filter="url(#shd)"><rect x="44" y="52" width="40" height="58" rx="14" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><path d="M52 64v34" stroke="#fff" stroke-width="2.4" opacity=".55" stroke-linecap="round" fill="none"/><rect x="46" y="34" width="36" height="24" rx="10" fill="url(#gClear)" stroke="#1d5b7a" stroke-width="1.3"/><ellipse cx="64" cy="46" rx="12" ry="4.6" fill="#e8a13a" stroke="#8da1ac" stroke-width=".8"/><rect x="52" y="8" width="24" height="30" rx="9" fill="url(#gBody)"/><path d="M58 14v18" stroke="#fff" stroke-width="2" opacity=".3" stroke-linecap="round"/><rect x="30" y="56" width="16" height="22" rx="6" fill="#2a63a0" stroke="#fff" stroke-width="1.2"/><rect x="82" y="56" width="16" height="22" rx="6" fill="#2a63a0" stroke="#fff" stroke-width="1.2"/><path class="dlead" d="M76 16L102 14"/><text class="dl" x="104" y="17" text-anchor="start">Boquilla</text><path class="dlead" d="M78 45L102 40"/><text class="dl" x="104" y="43" text-anchor="start">Cápsula</text><path class="dlead" d="M98 68L102 68"/><text class="dl" x="104" y="71" text-anchor="start">Botones</text></svg>
+        <div class="dname">Aerolizer</div><div class="dtech">Cápsula · botones laterales</div><div class="dbrands">Foradil · Formoterol Aldo-Unión / Stada</div></div>
+      <div class="device-card"><svg viewBox="0 0 150 130" role="img" aria-label="Inhalador Forspiro" filter="url(#shd)"><rect x="26" y="34" width="68" height="58" rx="18" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><path d="M38 48h36" stroke="#fff" stroke-width="2.4" opacity=".55" stroke-linecap="round" fill="none"/><rect x="44" y="52" width="26" height="16" rx="3" fill="#fff" stroke="#1d5b7a" stroke-width="1.2"/><text x="57" y="64" text-anchor="middle" style="font:700 9px Inter,sans-serif;fill:#16323d">60</text><rect x="44" y="52" width="8" height="16" rx="2" fill="#d64545" opacity=".45"/><path d="M62 34L90 12" stroke="#cdd9df" stroke-width="9" stroke-linecap="round"/><path d="M62 34L90 12" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="24" y="82" width="72" height="30" rx="14" fill="url(#gBody)" stroke="#fff" stroke-width="1"/><path d="M36 92h46" stroke="#fff" stroke-width="2" opacity=".3" stroke-linecap="round"/><path class="dlead" d="M84 18L102 12"/><text class="dl" x="104" y="15" text-anchor="start">Palanca</text><path class="dlead" d="M70 60L102 60"/><text class="dl" x="104" y="63" text-anchor="start">Contador</text><path class="dlead" d="M96 98L102 102"/><text class="dl" x="104" y="105" text-anchor="start">Tapa</text></svg>
+        <div class="dname">Forspiro</div><div class="dtech">Palanca blanca arriba y abajo (clic)</div><div class="dbrands">Airflusal · Cipla (budesonida/formoterol y salmeterol/fluticasona)</div></div>
+      <div class="device-card"><svg viewBox="0 0 150 130" role="img" aria-label="Inhalador Airmaster" filter="url(#shd)"><rect x="30" y="30" width="64" height="64" rx="22" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><path d="M42 44h34" stroke="#fff" stroke-width="2.4" opacity=".55" stroke-linecap="round" fill="none"/><circle cx="62" cy="44" r="9" fill="#d64545" stroke="#fff" stroke-width="2"/><rect x="46" y="62" width="32" height="14" rx="3" fill="#fff" stroke="#1d5b7a" stroke-width="1.2"/><path d="M52 65v8M58 65v8M64 65v8M70 65v8" stroke="#9fb0ba" stroke-width="1"/><rect x="28" y="82" width="68" height="32" rx="15" fill="#e7b9d0" stroke="#b07a95" stroke-width="1"/><path d="M40 92h44" stroke="#fff" stroke-width="2" opacity=".4" stroke-linecap="round"/><path class="dlead" d="M70 40L102 34"/><text class="dl" x="104" y="37" text-anchor="start">Botón rojo</text><path class="dlead" d="M78 69L102 69"/><text class="dl" x="104" y="72" text-anchor="start">Contador</text><path class="dlead" d="M96 98L102 102"/><text class="dl" x="104" y="105" text-anchor="start">Tapa</text></svg>
+        <div class="dname">Airmaster</div><div class="dtech">Botón rojo + deslizar tapa (clic)</div><div class="dbrands">Inhalok · Amaira</div></div>
     </div>
+    <details style="margin-top:.6rem"><summary>Particularidades de estos dispositivos (fichas AEMPS y hojas de Osakidetza)</summary><div class="content"><ul style="padding-left:1rem">
+      <li><strong>Nexthaler:</strong> abrir la tapa solo al ir a inhalar; el contador no baja si no se inhala; el clic durante la inspiración confirma la dosis.</li>
+      <li><strong>Easyhaler:</strong> es el único de estos que se agita (3-5 veces). El contador avanza cada 5 activaciones y se pone rojo con 20 dosis.</li>
+      <li><strong>Forspiro:</strong> 60 dosis en tira de aluminio, no recargable. Antes del primer uso se corta la tira que sobresale de la cámara lateral (nunca más de 2 secciones dentro). Con 10 dosis el contador se ve sobre fondo rojo. Si se toca la palanca sin inhalar, se pierde la dosis.</li>
+      <li><strong>Airmaster:</strong> el contador cuenta hacia atrás hasta 0; de 5 a 0 sale en rojo. La tapa es rosa en 50/250 y malva en 50/500.</li>
+      <li><strong>Novolizer:</strong> siempre en horizontal; el botón coloreado se pulsa solo justo antes de inhalar. Limpiar al cambiar el cartucho.</li>
+      <li><strong>Clickhaler:</strong> cada dosis medida contiene 114 µg de salbutamol sulfato (95 µg de base). Para una segunda inhalación, repetir agitar-pulsar-inhalar.</li>
+      <li><strong>Aerolizer:</strong> la cápsula se coloca justo antes de usarlo; si queda polvo en ella, repetir la inhalación sin volver a pulsar.</li>
+      <li><strong>Modulite</strong> (Foster, Formodual, Clenil) es un cartucho presurizado: técnica de IPDM.</li>
+      <li>En Easyhaler, Nexthaler y Aerolizer la boquilla se limpia solo con un pañuelo seco, nunca con agua. Esperar al menos 30 s entre dosis de este u otro inhalador.</li></ul></div></details>
   </div>
   <div class="card">
     <h3>Técnica en movimiento</h3>
     <p class="small-note" style="margin:-.3rem 0 .6rem">Elige el tipo de dispositivo. Ellipta, Turbuhaler, Genuair, Breezhaler, Accuhaler y Respimat siguen sus prospectos oficiales; el resto es un esquema general (consulta siempre la ficha de tu dispositivo).</p>
-    <div class="chips" id="coachChips"><button data-k="mdi">Presurizado (IPDM)</button><button data-k="spacer">IPDM + cámara</button><button data-k="dpi">DPI genérico</button><button data-k="ellipta">Ellipta</button><button data-k="turbuhaler">Turbuhaler</button><button data-k="genuair">Genuair</button><button data-k="breezhaler">Breezhaler</button><button data-k="accuhaler">Accuhaler</button><button data-k="mist">Respimat</button></div>
+    <div class="chips" id="coachChips"><button data-k="mdi">Presurizado (IPDM)</button><button data-k="spacer">IPDM + cámara</button><button data-k="dpi">DPI genérico</button><button data-k="ellipta">Ellipta</button><button data-k="turbuhaler">Turbuhaler</button><button data-k="genuair">Genuair</button><button data-k="breezhaler">Breezhaler</button><button data-k="accuhaler">Accuhaler</button><button data-k="mist">Respimat</button><button data-k="spiromax">Spiromax</button><button data-k="easyhaler">Easyhaler</button><button data-k="nexthaler">Nexthaler</button><button data-k="novolizer">Novolizer</button><button data-k="clickhaler">Clickhaler</button><button data-k="aerolizer">Aerolizer</button><button data-k="forspiro">Forspiro</button><button data-k="airmaster">Airmaster</button></div>
     <div id="coachInh"></div>
   </div>
   <div class="card">
@@ -1291,22 +1335,22 @@ document.querySelectorAll('.checklist li').forEach(li => {
 
 /* ---------- CAT (8 preguntas) ---------- */
 const catQuestions = [
-  "¿Con qué frecuencia tiene tos?",
-  "¿Con qué frecuencia tiene flema en el pecho?",
-  "¿Se siente con el pecho apretado?",
-  "¿Le falta el aire al subir una cuesta o escaleras?",
-  "¿Sus actividades en casa están limitadas por la respiración?",
-  "¿Se siente con confianza para salir de casa pese a su respiración?",
-  "¿Duerme bien?",
-  "¿Tiene mucha energía?"
+  ["Nunca toso","Siempre toso"],
+  ["No tengo flemas en el pecho","Tengo el pecho completamente lleno de flemas"],
+  ["No siento el pecho oprimido","Siento el pecho muy oprimido"],
+  ["Al subir una cuesta o un tramo de escaleras no me falta el aire","Al subir una cuesta o un tramo de escaleras me falta mucho el aire"],
+  ["No me siento limitado para las tareas de casa","Me siento muy limitado para las tareas de casa"],
+  ["Me siento seguro al salir de casa pese a mi afección pulmonar","No me siento nada seguro al salir de casa por mi afección pulmonar"],
+  ["Duermo sin problemas","No duermo bien por mi afección pulmonar"],
+  ["Tengo mucha energía","No tengo nada de energía"]
 ];
 const catContainer = document.getElementById('catContainer');
 catQuestions.forEach((q, i) => {
   const div = document.createElement('div');
   div.className = 'field';
-  div.innerHTML = `<label for="cat_${i}">${i+1}. ${q} (0 = nunca / siempre bien · 5 = siempre / muy mal)</label>
+  div.innerHTML = `<label for="cat_${i}">${i+1}. <b>0</b> = ${q[0]} · <b>5</b> = ${q[1]}</label>
     <select id="cat_${i}">
-      <option value="0">0</option><option value="1">1</option><option value="2">2</option>
+      <option value="">Elige 0-5…</option><option value="0">0</option><option value="1">1</option><option value="2">2</option>
       <option value="3">3</option><option value="4">4</option><option value="5">5</option>
     </select>`;
   catContainer.appendChild(div);
@@ -1315,7 +1359,11 @@ catQuestions.forEach((q, i) => {
 let lastCAT=null, lastACT=null;
 function calcCAT() {
   let total = 0;
-  for (let i = 0; i < 8; i++) total += parseInt(document.getElementById('cat_'+i).value);
+  for (let i = 0; i < 8; i++) {
+    const v = document.getElementById('cat_'+i).value;
+    if (v === '') { lastCAT = null; document.getElementById('catResult').innerHTML = '<div class="result warn">Faltan respuestas: contesta las 8 preguntas.</div>'; return; }
+    total += parseInt(v);
+  }
   let msg, cls;
   lastCAT = total;
   if (total < 10) { msg = "Impacto bajo"; cls = 'success'; }
@@ -1381,30 +1429,31 @@ function evalEPOC() {
 
 /* ---------- ACT (5 preguntas) ---------- */
 const actQuestions = [
-  "¿Con qué frecuencia se ha sentido limitado en actividades por el asma?",
-  "¿Con qué frecuencia ha tenido falta de aire?",
-  "¿Con qué frecuencia ha tenido síntomas nocturnos o despertar por asma?",
-  "¿Con qué frecuencia ha usado medicación de rescate?",
-  "¿Cómo valoraría su control del asma?"
+  ["En las últimas 4 semanas, ¿cuánto tiempo le ha impedido el asma hacer todo lo que quería en el trabajo, los estudios o casa?",["Siempre","Casi siempre","Algunas veces","Pocas veces","Nunca"]],
+  ["¿Con qué frecuencia ha sentido falta de aire?",["Más de una vez al día","Una vez al día","De 3 a 6 veces por semana","Una o dos veces por semana","Nunca"]],
+  ["¿Con qué frecuencia los síntomas del asma (pitidos, tos, falta de aire, opresión o dolor en el pecho) le han despertado por la noche o antes de lo habitual por la mañana?",["4 o más noches por semana","2-3 noches por semana","Una vez por semana","Una o dos veces en total","Nunca"]],
+  ["¿Con qué frecuencia ha usado su inhalador de rescate o nebulizador?",["3 o más veces al día","1-2 veces al día","2-3 veces por semana","Una vez por semana o menos","Nunca"]],
+  ["¿Cómo valoraría el control de su asma en las últimas 4 semanas?",["Nada controlada","Mal controlada","Algo controlada","Bien controlada","Totalmente controlada"]]
 ];
 const actContainer = document.getElementById('actContainer');
 actQuestions.forEach((q, i) => {
   const div = document.createElement('div');
   div.className = 'field';
-  div.innerHTML = `<label for="act_${i}">${i+1}. ${q} (1 = muy mal / siempre · 5 = muy bien / nunca)</label>
-    <select id="act_${i}">
-      <option value="5">5</option><option value="4">4</option><option value="3">3</option>
-      <option value="2">2</option><option value="1">1</option>
-    </select>`;
+  div.innerHTML = `<label for="act_${i}">${i+1}. ${q[0]}</label>
+    <select id="act_${i}"><option value="">Elige…</option>${q[1].map((t,k)=>`<option value="${k+1}">${k+1} · ${t}</option>`).join('')}</select>`;
   actContainer.appendChild(div);
 });
 
 function calcACT() {
   let total = 0;
-  for (let i = 0; i < 5; i++) total += parseInt(document.getElementById('act_'+i).value);
+  for (let i = 0; i < 5; i++) {
+    const v = document.getElementById('act_'+i).value;
+    if (v === '') { lastACT = null; document.getElementById('actResult').innerHTML = '<div class="result warn">Faltan respuestas: contesta las 5 preguntas.</div>'; return; }
+    total += parseInt(v);
+  }
   lastACT = total;
   let msg, cls;
-  if (total >= 20) { msg = "Asma bien controlada"; cls = 'success'; }
+  if (total >= 20) { msg = total === 25 ? "Asma totalmente controlada" : "Asma bien controlada"; cls = 'success'; }
   else if (total >= 16) { msg = "Parcialmente controlada"; cls = 'warn'; }
   else { msg = "Mal controlada"; cls = 'danger'; }
   document.getElementById('actResult').innerHTML =
@@ -1955,7 +2004,7 @@ const GLOSARIO={
 /* ---------- Colores: principio activo y marca ---------- */
 (function(){
   const ACT=['salbutamol','terbutalina','formoterol','salmeterol','indacaterol','olodaterol','vilanterol','tiotropio','aclidinio','glicopirronio','umeclidinio','ipratropio','budesonida','beclometasona','fluticasona','mometasona','ciclesonida','montelukast','omalizumab','mepolizumab','benralizumab','dupilumab','tezepelumab','reslizumab','depemokimab','roflumilast','azitromicina','teofilina','ensifentrina','prednisona','metilprednisolona','prednisolona','adrenalina','carbocisteína','acetilcisteína','vareniclina','citisina'];
-  const MC=['Tiotropio Mylan','Airflusal','Airomir','Alvesco','Anoro','Atrovent','Beglan','Betamican','Braltus','Bretaris','Brimica','Bufomix','Buto-Asma','Clenil','Daxas','Duaklir','DuoResp','Dupixent','Eklira','Enerzair','Enurev','Fasenra','Flixotide','Foradil','Formatris','Formodual','Foster','Gibiter','Hirobriz','Inaspir','Incruse','Monkasta','Nucala','Onbrez','Oslif','Oxis','Pluralais','Pulmicort','Qvar','Relvar','Rilast','Rolufta','Salamol','Seebri','Seretide','Serevent','Singulair','Spiolto','Spiriva','Striverdi','Symbicort','Terbasmin','Tezspire','Tovanor','Trelegy','Trimbow','Ulunar','Ultibro','Ventolin','Xolair','Xoterna','Yanimo','Zimbus'];
+  const MC=['Salbutamol Aldo-Unión','Salbutamol Sandoz','Formoterol Aldo-Unión','Formoterol Stada','Budesonida/Formoterol Cipla','Salmeterol/Fluticasona Cipla','Salbutamol Clickhaler','Broncoral Neo','Tiotropio Mylan','Ventoaldo','Ventoduo','Ventilastin','Laventair','Elebrato','Revinty','Atectura','Bemrist','Flutiform','Anasma','Inaladuo','Plusvent','Flusamix','Inhalok','Amaira','Seffalair','BiResp','Airflusal','Airomir','Alvesco','Anoro','Atrovent','Beglan','Betamican','Braltus','Bretaris','Brimica','Bufomix','Buto-Asma','Clenil','Daxas','Duaklir','DuoResp','Dupixent','Eklira','Enerzair','Enurev','Fasenra','Flixotide','Foradil','Formatris','Formodual','Foster','Gibiter','Hirobriz','Inaspir','Incruse','Monkasta','Nucala','Onbrez','Oslif','Oxis','Pluralais','Pulmicort','Qvar','Relvar','Rilast','Rolufta','Salamol','Seebri','Seretide','Serevent','Singulair','Spiolto','Spiriva','Striverdi','Symbicort','Terbasmin','Tezspire','Tovanor','Trelegy','Trimbow','Ulunar','Ultibro','Ventolin','Xolair','Xoterna','Yanimo','Zimbus'];
   const reA=new RegExp('(?<![A-Za-zÁÉÍÓÚáéíóúñÑ0-9])('+ACT.join('|')+')(?![A-Za-zÁÉÍÓÚáéíóúñÑ0-9])','gi');
   const reM=new RegExp('(?<![A-Za-zÁÉÍÓÚáéíóúñÑ0-9])('+MC.map(x=>x.replace('-','\\-')).join('|')+')(?![A-Za-zÁÉÍÓÚáéíóúñÑ0-9])','g');
   const reAll=new RegExp(reM.source+'|'+reA.source,'gi');
@@ -1996,8 +2045,15 @@ function mountCoach(host,cfg){
   const POSE={rest:[158,124],away:[178,112],mouth:[MOUTH[0]-tip[0],MOUTH[1]-tip[1]]};
   const mon=cfg.spiro?`<g><rect x="222" y="12" width="92" height="92" rx="9" fill="#16323d"/><rect x="228" y="18" width="80" height="80" rx="5" fill="#f4f9fb"/>
     <line x1="233" y1="66" x2="304" y2="66" stroke="#9fb3ba" stroke-width="1"/><line x1="233" y1="24" x2="233" y2="94" stroke="#9fb3ba" stroke-width="1"/>
+    <path d="M236,66 C238,44 242,28 249,27 C266,34 288,52 302,66 C300,80 284,90 268,90 C252,90 238,80 236,66" fill="none" stroke="#9fb3ba" stroke-width="1.4" stroke-dasharray="2 3" opacity=".7"/>
     <path class="trace" pathLength="100" d="M236,66 C238,44 242,28 249,27 C266,34 288,52 302,66 C300,80 284,90 268,90 C252,90 238,80 236,66" fill="none" stroke="#1d5b7a" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100"/>
-    <text x="268" y="108" class="tk" text-anchor="middle" style="font-size:7px">flujo-volumen en directo</text></g>`:'';
+    <circle class="tdot" r="3" fill="#d9731a" opacity="0"/>
+    <text x="231" y="23" style="font:600 5.5px Inter,system-ui,sans-serif;fill:#51636d">FLUJO</text>
+    <text x="256" y="26" style="font:700 5.5px Inter,system-ui,sans-serif;fill:#d9731a">PEF</text>
+    <text x="292" y="38" text-anchor="middle" style="font:600 5.5px Inter,system-ui,sans-serif;fill:#1d5b7a">espiración</text>
+    <text x="268" y="96" text-anchor="middle" style="font:600 5.5px Inter,system-ui,sans-serif;fill:#1d5b7a">inspiración</text>
+    <text x="305" y="73" text-anchor="end" style="font:600 5.5px Inter,system-ui,sans-serif;fill:#51636d">VOLUMEN →</text>
+    <text x="268" y="117" class="tk" text-anchor="middle" style="font-size:7px">curva flujo-volumen en directo</text></g>`:'';
   host.classList.add('coach');
   host.innerHTML=`<svg viewBox="0 0 320 210" role="img" aria-label="${cfg.aria}">
    <rect class="f-bg" width="320" height="210"/>
@@ -2029,11 +2085,14 @@ function mountCoach(host,cfg){
    <text class="cnt" x="150" y="22" style="font:700 15px Inter,system-ui,sans-serif;fill:var(--brand)"></text>
    <text class="cntl" x="150" y="34" class="tk" style="font:8px Inter,system-ui,sans-serif;fill:var(--muted)"></text>
    <g class="say" opacity="0"><rect x="166" y="36" width="130" height="24" rx="12" fill="#16323d"/><text x="231" y="52" text-anchor="middle" style="font:600 10px Inter,system-ui,sans-serif;fill:#fff"></text></g>
+   ${cfg.inset?cfg.inset.svg:''}
+   <g class="fm" transform="translate(186 150)" opacity="0"><text x="0" y="0" style="font:600 6.5px Inter,system-ui,sans-serif;fill:var(--muted)">FLUJO DE LA INSPIRACIÓN</text><rect x="0" y="5" width="124" height="8" rx="4" fill="none" stroke="var(--line-2)"/><rect class="fmf" x="1" y="6" width="0" height="6" rx="3" fill="#d9731a"/><text class="fmt" x="0" y="26" style="font:700 9px Inter,system-ui,sans-serif;fill:var(--ink)"></text></g>
    ${mon}</svg>
    <div class="coach-cap"><div class="coach-step"></div><div class="coach-txt"></div></div>
    <div class="coach-dots"></div>
    <div class="coach-ctl"><button class="btn secondary small" data-a="prev">◀ Anterior</button><button class="btn small" data-a="play">Pausa</button><button class="btn secondary small" data-a="next">Siguiente ▶</button></div>`;
   const q=s=>host.querySelector(s), svg=q('svg'), arm=q('.arm'), hand=q('.hand'), dev=q('.dev'), parts=q('.parts'), mist=q('.mist');
+  const dot=q('.tdot'), ins=q('.ins'), fm=q('.fm'), fmf=q('.fmf'), fmt=q('.fmt');
   const chest=q('.chest'), lungs=q('.lungs'), gfill=q('.gfill'), cnt=q('.cnt'), cntl=q('.cntl'), clip=q('.clip'), trace=q('.trace');
   const can=dev.querySelector('.can'), cloud=dev.querySelector('.cloud'), win=dev.querySelector('.win');
   const cover=dev.querySelector('.cover'),capE=dev.querySelector('.cap'),baseE=dev.querySelector('.base'),ctrE=dev.querySelector('.ctr'),wnE=dev.querySelector('.wn'),sayG=q('.say'),sayT=q('.say text'),INIT=cfg.init||{};
@@ -2078,12 +2137,12 @@ function mountCoach(host,cfg){
     dev.setAttribute('transform',`translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${(rot+tilt).toFixed(1)})`);
     // pulsador
     let pr=0;if(pp.press){pr=cl((f-.12)/.05,0,1)*(f<.45?1:cl(1-(f-.45)/.05,0,1));}
-    if(can)can.setAttribute('transform',`translate(0 ${(pr*6).toFixed(1)})`);
+    if(can)can.setAttribute('transform',`translate(0 ${(pr*6*(cfg.pdir||1)).toFixed(1)})`);
     if(win)win.setAttribute('fill',pp.load&&f>.45?'#46c08a':'#fff');
     if(pp.cap!==undefined)tgt.cap=pp.cap;if(pp.cover!==undefined)tgt.cover=pp.cover;
     cur.cap=lerp(cur.cap,tgt.cap,.12);cur.cover=lerp(cur.cover,tgt.cover,.12);
     if(capE){capE.setAttribute('transform',`translate(${(-20*cur.cap).toFixed(1)} ${(-18*cur.cap).toFixed(1)})`);capE.setAttribute('opacity',cl(1-1.1*cur.cap,0,1).toFixed(2));}
-    if(cover)cover.setAttribute('transform',`translate(${(10*cur.cover).toFixed(1)} ${(20*cur.cover).toFixed(1)})`);
+    if(cover)cover.setAttribute('transform',`translate(${((cfg.cdx??10)*cur.cover).toFixed(1)} ${((cfg.cdy??20)*cur.cover).toFixed(1)})`);
     if(baseE)baseE.setAttribute('transform',`translate(0 ${pp.twist&&f<.75?(Math.sin(t*7)*3.2).toFixed(1):0})`);
     if(pp.ctr)ctrv=f>.5?pp.ctr[1]:pp.ctr[0];if(ctrE&&ctrv!==null)ctrE.textContent=ctrv;
     if(pp.wn)wnc=f>=pp.wn[2]?pp.wn[1]:pp.wn[0];if(wnE&&wnc)wnE.setAttribute('fill',wnc);
@@ -2097,7 +2156,7 @@ function mountCoach(host,cfg){
     clip.setAttribute('opacity',pp.clip?1:0);
     // partículas
     const mx=MOUTH[0],my=MOUTH[1];
-    P.forEach((c,i)=>{let o=0;if(pp.flow){const u=((t*(pp.exp?1.8:1.05)+i/P.length)%1);
+    P.forEach((c,i)=>{let o=0;if(pp.flow){const u=((t*(pp.exp?1.8:1.05)*(pp.fs||1)+i/P.length)%1);
         if(pp.flow==='out'){c.setAttribute('cx',mx+6+u*(pp.exp?84:62));c.setAttribute('cy',my+((i%3)-1)*5*u);c.setAttribute('fill','#7fb6c9');}
         else{c.setAttribute('cx',mx+6+(1-u)*(pp.drug?64:56));c.setAttribute('cy',my+((i%3)-1)*2.2*(1-u));c.setAttribute('fill',pp.drug?'#e8871a':'#46c08a');}
         o=Math.sin(u*Math.PI)*.9;}
@@ -2108,8 +2167,11 @@ function mountCoach(host,cfg){
     let txt='',lab='';
     if(pp.count){const v=lerp(pp.count.from,pp.count.to,f);txt=pp.count.dec?v.toFixed(1).replace('.',',')+' s':Math.round(v)+' s';lab=pp.count.label||'';if(pp.count.ok&&f>.97)lab+=' ✓';}
     if(txt!==lastTxt){cnt.textContent=txt;lastTxt=txt;}cntl.textContent=lab;
+    // detalle ampliado y medidor de flujo
+    if(cfg.inset&&ins)cfg.inset.upd(ins,{cover:cur.cover,cap:cur.cap,pr,wn:wnc,ctr:ctrv,f,t,pp,idx});
+    if(fm){if(pp.fv!==undefined&&pp.flow==='in'){fm.setAttribute('opacity',1);fmf.setAttribute('width',(122*pp.fv*cl(f*(pp.fs>1?5:2.2),0,1)).toFixed(1));fmt.textContent=pp.fl||'';}else fm.setAttribute('opacity',0);}
     // traza
-    if(trace){if(pp.trace)cur.trace=lerp(pp.trace[0],pp.trace[1],pp.exp?sh:f);trace.setAttribute('stroke-dashoffset',(100-cur.trace*100).toFixed(1));}
+    if(trace){if(pp.trace)cur.trace=lerp(pp.trace[0],pp.trace[1],pp.exp?sh:f);trace.setAttribute('stroke-dashoffset',(100-cur.trace*100).toFixed(1));if(dot){const L=trace.getTotalLength(),pt=trace.getPointAtLength(L*cl(cur.trace,0,1));dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);dot.setAttribute('opacity',cur.trace>.005&&cur.trace<.995?1:0);}}
   }
   function loop(now){const dt=Math.min((now-(prev||now))/1000,.1);prev=now;if(host.offsetParent!==null&&!document.hidden)draw(dt);else if(host.offsetParent===null)prev=0;host._raf=requestAnimationFrame(loop);}
   start(0);draw(0);host._raf=requestAnimationFrame(loop);
@@ -2209,6 +2271,199 @@ const COACH_INH={
   {t:'Aguanta hasta 10 s',d:'Contén la respiración 10 segundos o todo lo que puedas (acelerado).',dur:5,lung:1,pose:'away',count:{from:0,to:10,dec:0,label:'apnea',ok:true}},
   {t:'Cierra y repite si procede',d:'Cierra la tapa. Si la pauta es de 2 pulsaciones, repite gira–abre–pulsa. Si lleva corticoide, enjuágate la boca.',dur:3.2,lung:.5,pose:'rest',cap:0}]}
 };
+
+/* ---------- Detalle ampliado por dispositivo y flujo inspiratorio ---------- */
+const INSF='<rect width="124" height="76" rx="10" fill="var(--surface)" stroke="var(--line-2)"/>';
+const INSL=n=>`<text x="62" y="71" text-anchor="middle" style="font:600 6px Inter,system-ui,sans-serif;fill:var(--muted)">DETALLE · ${n}</text>`;
+const TXT='font:700 7px Inter,system-ui,sans-serif';
+const INSET={
+ ellipta:{svg:`<g class="ins" transform="translate(186 66)">${INSF}
+  <rect x="34" y="14" width="76" height="42" rx="13" fill="url(#gWhite)" stroke="#8da1ac"/>
+  <rect x="14" y="22" width="24" height="26" rx="6" fill="#e3ebef" stroke="#8da1ac"/><text x="26" y="38" text-anchor="middle" style="font:600 5px Inter,sans-serif;fill:#51636d">boquilla</text>
+  <g class="i-cover"><rect x="8" y="18" width="34" height="34" rx="9" fill="#9db1bc" stroke="#6b7b86"/></g>
+  <rect x="66" y="22" width="34" height="16" rx="3" fill="#fff" stroke="#d9731a"/><text class="i-ctr" x="83" y="34" text-anchor="middle" style="${TXT};fill:#16323d">30</text>
+  <text x="83" y="47" text-anchor="middle" style="font:600 5.5px Inter,sans-serif;fill:#51636d">contador</text>${INSL('ELLIPTA')}</g>`,
+  upd(g,s){const c=g.querySelector('.i-cover');c.setAttribute('transform',`translate(0 ${(32*s.cover).toFixed(1)})`);c.setAttribute('opacity',(1-.85*s.cover).toFixed(2));if(s.ctr!==null)g.querySelector('.i-ctr').textContent=s.ctr;}},
+ breezhaler:{svg:`<g class="ins" transform="translate(186 66)">${INSF}
+  <rect x="50" y="8" width="24" height="20" rx="8" fill="url(#gBody)"/><rect x="44" y="26" width="36" height="38" rx="10" fill="url(#gWhite)" stroke="#8da1ac"/>
+  <g class="i-pins" opacity="0"><path d="M44 42h9M80 42h-9M44 50h9M80 50h-9" stroke="#51636d" stroke-width="1.6" stroke-linecap="round"/></g>
+  <g class="i-capsule" transform="translate(62 46)"><ellipse rx="13" ry="4.6" fill="#e8a13a" stroke="#8da1ac" stroke-width=".7"/></g>
+  <g class="i-bl"><rect x="28" y="36" width="15" height="20" rx="5" fill="#2a63a0"/></g><g class="i-br"><rect x="81" y="36" width="15" height="20" rx="5" fill="#2a63a0"/></g>
+  <text x="62" y="20" text-anchor="middle" style="font:600 5px Inter,sans-serif;fill:#fff">boquilla</text><text x="62" y="59" text-anchor="middle" style="font:600 5px Inter,sans-serif;fill:#51636d">cápsula</text>
+  <text x="14" y="34" style="font:600 5px Inter,sans-serif;fill:#2a63a0">botones</text>${INSL('BREEZHALER')}</g>`,
+  upd(g,s){const pr=s.pr||0;g.querySelector('.i-bl').setAttribute('transform',`translate(${(5*pr).toFixed(1)} 0)`);g.querySelector('.i-br').setAttribute('transform',`translate(${(-5*pr).toFixed(1)} 0)`);g.querySelector('.i-pins').setAttribute('opacity',pr>.15?1:0);
+   const cap=g.querySelector('.i-capsule'),e=cap.firstChild;const vis=s.idx===0?(s.f>.4?1:0):1;cap.setAttribute('opacity',vis);
+   const a=s.idx===4?Math.sin(s.t*34)*24:0;cap.setAttribute('transform',`translate(62 46) rotate(${a.toFixed(1)})`);if(s.wn)e.setAttribute('fill',s.wn);}},
+ genuair:{svg:`<g class="ins" transform="translate(186 66)">${INSF}
+  <rect x="30" y="24" width="70" height="36" rx="11" fill="url(#gWhite)" stroke="#8da1ac"/><rect x="12" y="30" width="20" height="22" rx="6" fill="url(#gBody)"/>
+  <g class="i-btn"><rect x="50" y="12" width="30" height="13" rx="6.500" fill="url(#gOrange)" stroke="#fff"/></g>
+  <text x="90" y="21" style="font:600 5px Inter,sans-serif;fill:#d9731a">botón</text>
+  <rect class="i-win" x="74" y="35" width="18" height="11" rx="2.500" fill="#d64545" stroke="#fff" stroke-width="1.200"/><text x="83" y="55" text-anchor="middle" style="font:600 5px Inter,sans-serif;fill:#51636d">ventana de control</text>${INSL('GENUAIR')}</g>`,
+  upd(g,s){g.querySelector('.i-btn').setAttribute('transform',`translate(0 ${(5*(s.pr||0)).toFixed(1)})`);if(s.wn)g.querySelector('.i-win').setAttribute('fill',s.wn);}},
+ turbuhaler:{svg:`<g class="ins" transform="translate(186 66)">${INSF}
+  <rect x="52" y="10" width="20" height="14" rx="5" fill="url(#gWhite)" stroke="#8da1ac"/><rect x="46" y="23" width="32" height="24" rx="6" fill="url(#gWhite)" stroke="#8da1ac"/>
+  <g class="i-cap"><rect x="46" y="4" width="32" height="24" rx="8" fill="#cdd9df" stroke="#8da1ac"/></g>
+  <g class="i-base"><rect x="40" y="47" width="44" height="16" rx="5" fill="url(#gBody)"/><path d="M48 49v12M55 49v12M62 49v12M69 49v12M76 49v12" stroke="#9fd6e4" stroke-width="1.200" opacity=".7"/></g>
+  <text class="i-tw" x="92" y="58" style="font:700 6px Inter,sans-serif;fill:#d9731a"></text>${INSL('TURBUHALER')}</g>`,
+  upd(g,s){const c=s.cap;g.querySelector('.i-cap').setAttribute('transform',`translate(${(28*c).toFixed(1)} ${(-10*c).toFixed(1)})`);g.querySelector('.i-cap').setAttribute('opacity',(1-.9*c).toFixed(2));
+   const tw=s.pp.twist&&s.f<.75;g.querySelector('.i-base').setAttribute('transform',`translate(${tw?(Math.sin(s.t*7)*4).toFixed(1):0} 0)`);g.querySelector('.i-tw').textContent=tw?(Math.sin(s.t*7)>0?'derecha →':'← izquierda'):'';}}
+};
+const FLOW={mdi:[.25,.5,'lenta y profunda'],mist:[.25,.5,'lenta y profunda'],dpi:[.95,1.8,'rápida y profunda'],ellipta:[.8,1.4,'profunda y sostenida'],turbuhaler:[.95,1.8,'fuerte y profunda'],genuair:[.95,1.8,'fuerte y profunda'],breezhaler:[.95,1.8,'rápida y profunda'],accuhaler:[.8,1.4,'progresiva e intensa']};
+
+/* ---------- Dispositivos añadidos (técnica según fichas AEMPS/CIMA y hojas de Osakidetza) ---------- */
+const T=(f,tx,fam)=>`<text class="ctr" x="${f[0]}" y="${f[1]}" text-anchor="middle" font-size="7" font-weight="700" fill="#16323d" font-family="sans-serif">${tx}</text>`;
+ART.spiromax=`<rect x="-12" y="-15" width="44" height="30" rx="11" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><path d="M-6 -12h30" stroke="#fff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/><path d="M-6 -11v4M-3 -11v4M-6 11v-4M-3 11v-4" stroke="#8da1ac" stroke-width="1.2" stroke-linecap="round"/><rect x="10" y="-9" width="17" height="9" rx="2" fill="#fff" stroke="#1d5b7a" stroke-width="1"/><path d="M14 -7v5M18 -7v5M22 -7v5" stroke="#9fb0ba" stroke-width=".9"/><rect x="-26" y="-6" width="15" height="12" rx="4" fill="url(#gClear)" stroke="#1d5b7a" stroke-width=".8"/><g class="cover"><rect x="-31" y="-10" width="22" height="20" rx="7" fill="#8e2c48" stroke="#6b1f35" stroke-width=".6"/><path d="M-26 -6h12" stroke="#fff" stroke-width="1.4" opacity=".3" stroke-linecap="round"/></g>`;
+ART.nexthaler=`<rect x="-14" y="-16" width="44" height="32" rx="12" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><path d="M-6 -12h30" stroke="#fff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/><rect x="-26" y="-7" width="14" height="14" rx="4" fill="url(#gClear)" stroke="#1d5b7a" stroke-width=".8"/><g class="cover"><rect x="-30" y="-11" width="20" height="22" rx="7" fill="#c8423a" stroke="#8f2d27" stroke-width=".6"/><path d="M-25 -7h10" stroke="#fff" stroke-width="1.4" opacity=".3" stroke-linecap="round"/></g><rect x="8" y="-8" width="18" height="10" rx="2" fill="#fff" stroke="#c8423a" stroke-width="1"/>${T([17,0],'120')}`;
+ART.easyhaler=`<rect x="-12" y="-12" width="38" height="26" rx="9" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><path d="M-4 -8h24" stroke="#fff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/><rect x="-26" y="-6" width="15" height="12" rx="4" fill="url(#gClear)" stroke="#1d5b7a" stroke-width=".8"/><rect x="6" y="-2" width="16" height="9" rx="2" fill="#fff" stroke="#1d5b7a" stroke-width="1"/><path d="M10 0v5M14 0v5M18 0v5" stroke="#9fb0ba" stroke-width=".9"/><g class="can"><rect x="1" y="-27" width="18" height="16" rx="6" fill="url(#gBody)" stroke="#fff" stroke-width=".8"/><path d="M6 -22h8" stroke="#fff" stroke-width="1.4" opacity=".35" stroke-linecap="round"/></g><g class="cap"><rect x="-31" y="-9" width="21" height="18" rx="6" fill="#2a63a0" stroke="#fff" stroke-width=".6"/></g>`;
+ART.novolizer=`<rect x="-14" y="-14" width="44" height="30" rx="10" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><path d="M-6 -10h30" stroke="#fff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/><rect x="-28" y="-7" width="15" height="14" rx="4" fill="url(#gBody)"/><rect x="-8" y="2" width="12" height="9" rx="2" fill="#fff" stroke="#8da1ac" stroke-width=".8"/><path d="M-5 4v5M-2 4v5M1 4v5" stroke="#9fb0ba" stroke-width=".9"/><g class="can"><rect x="2" y="-28" width="18" height="14" rx="5" fill="url(#gOrange)" stroke="#fff" stroke-width=".8"/></g><rect class="wn" x="16" y="-4" width="11" height="10" rx="2" fill="#d64545" stroke="#fff" stroke-width="1"/><g class="cap"><rect x="-32" y="-10" width="21" height="20" rx="6" fill="#cdd9df" stroke="#8da1ac" stroke-width=".6"/></g>`;
+ART.clickhaler=`<rect x="-10" y="-14" width="30" height="34" rx="9" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><path d="M-4 -10v24" stroke="#fff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/><rect x="-26" y="-6" width="17" height="12" rx="4" fill="url(#gClear)" stroke="#1d5b7a" stroke-width=".8"/><rect x="2" y="4" width="14" height="9" rx="2" fill="#fff" stroke="#1d5b7a" stroke-width="1"/><path d="M5 6v5M9 6v5M13 6v5" stroke="#9fb0ba" stroke-width=".9"/><g class="can"><rect x="-2" y="-29" width="16" height="15" rx="5" fill="url(#gBody)" stroke="#fff" stroke-width=".8"/><path d="M2 -24h8" stroke="#fff" stroke-width="1.4" opacity=".35" stroke-linecap="round"/></g><g class="cap"><rect x="-31" y="-9" width="22" height="18" rx="6" fill="#cdd9df" stroke="#8da1ac" stroke-width=".6"/></g>`;
+ART.aerolizer=`<rect x="-12" y="-14" width="30" height="34" rx="9" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><path d="M-6 -6v22" stroke="#fff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/><rect x="-26" y="-9" width="15" height="18" rx="5" fill="url(#gBody)"/><rect x="-12" y="-22" width="30" height="14" rx="7" fill="url(#gClear)" stroke="#1d5b7a" stroke-width="1"/><ellipse class="wn" cx="3" cy="-15" rx="9" ry="3.8" fill="#e8a13a" stroke="#8da1ac" stroke-width=".7"/><g class="can"><rect x="-17" y="2" width="8" height="12" rx="3" fill="#2a63a0" stroke="#fff" stroke-width=".8"/><rect x="9" y="2" width="8" height="12" rx="3" fill="#2a63a0" stroke="#fff" stroke-width=".8"/></g><g class="cap"><rect x="-31" y="-12" width="20" height="24" rx="7" fill="url(#gBody)" stroke="#0f2a43" stroke-width=".6"/></g>`;
+ART.forspiro=`<rect x="-14" y="-16" width="44" height="32" rx="10" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><path d="M-6 -12h30" stroke="#fff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/><rect x="-26" y="-7" width="14" height="14" rx="4" fill="url(#gClear)" stroke="#1d5b7a" stroke-width=".8"/><g class="can"><path d="M4 -16L24 -26" stroke="#cdd9df" stroke-width="7" stroke-linecap="round"/><path d="M4 -16L24 -26" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g><g class="cover"><rect x="-30" y="-11" width="20" height="22" rx="7" fill="url(#gBody)" stroke="#fff" stroke-width=".6"/></g><rect x="8" y="-8" width="18" height="10" rx="2" fill="#fff" stroke="#1d5b7a" stroke-width="1"/><rect x="8" y="-8" width="6" height="10" rx="1.5" fill="#d64545" opacity=".4"/>${T([19,0],'60')}`;
+ART.airmaster=`<rect x="-14" y="-15" width="44" height="30" rx="11" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><path d="M-6 -11h30" stroke="#fff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/><rect x="-26" y="-7" width="14" height="14" rx="4" fill="url(#gClear)" stroke="#1d5b7a" stroke-width=".8"/><rect x="12" y="-8" width="14" height="10" rx="2" fill="#fff" stroke="#1d5b7a" stroke-width="1"/><path d="M16 -6v6M20 -6v6" stroke="#9fb0ba" stroke-width=".9"/><g class="cover"><rect x="-30" y="-11" width="22" height="22" rx="8" fill="#e7b9d0" stroke="#b07a95" stroke-width=".6"/><path d="M-24 -6h10" stroke="#fff" stroke-width="1.4" opacity=".4" stroke-linecap="round"/></g><g class="can"><circle cx="2" cy="-18" r="5.5" fill="#d64545" stroke="#fff" stroke-width=".8"/></g>`;
+const AP=(t,d,dur)=>({t,d,dur,lung:.5,pose:'rest'});
+COACH_INH.spiromax={aria:'Animación de técnica con inhalador Spiromax',art:ART.spiromax,tip:[-30,0],init:{cover:0},phases:[
+  {t:'Tapa hacia abajo',d:'Sujeta el inhalador con la tapa de la boquilla hacia abajo. Mira el indicador de dosis.',dur:2.4,lung:.5,pose:'rest'},
+  {t:'Abre la tapa hasta el clic',d:'Pliega la tapa hacia abajo hasta que se abra del todo y suene un «clic»: la dosis queda cargada.',dur:3,lung:.5,pose:'rest',cover:1,say:'¡clic!',sayAt:.5},
+  {t:'Espira lejos del inhalador',d:'Espira suavemente, sin que te resulte incómodo, y nunca dentro de la boquilla.',dur:2.4,lung:.12,pose:'away',flow:'out'},
+  {t:'Labios sellados, sin tapar el aire',d:'Cierra los labios alrededor de la boquilla, sin morderla y sin tapar las entradas de aire de los laterales.',dur:2,lung:.12,pose:'mouth'},
+  {t:'Inspira fuerte y profundo',d:'Inspira por la boca lo más profundo y fuerte que puedas.',dur:2.6,lung:1,pose:'mouth',flow:'in',drug:true},
+  {t:'Aguanta la respiración',d:'Retira el inhalador y aguanta 10 s o todo el tiempo que puedas sin molestias (animación acelerada).',dur:5,lung:1,pose:'away',count:{from:0,to:10,dec:0,label:'apnea',ok:true}},
+  {t:'Espira suave y cierra la tapa',d:'Espira suavemente, sin soplar en el inhalador, y cierra la tapa. Enjuágate la boca con agua.',dur:3.2,lung:.5,pose:'rest',cover:0}]};
+COACH_INH.easyhaler={aria:'Animación de técnica con inhalador Easyhaler',art:ART.easyhaler,tip:[-26,0],init:{cap:0},phases:[
+  {t:'Quita el tapón y agita',d:'Quita el tapón y agita el inhalador con fuerza 3-5 veces.',dur:3,lung:.5,pose:'rest',cap:1,shake:true},
+  {t:'Pulsa hasta el clic',d:'En horizontal, en forma de «L», pulsa hasta oír un primer clic y espera al segundo. El contador avanza cada 5 activaciones.',dur:3.4,lung:.5,pose:'rest',press:true,noSpray:true,say:'¡clic! ¡clic!',sayAt:.5},
+  {t:'Espira lejos del inhalador',d:'Vacía los pulmones, nunca dentro de la boquilla.',dur:2.4,lung:.12,pose:'away',flow:'out'},
+  {t:'Labios sellados',d:'Boquilla entre los labios, bien cerrados alrededor.',dur:1.8,lung:.12,pose:'mouth'},
+  {t:'Inspira profundo, rápido y continuo',d:'Una inspiración profunda, rápida y continua a través de la boquilla.',dur:2.6,lung:1,pose:'mouth',flow:'in',drug:true},
+  {t:'Aguanta la respiración',d:'Retira el inhalador y aguanta unos 10 s (animación acelerada); luego espira despacio.',dur:5,lung:1,pose:'away',count:{from:0,to:10,dec:0,label:'apnea',ok:true}},
+  {t:'Cierra y enjuaga',d:'Pon el tapón y enjuágate la boca con agua. Limpia la boquilla solo con un pañuelo seco. Si necesitas otra dosis, espera al menos 30 s.',dur:3.4,lung:.5,pose:'rest',cap:0}]};
+COACH_INH.nexthaler={aria:'Animación de técnica con inhalador Nexthaler',art:ART.nexthaler,tip:[-26,0],init:{cover:0,ctr:120},cdx:2,cdy:-24,phases:[
+  {t:'Abre la tapa hasta el clic',d:'Desliza la tapa hacia arriba hasta oír un «clic», con la boquilla hacia arriba. Ábrela solo cuando vayas a inhalar.',dur:3,lung:.5,pose:'rest',cover:1,say:'¡clic!',sayAt:.5},
+  {t:'Espira lejos del inhalador',d:'Vacía los pulmones, nunca soplando sobre la boquilla.',dur:2.4,lung:.12,pose:'away',flow:'out'},
+  {t:'Cabeza atrás y labios sellados',d:'Echa la cabeza algo hacia atrás y sella los labios alrededor de la boquilla.',dur:2,lung:.12,pose:'mouth'},
+  {t:'Inspira hasta oír el clic y sigue',d:'Oirás un «clic» durante la inspiración: confirma la dosis. Sigue inspirando de forma continua hasta llenar los pulmones. El contador baja 1.',dur:3.6,lung:1,pose:'mouth',flow:'in',drug:true,ctr:[120,119],say:'¡clic!',sayAt:.3},
+  {t:'Aguanta la respiración',d:'Retira el inhalador y aguanta al menos 8 s (animación acelerada); después espira lentamente.',dur:5,lung:1,pose:'away',count:{from:0,to:8,dec:0,label:'apnea',ok:true}},
+  {t:'Cierra la tapa y enjuaga',d:'Cierra la tapa y enjuágate la boca con agua. Limpia la boquilla solo con un pañuelo seco.',dur:3.2,lung:.5,pose:'rest',cover:0}]};
+COACH_INH.novolizer={aria:'Animación de técnica con inhalador Novolizer',art:ART.novolizer,tip:[-28,0],init:{cap:0,wn:'#d64545'},phases:[
+  {t:'Horizontal y sin tapón',d:'Usa siempre el inhalador en horizontal. Retira el tapón protector.',dur:2.6,lung:.5,pose:'rest',cap:1},
+  {t:'Pulsa el botón coloreado a fondo',d:'Se oye un doble «clic» y la ventana de control pasa de rojo a verde. Suelta el botón: está listo. Púlsalo solo justo antes de inhalar.',dur:3.4,lung:.5,pose:'rest',press:true,noSpray:true,wn:['#d64545','#2e9e5f',.45],say:'¡clic clic!',sayAt:.4},
+  {t:'Espira lejos del inhalador',d:'Con la ventana en verde, espira lejos de la boquilla.',dur:2.4,lung:.12,pose:'away',flow:'out',wn:['#2e9e5f','#2e9e5f',0]},
+  {t:'Labios sellados',d:'Cierra los labios alrededor de la boquilla.',dur:1.8,lung:.12,pose:'mouth',wn:['#2e9e5f','#2e9e5f',0]},
+  {t:'Inspira lo más rápido posible',d:'Inspira con la mayor rapidez posible hasta la inhalación máxima. Un «clic» fuerte y la ventana de verde a rojo indican inhalación correcta; si no ocurren, repite la inhalación.',dur:3.6,lung:1,pose:'mouth',flow:'in',drug:true,say:'¡clic!',sayAt:.4,wn:['#2e9e5f','#d64545',.8]},
+  {t:'Retira y aguanta',d:'Saca el inhalador y contén la respiración durante algunos segundos; después respira con normalidad.',dur:4,lung:1,pose:'away',wn:['#d64545','#d64545',0]},
+  {t:'Pon el tapón y enjuaga',d:'Vuelve a poner el tapón. Si es un corticoide, enjuágate la boca. Limpia el dispositivo al cambiar el cartucho.',dur:3.2,lung:.5,pose:'rest',cap:0}]};
+COACH_INH.clickhaler={aria:'Animación de técnica con salbutamol Clickhaler',art:ART.clickhaler,tip:[-26,0],init:{cap:0},phases:[
+  {t:'Quita la cubierta y agita',d:'Retira la cubierta de la boquilla y agita bien el inhalador.',dur:3,lung:.5,pose:'rest',rot:90,cap:1,shake:true},
+  {t:'Pulsa una sola vez',d:'En vertical, con el pulgar en la base y un dedo en el pulsador, pulsa firmemente una sola vez.',dur:3,lung:.5,pose:'rest',rot:90,press:true,noSpray:true},
+  {t:'Espira lejos del inhalador',d:'Expulsa el aire sin forzarte y sin soplar dentro del inhalador.',dur:2.4,lung:.12,pose:'away',rot:0,flow:'out'},
+  {t:'Labios sellados, sin morder',d:'Boquilla en la boca y labios bien cerrados alrededor, sin morderla.',dur:2,lung:.12,pose:'mouth',rot:0},
+  {t:'Inspira regular y profundo',d:'Inspira de forma regular y profunda por la boca.',dur:3.2,lung:1,pose:'mouth',rot:0,flow:'in',drug:true},
+  {t:'Aguanta unos 5 s',d:'Retira el inhalador y sigue aguantando la respiración unos 5 s (acelerado).',dur:4,lung:1,pose:'away',rot:0,count:{from:0,to:5,dec:0,label:'apnea',ok:true}},
+  {t:'Segunda dosis y cubierta',d:'Si necesitas una segunda inhalación, mantén el inhalador vertical y repite agitar, pulsar e inhalar. Vuelve a poner la cubierta.',dur:3.4,lung:.5,pose:'rest',rot:90,cap:0}]};
+COACH_INH.aerolizer={aria:'Animación de técnica con inhalador Aerolizer',art:ART.aerolizer,tip:[-26,0],init:{cap:0,wn:'#e8a13a'},phases:[
+  {t:'Abre y coloca la cápsula',d:'Abre el inhalador y gira la boquilla. Con los dedos secos, saca la cápsula del blíster justo antes de usarla y colócala plana en su compartimento (nunca en la boquilla). Cierra hasta oír un «clic».',dur:3.2,lung:.5,pose:'rest',cap:1,say:'¡clic!',sayAt:.6},
+  {t:'Perfora: aprieta y suelta',d:'Con el inhalador vertical y la boquilla hacia arriba, aprieta a la vez los dos botones azules hasta el fondo y suéltalos. Hazlo solo una vez.',dur:3,lung:.5,pose:'rest',rot:90,press:true,noSpray:true},
+  {t:'Espira lejos del inhalador',d:'Expulsa todo el aire, sin soplar dentro de la boquilla.',dur:2.4,lung:.12,pose:'away',rot:0,flow:'out'},
+  {t:'Labios sellados',d:'Cierra los labios alrededor de la boquilla.',dur:1.8,lung:.12,pose:'mouth',rot:0},
+  {t:'Inspira rápido, continuo y profundo',d:'Inspira por la boca de forma rápida, continua y lo más profunda posible. Debes oír vibrar la cápsula.',dur:3.4,lung:1,pose:'mouth',rot:0,flow:'in',drug:true,wn:['#e8a13a','#ffffff',.8]},
+  {t:'Aguanta la respiración',d:'Retira el inhalador y aguanta unos 10 s (animación acelerada); espira despacio.',dur:5,lung:1,pose:'away',rot:0,count:{from:0,to:10,dec:0,label:'apnea',ok:true}},
+  {t:'Comprueba la cápsula',d:'Abre y mira la cápsula: si queda polvo, o dudas de haber inhalado bien, repite la inhalación sin volver a pulsar los botones. Tira la cápsula vacía y enjuágate la boca.',dur:3.4,lung:.5,pose:'rest',rot:0,cap:0}]};
+COACH_INH.forspiro={aria:'Animación de técnica con inhalador Forspiro',art:ART.forspiro,tip:[-26,0],init:{cover:0,ctr:60},pdir:-1,cdx:0,cdy:14,phases:[
+  {t:'Baja la tapa protectora',d:'Baja la tapa protectora hasta ver la boquilla y mira el contador: con 10 dosis se ve sobre fondo rojo.',dur:2.8,lung:.5,pose:'rest',cover:1},
+  {t:'Carga: palanca arriba y abajo',d:'Con la cámara lateral cerrada, levanta del todo la palanca blanca hasta el clic y bájala hasta el clic. Tócala solo al ir a inhalar: si no, pierdes la dosis.',dur:3.6,lung:.5,pose:'rest',press:true,noSpray:true,ctr:[60,59],say:'¡clic! ¡clic!',sayAt:.5},
+  {t:'Espira lejos del inhalador',d:'Con la boquilla lejos de la boca, espira; no soples dentro del inhalador.',dur:2.4,lung:.12,pose:'away',flow:'out'},
+  {t:'Tapa hacia abajo, labios sellados',d:'Sujeta el inhalador con la tapa protectora hacia abajo y cierra los labios alrededor de la boquilla.',dur:2,lung:.12,pose:'mouth'},
+  {t:'Inspira profundo y continuo',d:'Inhala de forma profunda y continua por la boca, no por la nariz.',dur:3.4,lung:1,pose:'mouth',flow:'in',drug:true},
+  {t:'Aguanta 5-10 s',d:'Retira el inhalador y aguanta entre 5 y 10 s, o lo que puedas sin molestias (acelerado). Espira despacio, lejos del inhalador.',dur:5,lung:1,pose:'away',count:{from:0,to:10,dec:0,label:'apnea',ok:true}},
+  {t:'Cierra y enjuaga',d:'Cierra la tapa protectora y enjuágate la boca con agua; escúpela.',dur:3.2,lung:.5,pose:'rest',cover:0}]};
+COACH_INH.airmaster={aria:'Animación de técnica con inhalador Airmaster',art:ART.airmaster,tip:[-26,0],init:{cover:0},cdx:16,cdy:0,phases:[
+  {t:'Abre: botón rojo y desliza',d:'Con el inhalador plano y nivelado, pulsa el botón rojo con un pulgar y con el otro desliza la tapa de la boquilla hasta el clic: la dosis queda preparada.',dur:3.6,lung:.5,pose:'rest',cover:1,press:true,noSpray:true,say:'¡clic!',sayAt:.6},
+  {t:'Espira lejos del inhalador',d:'Aleja el inhalador y espira todo lo que puedas cómodamente. No exhales dentro del dispositivo.',dur:2.4,lung:.12,pose:'away',flow:'out'},
+  {t:'Inspira constante y profundo',d:'Boquilla entre los labios e inspira de forma constante y profunda por la boca, no por la nariz. Es normal no notar el polvo.',dur:3.6,lung:1,pose:'mouth',flow:'in',drug:true},
+  {t:'Aguanta la respiración',d:'Retira el inhalador y aguanta unos 10 s o lo máximo posible (acelerado); espira despacio.',dur:5,lung:1,pose:'away',count:{from:0,to:10,dec:0,label:'apnea',ok:true}},
+  {t:'Cierra: tapa hasta el clic',d:'Gira la tapa de la boquilla hacia ti hasta el tope, hasta oír el clic. El contador cuenta hacia atrás; de 5 a 0 se ve en rojo.',dur:3.2,lung:.5,pose:'rest',cover:0,say:'¡clic!',sayAt:.4},
+  {t:'Enjuaga',d:'Enjuágate la boca con agua, escúpela y/o cepíllate los dientes. Limpia la boquilla con un pañuelo seco.',dur:2.8,lung:.5,pose:'rest'}]};
+Object.assign(FLOW,{spiromax:[.95,1.8,'fuerte y profunda'],easyhaler:[.95,1.8,'profunda, rápida y continua'],nexthaler:[.8,1.4,'profunda y continua'],novolizer:[.95,1.8,'lo más rápida posible'],clickhaler:[.6,1.2,'regular y profunda'],aerolizer:[.95,1.8,'rápida, continua y profunda'],forspiro:[.85,1.5,'profunda y continua'],airmaster:[.8,1.4,'constante y profunda']});
+
+const IL=(x,y,t,c)=>`<text x="${x}" y="${y}" style="font:600 5px Inter,system-ui,sans-serif;fill:${c||'#51636d'}">${t}</text>`;
+const BODY='fill="url(#gWhite)" stroke="#8da1ac"';
+Object.assign(INSET,{
+ spiromax:{svg:`<g class="ins" transform="translate(186 66)">${INSF}
+  <rect x="58" y="16" width="56" height="38" rx="13" ${BODY}/><rect x="44" y="26" width="16" height="18" rx="4" fill="url(#gClear)" stroke="#1d5b7a" stroke-width=".8"/>
+  <path d="M66 18v4M72 18v4M66 52v-4M72 52v-4" stroke="#8da1ac" stroke-width="1.4" stroke-linecap="round"/>
+  <g class="i-air" opacity="0"><path d="M66 8v7M72 8v7M66 62v-7M72 62v-7" stroke="#46c08a" stroke-width="1.4" stroke-linecap="round"/></g>
+  <rect x="82" y="24" width="26" height="12" rx="3" fill="#fff" stroke="#1d5b7a"/><path d="M87 27v6M92 27v6M97 27v6M102 27v6" stroke="#9fb0ba"/>
+  <g class="i-cover"><rect x="40" y="22" width="22" height="30" rx="7" fill="#8e2c48" stroke="#6b1f35"/></g><circle cx="40" cy="52" r="2.2" fill="#6b1f35"/>
+  ${IL(84,51,'indicador')}${IL(54,64,'tapa abatible','#8e2c48')}${INSL('SPIROMAX')}</g>`,
+  upd(g,s){g.querySelector('.i-cover').setAttribute('transform',`rotate(${(-108*s.cover).toFixed(1)} 40 52)`);g.querySelector('.i-air').setAttribute('opacity',s.pp.flow==='in'?1:0);}},
+ easyhaler:{svg:`<g class="ins" transform="translate(186 66)">${INSF}
+  <rect x="62" y="10" width="26" height="54" rx="10" ${BODY}/><rect x="40" y="46" width="24" height="14" rx="4" fill="url(#gClear)" stroke="#1d5b7a" stroke-width=".8"/>
+  <g class="i-btn"><rect x="65" y="3" width="20" height="14" rx="6" fill="url(#gBody)" stroke="#fff"/></g>
+  <rect x="66" y="28" width="18" height="12" rx="2" fill="#fff" stroke="#1d5b7a"/><text class="i-n" x="75" y="37" text-anchor="middle" style="${TXT};fill:#16323d">200</text>
+  <g class="i-cap"><rect x="22" y="42" width="22" height="22" rx="7" fill="#2a63a0" stroke="#fff"/></g>
+  <text class="i-clk" x="94" y="14" style="font:700 7px Inter,sans-serif;fill:#d9731a"></text>
+  ${IL(92,36,'contador')}${IL(92,22,'pulsador')}${INSL('EASYHALER')}</g>`,
+  upd(g,s){const pr=s.pr||0;g.querySelector('.i-btn').setAttribute('transform',`translate(0 ${(5*pr).toFixed(1)})`);const c=s.cap;const cp=g.querySelector('.i-cap');cp.setAttribute('transform',`translate(${(-16*c).toFixed(1)} 0)`);cp.setAttribute('opacity',(1-c).toFixed(2));
+   g.querySelector('.i-clk').textContent=s.pp.press&&!s.pp.noSpray?'':(s.pp.press?(s.f>.75?'clic 2':(s.f>.4?'clic 1':'')):'');}},
+ nexthaler:{svg:`<g class="ins" transform="translate(186 66)">${INSF}
+  <rect x="52" y="12" width="62" height="48" rx="16" ${BODY}/><rect x="36" y="26" width="18" height="22" rx="5" fill="url(#gClear)" stroke="#1d5b7a" stroke-width=".8"/>
+  <rect x="74" y="24" width="32" height="18" rx="3" fill="#fff" stroke="#c8423a" stroke-width="1.2"/><text class="i-ctr" x="90" y="37" text-anchor="middle" style="font:700 9px Inter,sans-serif;fill:#16323d">120</text>
+  <g class="i-cover"><rect x="34" y="14" width="26" height="44" rx="9" fill="#c8423a" stroke="#8f2d27"/></g>
+  <text class="i-clk" x="62" y="9" style="font:700 7px Inter,sans-serif;fill:#d9731a"></text>
+  ${IL(76,52,'contador 120→0')}${IL(22,22,'boquilla')}${INSL('NEXTHALER')}</g>`,
+  upd(g,s){const c=g.querySelector('.i-cover');c.setAttribute('transform',`translate(0 ${(-38*s.cover).toFixed(1)})`);c.setAttribute('opacity',(1-.9*s.cover).toFixed(2));if(s.ctr!==null)g.querySelector('.i-ctr').textContent=s.ctr;
+   g.querySelector('.i-clk').textContent=(s.pp.flow==='in'&&s.pp.drug&&s.f>.3)?'¡clic!':'';}},
+ novolizer:{svg:`<g class="ins" transform="translate(186 66)">${INSF}
+  <rect x="42" y="28" width="72" height="36" rx="13" ${BODY}/><rect x="20" y="36" width="24" height="20" rx="6" fill="url(#gBody)"/>
+  <g class="i-btn"><rect x="62" y="14" width="30" height="16" rx="6" fill="url(#gOrange)" stroke="#fff"/></g>
+  <rect x="50" y="38" width="24" height="12" rx="2" fill="#fff" stroke="#8da1ac"/><path d="M55 41v6M60 41v6M65 41v6M70 41v6" stroke="#9fb0ba"/>
+  <rect class="i-win" x="84" y="38" width="22" height="14" rx="3" fill="#d64545" stroke="#fff" stroke-width="1.2"/>
+  <g class="i-cap"><rect x="8" y="32" width="18" height="28" rx="6" fill="#cdd9df" stroke="#8da1ac"/></g>
+  <text class="i-clk" x="96" y="22" style="font:700 7px Inter,sans-serif;fill:#d9731a"></text>
+  ${IL(46,60,'contador')}${IL(84,62,'ventana')}${IL(60,11,'botón coloreado','#d9731a')}${INSL('NOVOLIZER')}</g>`,
+  upd(g,s){g.querySelector('.i-btn').setAttribute('transform',`translate(0 ${(6*(s.pr||0)).toFixed(1)})`);if(s.wn)g.querySelector('.i-win').setAttribute('fill',s.wn);const c=s.cap,cp=g.querySelector('.i-cap');cp.setAttribute('transform',`translate(${(-12*c).toFixed(1)} 0)`);cp.setAttribute('opacity',(1-c).toFixed(2));
+   g.querySelector('.i-clk').textContent=(s.pp.press&&s.f>.4)?'clic clic':((s.pp.flow==='in'&&s.pp.drug&&s.f>.4)?'¡clic!':'');}},
+ clickhaler:{svg:`<g class="ins" transform="translate(186 66)">${INSF}
+  <rect x="58" y="18" width="34" height="48" rx="13" ${BODY}/><rect x="38" y="44" width="22" height="14" rx="4" fill="url(#gClear)" stroke="#1d5b7a" stroke-width=".8"/>
+  <g class="i-btn"><rect x="62" y="6" width="26" height="18" rx="8" fill="url(#gBody)" stroke="#fff"/></g>
+  <rect x="64" y="34" width="22" height="13" rx="2" fill="#fff" stroke="#1d5b7a"/><path d="M69 37v7M74 37v7M79 37v7M84 37v7" stroke="#9fb0ba"/>
+  <g class="i-cap"><rect x="20" y="40" width="22" height="24" rx="7" fill="#cdd9df" stroke="#8da1ac"/></g>
+  <text class="i-clk" x="96" y="16" style="font:700 7px Inter,sans-serif;fill:#d9731a"></text>
+  ${IL(96,42,'contador')}${IL(96,26,'pulsador')}${IL(6,14,'1 pulsación = 1 dosis')}${INSL('CLICKHALER')}</g>`,
+  upd(g,s){g.querySelector('.i-btn').setAttribute('transform',`translate(0 ${(5*(s.pr||0)).toFixed(1)})`);const c=s.cap,cp=g.querySelector('.i-cap');cp.setAttribute('transform',`translate(${(-14*c).toFixed(1)} 0)`);cp.setAttribute('opacity',(1-c).toFixed(2));
+   g.querySelector('.i-clk').textContent=(s.pp.press&&s.f>.4)?'UNA vez':'';}},
+ aerolizer:{svg:`<g class="ins" transform="translate(186 66)">${INSF}
+  <rect x="50" y="8" width="24" height="20" rx="8" fill="url(#gBody)"/><rect x="44" y="26" width="36" height="38" rx="10" fill="url(#gClear)" stroke="#1d5b7a"/>
+  <g class="i-pins" opacity="0"><path d="M44 42h9M80 42h-9M44 50h9M80 50h-9" stroke="#51636d" stroke-width="1.6" stroke-linecap="round"/></g>
+  <g class="i-capsule" transform="translate(62 46)"><ellipse rx="13" ry="4.6" fill="#e8a13a" stroke="#8da1ac" stroke-width=".7"/></g>
+  <g class="i-bl"><rect x="28" y="36" width="15" height="20" rx="5" fill="#2a63a0" stroke="#fff"/></g><g class="i-br"><rect x="81" y="36" width="15" height="20" rx="5" fill="#2a63a0" stroke="#fff"/></g>
+  <text class="i-clk" x="86" y="22" style="font:700 7px Inter,sans-serif;fill:#d9731a"></text>
+  ${IL(51,20,'boquilla','#fff')}${IL(8,34,'botones','#2a63a0')}${INSL('AEROLIZER')}</g>`,
+  upd(g,s){const pr=s.pr||0;g.querySelector('.i-bl').setAttribute('transform',`translate(${(5*pr).toFixed(1)} 0)`);g.querySelector('.i-br').setAttribute('transform',`translate(${(-5*pr).toFixed(1)} 0)`);g.querySelector('.i-pins').setAttribute('opacity',pr>.15?1:0);
+   const cap=g.querySelector('.i-capsule'),e=cap.firstChild;cap.setAttribute('opacity',s.idx===0?(s.f>.4?1:0):1);const a=s.idx===4?Math.sin(s.t*34)*24:0;cap.setAttribute('transform',`translate(62 46) rotate(${a.toFixed(1)})`);if(s.wn)e.setAttribute('fill',s.wn);
+   g.querySelector('.i-clk').textContent=s.idx===4?'vibra':'';}},
+ forspiro:{svg:`<g class="ins" transform="translate(186 66)">${INSF}
+  <rect x="42" y="26" width="72" height="34" rx="12" ${BODY}/><rect x="30" y="34" width="14" height="18" rx="4" fill="url(#gClear)" stroke="#1d5b7a" stroke-width=".8"/>
+  <rect x="58" y="34" width="30" height="16" rx="3" fill="#fff" stroke="#1d5b7a"/><rect x="58" y="34" width="9" height="16" rx="2" fill="#d64545" opacity=".4"/><text class="i-ctr" x="77" y="46" text-anchor="middle" style="font:700 9px Inter,sans-serif;fill:#16323d">60</text>
+  <g class="i-lev"><path d="M104 26L70 26" stroke="#cdd9df" stroke-width="9" stroke-linecap="round"/><path d="M104 26L70 26" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+  <g class="i-cover"><rect x="26" y="30" width="22" height="26" rx="8" fill="url(#gBody)" stroke="#fff"/></g>
+  <text class="i-clk" x="84" y="9" style="font:700 7px Inter,sans-serif;fill:#d9731a"></text>
+  ${IL(58,58,'contador (rojo ≤ 10)')}${IL(80,18,'palanca')}${INSL('FORSPIRO')}</g>`,
+  upd(g,s){const c=g.querySelector('.i-cover');c.setAttribute('transform',`translate(${(-16*s.cover).toFixed(1)} 0)`);c.setAttribute('opacity',(1-.85*s.cover).toFixed(2));
+   let a=0,t='';if(s.pp.press){a=s.f<.5?-62*(s.f/.5):-62*(1-(s.f-.5)/.5);if(s.f>.45&&s.f<.62)t='clic';else if(s.f>.92)t='clic';}
+   g.querySelector('.i-lev').setAttribute('transform',`rotate(${a.toFixed(1)} 104 26)`);g.querySelector('.i-clk').textContent=t;if(s.ctr!==null)g.querySelector('.i-ctr').textContent=s.ctr;}},
+ airmaster:{svg:`<g class="ins" transform="translate(186 66)">${INSF}
+  <rect x="44" y="20" width="70" height="40" rx="15" ${BODY}/><rect x="30" y="28" width="16" height="24" rx="5" fill="url(#gClear)" stroke="#1d5b7a" stroke-width=".8"/>
+  <g class="i-btn"><circle cx="70" cy="18" r="8" fill="#d64545" stroke="#fff" stroke-width="1.4"/></g>
+  <rect x="82" y="32" width="24" height="14" rx="3" fill="#fff" stroke="#1d5b7a"/><path d="M87 35v8M92 35v8" stroke="#9fb0ba"/><rect x="97" y="35" width="7" height="8" rx="1.5" fill="#d64545" opacity=".5"/>
+  <g class="i-cover"><rect x="26" y="24" width="28" height="32" rx="10" fill="#e7b9d0" stroke="#b07a95"/></g>
+  <text class="i-clk" x="84" y="12" style="font:700 7px Inter,sans-serif;fill:#d9731a"></text>
+  ${IL(74,58,'cuenta atrás')}${IL(46,10,'botón rojo','#d64545')}${INSL('AIRMASTER')}</g>`,
+  upd(g,s){const c=g.querySelector('.i-cover');c.setAttribute('transform',`translate(${(20*s.cover).toFixed(1)} 0)`);g.querySelector('.i-btn').setAttribute('transform',`translate(0 ${(5*(s.pr||0)).toFixed(1)})`);
+   g.querySelector('.i-clk').textContent=(s.pp.press&&s.f>.4)||(s.pp.say&&s.f>.4)?'¡clic!':'';}}
+});
+Object.keys(INSET).forEach(k=>COACH_INH[k].inset=INSET[k]);
+Object.keys(FLOW).forEach(k=>{const p=COACH_INH[k].phases.find(x=>x.flow==='in'&&x.drug);if(p){p.fv=FLOW[k][0];p.fs=FLOW[k][1];p.fl=FLOW[k][2];}});
 (function(){
   const sp=document.getElementById('coachSpiro'); if(sp) mountCoach(sp,COACH_SPIRO);
   const box=document.getElementById('coachInh'); if(!box) return;
