@@ -325,7 +325,7 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
 <header class="top">
   <div class="brand">
     <div class="logo"><svg class="ic"><use href="#i-lungs"/></svg></div>
-    <div><h1>RespiraAP</h1><p>EPOC · ASMA · ATENCIÓN PRIMARIA</p><p class="brand-cs">ES/LD CS VENTANIELLES</p></div>
+    <div><h1>RespiraAP</h1><p>EPOC · ASMA · ATENCIÓN PRIMARIA</p><p class="brand-cs">ES/IM/LD CS VENTANIELLES</p></div>
     <button class="theme-btn" id="themeBtn" aria-label="Cambiar entre tema claro y oscuro" title="Claro / oscuro"><svg class="ic"><use href="#i-moon"/></svg></button>
   </div>
   <nav id="nav" role="tablist" aria-label="Secciones">
@@ -1709,7 +1709,7 @@ function exportarInforme(){
   const d=window._informe;if(!d)return;
   let sh=document.getElementById('printSheet');if(!sh){sh=document.createElement('div');sh.id='printSheet';document.body.append(sh);}
   const nl=t=>esc(t).replace(/\n/g,'<br>');
-  let h='<header><div><h1>Informe de derivación · resumen</h1><div class="cs">RESPIRAAP · ES/LD CS VENTANIELLES</div></div><div class="dt">'+d.fecha+'</div></header>'
+  let h='<header><div><h1>Informe de derivación · resumen</h1><div class="cs">RESPIRAAP · ES/IM/LD CS VENTANIELLES</div></div><div class="dt">'+d.fecha+'</div></header>'
    +'<p style="margin:0 0 6pt"><b>Paciente / NHC:</b> ______________________________________ &nbsp; <b>Edad:</b> ________</p>'
    +'<div class="sub">Motivo de derivación</div><p style="margin:0 0 6pt">'+nl(d.motivo)+'</p>'
    +'<div class="sub">Notas</div><p style="margin:0 0 6pt">'+(d.notas?nl(d.notas):'(sin notas)')+'</p>';
@@ -1750,7 +1750,7 @@ function buildPlan(){
   const ln=(x,w)=>x.trim()?'<b>'+nl(x)+'</b>':'<span class="ln" style="min-width:'+(w||12)+'em">&nbsp;</span>';
   const f=v('plFecha');const fecha=f?f.split('-').reverse().join('/'):new Date().toLocaleDateString('es-ES');
   const titulo=t==='epoc'?'Plan de acción · EPOC':t==='ped'?'Plan de acción · Asma infantil':'Plan de acción · Asma';
-  let h='<header><div><h1>'+titulo+'</h1><div class="cs">RESPIRAAP · ES/LD CS VENTANIELLES</div></div><div class="dt">'+fecha+'</div></header>';
+  let h='<header><div><h1>'+titulo+'</h1><div class="cs">RESPIRAAP · ES/IM/LD CS VENTANIELLES</div></div><div class="dt">'+fecha+'</div></header>';
   h+='<p style="margin:0 0 4pt"><b>Nombre:</b> '+(v('plNom').trim()?esc(v('plNom')):'______________________________')+'</p>';
   const tel=v('plTel').trim()?esc(v('plTel')):'__________________ ';
   if(t==='epoc'){
@@ -2088,7 +2088,7 @@ function exportSpiroPed(){
   let sh=document.getElementById('printSheet');if(!sh){sh=document.createElement('div');sh.id='printSheet';document.body.append(sh);}
   const fecha=new Date().toLocaleDateString('es-ES');
   const f1=n=>n.toFixed(1).replace('.',',');
-  sh.innerHTML='<header><div><h1>Espirometría en el niño · resumen</h1><div class="cs">RESPIRAAP · ES/LD CS VENTANIELLES</div></div><div class="dt">'+fecha+'</div></header>'
+  sh.innerHTML='<header><div><h1>Espirometría en el niño · resumen</h1><div class="cs">RESPIRAAP · ES/IM/LD CS VENTANIELLES</div></div><div class="dt">'+fecha+'</div></header>'
    +'<p style="margin:0 0 6pt"><b>Paciente / NHC:</b> ______________________________________</p>'
    +'<table><tr><th>Sexo</th><th>Etnia (GLI)</th><th>Edad</th><th>Talla</th><th>FEV1 pre</th><th>FVC pre</th><th>FEV1 post</th></tr><tr><td>'+d.sx+'</td><td>'+d.eth+'</td><td>'+f1(d.age)+' años</td><td>'+f1(d.ht)+' cm</td><td>'+d.fev+' ml</td><td>'+d.fvc+' ml</td><td>'+(d.post?d.post+' ml':'—')+'</td></tr></table>'
    +'<div class="sub">Resultado</div>'+d.h
@@ -2693,9 +2693,9 @@ Object.keys(FLOW).forEach(k=>{const p=COACH_INH[k].phases.find(x=>x.flow==='in'&
 const root=document.getElementById('guiaRapida'),body=root.querySelector('#grBody');
 const CHK='<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
 const D={
- epoc:{steps:[['Sospecha','Fumador o exposición, con disnea, tos o expectoración.'],['Confirma','Espirometría con broncodilatador: FEV1/FVC &lt; 0,70.'],['Clasifica','Disnea (mMRC), CAT y exacerbaciones del último año.'],['Trata según grupo','Elige el grupo GOLD abajo.','Según el grupo GOLD (tabla).'],['Siempre','Dejar de fumar, vacunas, ejercicio y revisar la técnica de inhalación.'],['Pide','Alfa-1 antitripsina una vez; cultivo de esputo si hay exacerbaciones.']],
+ epoc:{steps:[['Sospecha','Fumador o exposición, con disnea, tos o expectoración.'],['Confirma','Espirometría con broncodilatador: FEV1/FVC &lt; 0,70.'],['Clasifica','Disnea (mMRC), CAT y exacerbaciones del último año.'],['Trata según grupo','Elige el grupo GOLD abajo.','Según el grupo GOLD (tabla).'],['Siempre','Dejar de fumar, vacunas, ejercicio y revisar la técnica de inhalación.'],['Pide','Alfa-1 antitripsina una vez; cultivo de esputo si hay exacerbaciones.'],['Educa','Educación estructurada y plan de acción escrito (mantenimiento y crisis); revisarlo en cada visita.'],['Controla','Espirometría de control al menos 1 vez al año, sin suspender los broncodilatadores (GOLD 2026).']],
   seg:[['A','A · Pocos síntomas','Un broncodilatador, preferible de larga duración en mantenimiento.'],['B','B · Más síntomas','LABA/LAMA (mMRC ≥ 2 o CAT ≥ 10).'],['E','E · Exacerbaciones','LABA/LAMA y añadir ICS si eosinófilos ≥ 300/µL o exacerbaciones repetidas.']]},
- asma:{steps:[['Sospecha','Sibilancias, tos, disnea u opresión variables y nocturnas.'],['Confirma','Espirometría con broncodilatador (FEV1/FVC &lt; LIN; ΔFEV1 ≥ 12 % y ≥ 200 ml). Si no es concluyente: PEF, FeNO ≥ 40 ppb o provocación.'],['Evita el SABA solo','Rescate antiinflamatorio: GCI-formoterol a demanda (preferente).'],['Escala según GEMA 6.0','Pulsa un escalón abajo.','Según el escalón GEMA (tabla).'],['Antes de subir','Comprueba técnica, adherencia, comorbilidades y ACT.'],['Meta','Remisión: ACT ≥ 20, sin rescate ni exacerbaciones, FEV1 ≥ 80 %. Niño: ver Asma infantil.']],
+ asma:{steps:[['Sospecha','Sibilancias, tos, disnea u opresión variables y nocturnas.'],['Confirma','Espirometría con broncodilatador (FEV1/FVC &lt; LIN; ΔFEV1 ≥ 12 % y ≥ 200 ml). Si no es concluyente: PEF, FeNO ≥ 40 ppb o provocación.'],['Evita el SABA solo','Rescate antiinflamatorio: GCI-formoterol a demanda (preferente).'],['Escala según GEMA 6.0','Pulsa un escalón abajo.','Según el escalón GEMA (tabla).'],['Antes de subir','Comprueba técnica, adherencia, comorbilidades y ACT.'],['Meta','Remisión: ACT ≥ 20, sin rescate ni exacerbaciones, FEV1 ≥ 80 %. Niño: ver Asma infantil.'],['Educa','Educación, plan de acción escrito y revisión regular: efecto positivo en el control (GEMA 6.0, grado A).'],['Controla','Revisa el control en cada visita (ACT, síntomas, rescate); la espirometría ayuda a valorarlo.']],
   lad:[['1','Escalón 1','GCI-formoterol a demanda (RAI).'],['2','Escalón 2','GCI dosis baja y rescate GCI-formoterol o GCI-SABA.'],['3','Escalón 3','GCI dosis baja + LABA (MART).'],['4','Escalón 4','GCI dosis media + LABA (MART).'],['5','Escalón 5','GCI dosis alta + LABA + LAMA; derivar.'],['6','Escalón 6','Biológico según fenotipo, en unidad de asma grave.']]},
  der:{epoc:['Diagnóstico dudoso o diferencial complejo','EPOC grave, o moderada mal controlada','≥ 2 exacerbaciones al año','Sospecha de déficit de alfa-1 antitripsina','Oxígeno, ventilación no invasiva o trasplante'],asma:['Escalón 5-6 o asma grave no controlada (valorar biológicos)','Niño con asma grave (escalón 5-6) o crisis grave','Exacerbaciones graves recurrentes','Sospecha de asma ocupacional']}};
 let tab='epoc';const st={epoc:new Set(),asma:new Set(),disp:new Set(),der:new Set()};
@@ -2742,15 +2742,16 @@ const SHEET=()=>{
  const as=D.asma.lad.map(x=>`<tr><td><b>${x[1]}</b></td><td>${x[2]}</td></tr>`).join('');
  const ul=a=>a.map(x=>`<li>${x}</li>`).join('');
  const d=new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'long',year:'numeric'});
- return `<header><div><h1>RespiraAP · Guía rápida EPOC y asma</h1><div class="cs">ES/LD CS VENTANIELLES</div></div><div class="dt">Impreso el ${d}</div></header>
+ return `<header><div><h1>RespiraAP · Guía rápida EPOC y asma</h1><div class="cs">ES/IM/LD CS VENTANIELLES</div></div><div class="dt">Impreso el ${d}</div></header>
  <div class="cols"><div><h2 class="e">EPOC</h2><ol>${li(D.epoc.steps)}</ol><table><tr><th>Grupo GOLD</th><th>Tratamiento</th></tr>${ep}</table></div>
  <div><h2 class="a">Asma</h2><ol>${li(D.asma.steps)}</ol><table><tr><th>Escalón GEMA</th><th>Tratamiento</th></tr>${as}</table></div></div>
  <div class="cols"><div><h2 class="d">Elegir dispositivo</h2><table><tr><th>Coordina</th><th>Inspira rápido y profundo</th><th>Orientación</th></tr>
  <tr><td>Sí</td><td>Sí</td><td>Polvo seco o presurizado (con cámara)</td></tr><tr><td>No</td><td>Sí</td><td>Polvo seco</td></tr>
  <tr><td>Sí</td><td>No o dudoso</td><td>Presurizado con cámara, o vapor suave</td></tr><tr><td>No</td><td>No o dudoso</td><td>Presurizado con cámara, o vapor suave; evitar polvo seco</td></tr></table>
- <p style="font-size:8.2pt">Individualiza por edad, destreza, cognición y preferencia. Mismo tipo de dispositivo para todos sus fármacos, sin cambios innecesarios. Revisa la técnica en cada visita.</p></div>
+ <p style="font-size:8.2pt">Individualiza por edad, destreza, cognición y preferencia. Mismo tipo de dispositivo para todos sus fármacos, sin cambios innecesarios. Revisa la técnica en cada visita.</p>
+ <p style="font-size:8.2pt"><b>Dispositivos:</b> presurizado (± cámara), Respimat, Turbuhaler, Accuhaler, Ellipta, Breezhaler, Genuair, Spiromax, Easyhaler, Nexthaler, Novolizer, Clickhaler, Aerolizer, Forspiro, Airmaster.</p></div>
  <div><h2 class="x">Derivar a neumología</h2><div class="sub">EPOC</div><ul>${ul(D.der.epoc)}</ul><div class="sub">Asma</div><ul>${ul(D.der.asma)}</ul></div></div>
- <div style="break-before:page;page-break-before:always"><header><div><h1>RespiraAP · Asma infantil</h1><div class="cs">ES/LD CS VENTANIELLES</div></div><div class="dt">Niño y adolescente · GEMA 6.0</div></header>
+ <div style="break-before:page;page-break-before:always"><header><div><h1>RespiraAP · Asma infantil</h1><div class="cs">ES/IM/LD CS VENTANIELLES</div></div><div class="dt">Niño y adolescente · GEMA 6.0</div></header>
  <div class="cols"><div><h2 class="a">Mantenimiento por escalones</h2><table><tr><th>Esc.</th><th>&lt; 4 años</th><th>≥ 4 años</th></tr>
  <tr><td><b>1</b></td><td colspan="2">SABA a demanda; con factores de riesgo, escalón 2</td></tr>
  <tr><td><b>2</b></td><td colspan="2">GCI dosis baja (o ARLT)</td></tr>
@@ -2771,7 +2772,7 @@ const SHEET=()=>{
  <h2 class="e">Espirometría en el niño</h2><ul><li>Fiable desde los 3-4 años; siempre con broncodilatador.</li><li>Obstrucción: FEV1/FVC &lt; LIN (Z &lt; −1,64).</li><li>Broncodilatación positiva: ΔFEV1 ≥ 12 % del basal o ≥ 9 % del teórico.</li></ul>
  <h2 class="x">Derivar</h2><ul><li>Crisis grave o SaO2 &lt; 92 % tras tratamiento: hospital en ambulancia medicalizada.</li><li>Asma grave (escalón 5-6) o candidato a biológico.</li><li>Diagnóstico dudoso (sobre todo &lt; 5 años) o signos de alerta: estancamiento ponderal, inicio neonatal, vómitos, sibilancias continuas, acropaquias.</li><li>Mal control pese a escalón 3-4 con buena técnica y adherencia.</li></ul></div></div></div>
 
- <div style="break-before:page;page-break-before:always"><header><div><h1>RespiraAP · Espirometría y fenotipos</h1><div class="cs">ES/LD CS VENTANIELLES</div></div><div class="dt">ATS/ERS 2019 · GLI-2012 · GesEPOC 2025</div></header>
+ <div style="break-before:page;page-break-before:always"><header><div><h1>RespiraAP · Espirometría y fenotipos</h1><div class="cs">ES/IM/LD CS VENTANIELLES</div></div><div class="dt">ATS/ERS 2019 · GLI-2012 · GesEPOC 2025</div></header>
  <div class="cols"><div><h2 class="d">Calidad de la maniobra (ATS/ERS 2019)</h2><ul>
  <li><b>Inicio:</b> volumen de extrapolación retrógrada ≤ 5 % de la FVC o 0,100 L (el mayor).</li>
  <li><b>Final:</b> meseta (cambio &lt; 25 ml durante ≥ 1 s) o 15 s de espiración. Ya no hay mínimo de 6 s en adultos.</li>
@@ -2792,6 +2793,11 @@ const SHEET=()=>{
  <li><b>7-14 años:</b> en un resumen de congreso, FVC y FEV1 salen altos (Z +0,74 y +0,66), es decir, se subestima la alteración. Interpretar con cautela.</li>
  <li><b>Suiza (Mozun 2022, 6-17 años):</b> ajusta bien hasta los 11 años; desde los 12, FEV1 y FVC salen bajos (Z −0,6) y se sobrediagnostica alteración, sobre todo en delgados. El sesgo cambia de sentido según la población.</li>
  <li>En España se han usado CANDELA (&lt; 7 años) y Casan 1983 (desde 7).</li></ul>
+ <h2 class="d">Espirometría de control</h2><ul>
+ <li><b>EPOC (GOLD 2026):</b> repetir al menos 1 vez al año; no suspender los broncodilatadores. La reversibilidad ya no guía las decisiones terapéuticas.</li>
+ <li><b>Asma (GEMA 6.0):</b> ayuda a valorar el control; repetirla periódicamente, también en niños.</li>
+ <li>Comparar en condiciones similares (mismo equipo, misma situación respecto al tratamiento).</li>
+ <li>Cambio real a corto plazo: ≥ 12 % y ≥ 200 ml. A ≥ 9 meses: caída ≥ 15 %. Pérdida &gt; 40 ml/año sugiere declive acelerado (criterios de la literatura; no hay umbral anual validado).</li></ul>
  <h2 class="e">EPOC: fenotipos y rasgos tratables</h2><ul>
  <li><b>No usar</b> «blue bloater» ni «pink puffer» para decidir tratamiento.</li>
  <li><b>GesEPOC 2025:</b> riesgo bajo o alto. En alto riesgo: no agudizador, agudizador eosinofílico o no eosinofílico.</li>
