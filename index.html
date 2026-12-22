@@ -612,6 +612,13 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
     <details><summary>Gravedad y control</summary><div class="content">
       <p><strong>Gravedad</strong> (según el escalón mínimo para el control): leve = escalones 1-2; moderada = 3-4; grave = 5-6. Provisional al diagnóstico: leve si solo hay síntomas episódicos; moderada si hay síntomas entre crisis (risa, llanto, ejercicio); grave si hay síntomas persistentes, ciclos de corticoide oral, sibilancias al mínimo esfuerzo o función alterada.</p>
       <p><strong>Control:</strong> c-ACT 4-11 años (mal controlado &lt; 20); CAN 2-14 años (mal controlado ≥ 8); ACT ≥ 12 años (&lt; 20). Evaluar también el riesgo futuro.</p>
+      <p><strong>Espirometría de control (no solo diagnóstica):</strong> en el niño es el método básico de <em>seguimiento</em>, no solo de diagnóstico (GEMA 6.0). La mayoría de los niños asmáticos tiene un FEV1 normal, así que una prueba normal no descarta mal control ni asma: se interpreta junto con c-ACT/CAN/ACT, síntomas y uso de rescate. Utilidad en el seguimiento:</p>
+      <ul style="padding-left:1rem">
+        <li>Un FEV1 basal bajo (sobre todo &lt; 60 %) y la reversibilidad se asocian a más riesgo de exacerbaciones (GEMA 6.0, riesgo futuro).</li>
+        <li>Mira el cociente FEV1/FVC (en el niño se relaciona mejor con la gravedad que el FEV1) y expresa los valores en Z-score con la misma referencia (GLI) en todas las pruebas.</li>
+        <li>GEMA recomienda repetirla «periódicamente» pero no fija el intervalo. Criterio práctico habitual (no literal de GEMA): al menos una vez al año y al cambiar de escalón.</li>
+        <li>Para comparar pruebas: misma técnica y calidad, niño estable y misma condición (pre o post-BD). Desde los 5-6 años es como en el adulto; entre los 3 y 4 años, solo con personal entrenado.</li></ul>
+      <p><button type="button" class="btn" onclick="goTab('espiro');setTimeout(()=>{var e=document.getElementById('ctrlEspiro');if(e)e.scrollIntoView({behavior:'smooth'})},150)">Ir a la calculadora de control espirométrico</button></p>
       <p class="small-note">Fuentes: GEMA 6.0 (cap. 2, tablas 2.11-2.12). CAN: Pérez-Yarza EG et al., Pediatr Pulmonol 2009;44:54-63. c-ACT: Liu AH et al., J Allergy Clin Immunol 2007;119:817-25; validación española: Pérez-Yarza EG et al., An Pediatr 2015;83:94-103 (propone ≥ 21 como buen control; GEMA mantiene &lt; 20). Los cortes del c-ACT varían entre estudios (≤ 18 a ≤ 24): usar con criterio clínico.</p>
       <p><strong>Factores de riesgo de exacerbación:</strong> sin control actual, ≥ 1 exacerbación grave el último año, no usar GCI o mala técnica/adherencia, rescate excesivo (≥ 3 inhaladores al año), inflamación tipo 2, FEV1 bajo, tabaco ambiental, alérgenos, obesidad, rinitis, problemas psicosociales.</p></div></details>
   </div>
@@ -2932,7 +2939,8 @@ const SHEET=()=>{
  <li>En España se han usado CANDELA (&lt; 7 años) y Casan 1983 (desde 7).</li></ul>
  <h2 class="d">Espirometría de control</h2><ul>
  <li><b>EPOC (GOLD 2026):</b> repetir al menos 1 vez al año; no suspender los broncodilatadores. La reversibilidad ya no guía las decisiones terapéuticas.</li>
- <li><b>Asma (GEMA 6.0):</b> ayuda a valorar el control; repetirla periódicamente, también en niños.</li>
+ <li><b>Asma (GEMA 6.0):</b> ayuda a valorar el control; repetirla periódicamente.</li>
+ <li><b>Asma infantil (GEMA 6.0):</b> seguimiento, no solo diagnóstico; normal no descarta mal control. FEV1/FVC en Z-score (GLI). Intervalo no fijado: ≥ 1 vez al año y al cambiar de escalón (criterio práctico).</li>
  <li>Comparar en condiciones similares (mismo equipo, misma situación respecto al tratamiento).</li>
  <li>Cambio real a corto plazo: ≥ 12 % y ≥ 200 ml. A ≥ 9 meses: caída ≥ 15 %. Pérdida &gt; 40 ml/año sugiere declive acelerado (criterios de la literatura; no hay umbral anual validado).</li></ul>
  <h2 class="e">EPOC: fenotipos y rasgos tratables</h2><ul>
