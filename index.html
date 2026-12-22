@@ -267,6 +267,27 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
  #printSheet .sub{font-weight:700;font-size:8.2pt;margin:3pt 0 1.5pt;color:#0f2a43}
  #printSheet footer{display:block!important;margin-top:8pt;padding-top:4pt;border-top:.6pt solid #9aa7b2;font-size:7.2pt;color:#52606d}
 }
+
+.planprev{background:#fff;color:#111;border:1px solid var(--line-2);border-radius:12px;padding:.8rem;font-size:.82rem;line-height:1.4;margin-top:.8rem}
+.planprev header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0f2a43;padding-bottom:4px;margin-bottom:6px}
+.planprev h1{font-size:1.15rem;color:#0f2a43;line-height:1.15;margin:0}
+.planprev .cs{font-size:.6rem;letter-spacing:.14em;color:#52606d;font-weight:700}
+.planprev .dt{font-size:.7rem;color:#52606d}
+.planprev .sub{font-weight:700;font-size:.8rem;margin:.4rem 0 .1rem;color:#0f2a43}
+.planprev>ul{margin:.1rem 0 .3rem 1.1rem;padding:0}
+.planprev footer{margin-top:.5rem;padding-top:.3rem;border-top:1px solid #9aa7b2;font-size:.68rem;color:#52606d}
+.planprev .ln{display:inline-block;border-bottom:1px solid #777;min-width:8em;max-width:100%}
+.planprev h4{font-size:.95rem;color:#0f2a43;margin:0 0 .15rem}
+.pz{border-left:6px solid;border-radius:6px;padding:.45rem .6rem;margin:.5rem 0;break-inside:avoid}
+.pz b.t{display:block;font-size:.88rem;margin-bottom:.15rem}
+.pz.v{border-color:#1f9d55;background:#e8f6ee}.pz.a{border-color:#d99a00;background:#fff6dc}.pz.r{border-color:#c0392b;background:#fdecea}
+.pz ul{margin:.15rem 0 .15rem 1.1rem;padding:0}.pz li{margin-bottom:.1rem}
+.pz .ln{border-bottom:1px solid #777;display:inline-block;min-width:8em}
+.edu-grid{display:grid;gap:.6rem}
+.edu-tabs{display:flex;gap:.4rem;margin-bottom:.6rem;flex-wrap:wrap}
+.edu-tabs button{flex:1;min-width:130px}
+.edu-tabs button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.edu-pane[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -309,6 +330,7 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
   </div>
   <nav id="nav" role="tablist" aria-label="Secciones">
     <button role="tab" aria-selected="true" data-tab="inicio"><svg class="ic"><use href="#i-home"/></svg>Inicio</button>
+    <button role="tab" aria-selected="false" data-tab="educacion"><svg class="ic"><use href="#i-home"/></svg>Educación</button>
     <button role="tab" aria-selected="false" data-tab="epoc"><svg class="ic"><use href="#i-lungs"/></svg>EPOC</button>
     <button role="tab" aria-selected="false" data-tab="asma"><svg class="ic"><use href="#i-wind"/></svg>Asma</button>
     <button role="tab" aria-selected="false" data-tab="infantil"><svg class="ic"><use href="#i-wind"/></svg>Asma infantil</button>
@@ -326,6 +348,7 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
   <h2>Herramienta clínica para Atención Primaria</h2>
   <p class="lead">Basada en GesEPOC 2025 · GOLD 2026 · GEMA 6.0 · GINA 2026</p>
   <div class="home-grid">
+    <div class="home-tile" data-tab="educacion"><div class="tic"><svg class="ic"><use href="#i-home"/></svg></div><h4>Educación</h4><p>Y plan de acción</p></div>
     <div class="home-tile c-epoc" data-tab="epoc"><div class="tic"><svg class="ic"><use href="#i-lungs"/></svg></div><h4>EPOC</h4><p>Evaluar y tratar</p></div>
     <div class="home-tile c-asma" data-tab="asma"><div class="tic"><svg class="ic"><use href="#i-wind"/></svg></div><h4>Asma</h4><p>Control y escalada</p></div>
     <div class="home-tile c-asma" data-tab="infantil"><div class="tic"><svg class="ic"><use href="#i-wind"/></svg></div><h4>Asma infantil</h4><p>Niño y adolescente</p></div>
@@ -958,6 +981,29 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
     <div id="spiroResult"></div>
   </div>
 
+  <div class="card" id="ctrlEspiro"><style>#ctrlEspiro li{margin-bottom:.5rem}</style>
+    <h3>Espirometría de control · seguimiento</h3>
+    <p class="small-note" style="margin:-.3rem 0 .5rem">La espirometría no sirve solo para diagnosticar: también sirve para seguir al paciente.</p>
+    <ul class="check-list" style="list-style:none;padding:0;margin:0 0 .6rem">
+      <li><strong>EPOC:</strong> repetirla al menos una vez al año (GOLD 2026). No hace falta suspender los broncodilatadores para la espirometría de seguimiento, y la reversibilidad ya no se usa para decidir el tratamiento.</li>
+      <li><strong>Asma del adulto:</strong> puede ayudar a evaluar el control (GEMA 6.0). Una espirometría normal no descarta mal control: combínala con síntomas y ACT.</li>
+      <li><strong>Asma del niño:</strong> es el método básico de diagnóstico y seguimiento, y su normalidad no excluye el asma, por lo que se recomienda repetirla periódicamente (GEMA 6.0, recomendación 2.11). Usa siempre la misma referencia (GLI).</li>
+      <li><strong>Para comparar dos pruebas:</strong> mismo espirómetro, maniobras de calidad (los 2 mejores FEV1 con diferencia ≤ 150 ml), mismo tipo de valor (pre o post-BD) y paciente estable.</li>
+    </ul>
+    <h4 style="margin:.4rem 0 .3rem;font-size:.9rem">¿El cambio del FEV1 es real o es ruido?</h4>
+    <div class="grid2">
+      <div class="field"><label for="ctF0">FEV1 anterior (ml)</label><input type="number" id="ctF0" placeholder="Ej. 2100" min="0"></div>
+      <div class="field"><label for="ctF1">FEV1 actual (ml)</label><input type="number" id="ctF1" placeholder="Ej. 1950" min="0"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="ctD0">Fecha anterior</label><input type="date" id="ctD0"></div>
+      <div class="field"><label for="ctD1">Fecha actual</label><input type="date" id="ctD1"></div>
+    </div>
+    <button class="btn" onclick="ctrlSpiro()">Calcular cambio</button>
+    <div id="ctrlResult" aria-live="polite"></div>
+    <p class="small-note">Umbrales orientativos: cambio ≥ 12 % y ≥ 200 ml entre pruebas cercanas (ATS/ERS, también criterio de respuesta broncodilatadora en GEMA 6.0); descenso ≥ 15 % entre pruebas anuales (ATS 1991, usado en vigilancia de función pulmonar); en pulmón sano se considera excesivo un descenso &gt; 30-40 ml/año (revisión PMC8836611, tabla 1). En EPOC no hay umbral interanual establecido: valora la tendencia de ≥ 3 mediciones junto con la clínica. Fuentes: GOLD 2026; GEMA 6.0; ATS/ERS 2005 y 2022 (Eur Respir J 2022;60:2101499).</p>
+  </div>
+
   <div class="card">
     <h3>Cómo se calcula cada parámetro</h3>
     <p class="small-note" style="margin:-.3rem 0 .5rem">Simulación didáctica con curvas sintéticas (no son datos de un paciente). El espirómetro mide flujo o volumen en el tiempo y todo lo demás sale de esa curva.</p>
@@ -1250,6 +1296,90 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
   </div>
 </section>
 <!-- ================= DERIVAR ================= -->
+<section id="educacion">
+  <h2><svg class="ic"><use href="#i-home"/></svg>Educación y plan de acción</h2>
+  <p class="lead">Primer pilar del tratamiento: educación estructurada + plan de acción escrito + revisión en cada visita.</p>
+  <div class="edu-tabs" role="group" aria-label="Vista">
+    <button class="btn" type="button" id="eduBtnPac" aria-pressed="true" onclick="eduView('pac')">Para el paciente</button>
+    <button class="btn" type="button" id="eduBtnPro" aria-pressed="false" onclick="eduView('pro')">Para el profesional</button>
+  </div>
+
+  <div class="edu-pane" id="eduPac">
+    <div class="card"><h3>Lo básico, en palabras sencillas</h3>
+      <p class="small-note" style="margin-top:0">Texto para leer o comentar con el paciente. Adaptar a su enfermedad (asma o EPOC).</p>
+      <details><summary>¿Qué tengo?</summary><div class="dbody">
+        <p><b>Asma:</b> enfermedad crónica de los bronquios. Están inflamados y se estrechan con facilidad: por eso hay tos, pitos, ahogo u opresión, que van y vienen. Necesita tratamiento continuo aunque se encuentre bien.</p>
+        <p><b>EPOC:</b> enfermedad crónica y progresiva de los pulmones, casi siempre por el tabaco. Los bronquios se estrechan y cuesta sacar el aire. Se puede frenar su avance y vivir mejor, pero no se cura.</p></div></details>
+      <details><summary>Dos tipos de medicina: de mantenimiento y de rescate</summary><div class="dbody">
+        <p><b>Mantenimiento (o preventivo):</b> se toma todos los días, también sin síntomas. No quita el ahogo al momento: evita que aparezca y baja la inflamación.</p>
+        <p><b>Rescate (o alivio):</b> se usa cuando hay síntomas. Abre los bronquios en minutos. Si lo necesita más de lo habitual, el asma o la EPOC no están bien controladas: consulte.</p></div></details>
+      <details><summary>Cómo usar bien el inhalador</summary><div class="dbody">
+        <p>Un inhalador mal usado es una medicina que no llega. Pida que le revisen la técnica en cada visita, con su propio dispositivo.</p>
+        <p><a href="#" onclick="goTab('inhaladores');return false">Ver animaciones paso a paso en la pestaña Inhaladores</a></p></div></details>
+      <details><summary>No dejar el tratamiento de mantenimiento</summary><div class="dbody">
+        <p>Muchas personas lo olvidan, lo dejan al encontrarse bien o tienen dudas sobre sus efectos. Cualquiera de las tres es frecuente y se puede hablar sin problema con su médico o enfermera. Un truco: asociar la toma a algo que ya hace cada día (el cepillado de dientes).</p></div></details>
+      <details><summary>Qué empeora mi enfermedad: desencadenantes</summary><div class="dbody">
+        <p>Humo de tabaco, infecciones respiratorias (catarros, gripe), alérgenos (ácaros, pólenes, mascotas), contaminación, ejercicio intenso sin preparación y algunos medicamentos. Identifique los suyos y evite los que pueda.</p></div></details>
+      <details><summary>Tabaco y vapeadores</summary><div class="dbody">
+        <p>Dejar de fumar es la medida más importante, sobre todo en la EPOC. Ofrecen ayuda eficaz en el centro de salud (consejo, tratamiento). Evite también el humo de otras personas. Los vapeadores y calentadores de tabaco no son una alternativa segura.</p></div></details>
+      <details><summary>Vacunas y actividad física</summary><div class="dbody">
+        <p>Consulte las vacunas que le corresponden (gripe, neumococo, COVID-19, virus respiratorio sincitial según edad y riesgo). Moverse a diario (caminar) mejora la falta de aire y el ánimo; empiece poco a poco.</p></div></details>
+      <details><summary>Señales de alarma: pedir ayuda</summary><div class="dbody">
+        <ul><li>Solo puede decir frases cortas por el ahogo.</li><li>Labios o uñas azulados, o somnolencia o confusión.</li><li>En niños: se hunden las costillas al respirar.</li><li>El rescate no mejora o lo necesita cada 4 horas o menos.</li></ul>
+        <p><b>Ante cualquiera de ellas, llame al 112 o acuda a Urgencias.</b></p></div></details>
+    </div>
+    <p class="small-note">Contenidos basados en GEMA 6.0 (tabla 3.7 y tabla 5.1), GOLD 2026 (educación y autogestión) y los temas de GesEPOC 2025. Redacción simplificada propia para el paciente.</p>
+  </div>
+
+  <div class="edu-pane" id="eduPro" hidden>
+    <div class="card"><h3>Qué debe incluir la educación</h3>
+      <p style="font-size:.9rem;margin:.2rem 0 .5rem">GEMA 6.0: educación + plan de acción personalizado + revisión regular tiene efecto positivo en el control (grado A). GOLD 2026: la información sola no cambia la conducta; hacen falta habilidades, entrenamiento y apoyo continuado.</p>
+      <p class="small-note" style="margin-top:0">Lista de comprobación para cada visita (no se guarda):</p>
+      <ul class="checklist">
+        <li><input type="checkbox"><span><b>Técnica de inhalación</b> observada con su dispositivo (corregir y volver a comprobar).</span></li>
+        <li><input type="checkbox"><span><b>Adherencia</b> valorada con método validado (TAI) o registro de dispensación en farmacia. Tipo: errático, deliberado o involuntario.</span></li>
+        <li><input type="checkbox"><span><b>Tabaco</b> (y vapeo): consejo breve y oferta de tratamiento.</span></li>
+        <li><input type="checkbox"><span><b>Desencadenantes</b> identificados y medidas de evitación.</span></li>
+        <li><input type="checkbox"><span><b>Plan de acción escrito</b> entregado o revisado (mantenimiento y crisis), adaptado al tratamiento actual.</span></li>
+        <li><input type="checkbox"><span><b>Signos de alarma</b> y a dónde acudir, con teléfono.</span></li>
+        <li><input type="checkbox"><span><b>Vacunas</b> al día y <b>actividad física</b> pactada.</span></li>
+        <li><input type="checkbox"><span><b>Comprobación (teach-back)</b>: que el paciente explique con sus palabras qué hará si empeora.</span></li>
+        <li><input type="checkbox"><span>Elección del dispositivo <b>pactada con el paciente</b> (mejora adherencia, GEMA 6.0).</span></li>
+      </ul>
+    </div>
+    <div class="card"><h3>Consejos de consulta</h3>
+      <ul style="font-size:.88rem;margin-left:1.1rem">
+        <li>Pocos mensajes por visita; repetir y reforzar en las siguientes.</li>
+        <li>Relación de confianza: dejar espacio para dudas y miedos (corticoides, dependencia del inhalador).</li>
+        <li>En adolescentes, favorecer la autonomía y recursos digitales adaptados (GEMA 6.0).</li>
+        <li>Revisar el plan en toda visita, programada o no, y tras una atención en Urgencias o un ingreso.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" id="planCard">
+    <h3>Plan de acción por escrito</h3>
+    <p class="small-note" style="margin-top:0">Rellene, revise la vista previa y exporte a PDF. Dosis y fármacos los decide el médico: la app no prescribe.</p>
+    <div class="grid2">
+      <div class="field"><label for="plTipo">Tipo de plan</label>
+        <select id="plTipo" onchange="planTipo()"><option value="asma">Asma (adulto)</option><option value="ped">Asma infantil / adolescente</option><option value="epoc">EPOC</option></select></div>
+      <div class="field"><label for="plFecha">Fecha</label><input id="plFecha" type="date"></div>
+    </div>
+    <div class="field"><label for="plNom">Paciente (opcional)</label><input id="plNom" type="text" autocomplete="off"></div>
+    <div class="field"><label for="plMant" id="lbMant">Tratamiento habitual (cada día)</label><textarea id="plMant" rows="2"></textarea></div>
+    <div class="field" data-for="asma ped"><label for="plEjer">Antes del ejercicio</label><input id="plEjer" type="text"></div>
+    <div class="field" data-for="asma ped"><label for="plPEF">PEF de aviso (opcional, L/min)</label><input id="plPEF" type="number" inputmode="numeric" min="0"></div>
+    <div class="field" data-for="asma ped"><label for="plInc">Cómo aumentar el tratamiento si empeora</label><textarea id="plInc" rows="2"></textarea></div>
+    <div class="field" data-for="asma ped"><label for="plDias">Mantener el aumento durante (días)</label><input id="plDias" type="number" inputmode="numeric" min="0"></div>
+    <div class="field"><label for="plResc" id="lbResc">Tratamiento de rescate / crisis</label><textarea id="plResc" rows="3"></textarea></div>
+    <div class="field"><label for="plCorti" id="lbCorti">Glucocorticoide oral (solo si el plan individual lo indica)</label><textarea id="plCorti" rows="2"></textarea></div>
+    <div class="field"><label for="plTel">Teléfono / dónde acudir</label><input id="plTel" type="text" placeholder="Centro de salud, teléfono; urgencias 112"></div>
+    <div class="field"><label for="plNota">Notas del médico</label><textarea id="plNota" rows="2"></textarea></div>
+    <button class="btn" type="button" onclick="exportarPlan()"><svg class="ic"><use href="#i-print"/></svg> Exportar plan en PDF</button>
+    <div class="planprev" id="planPrev" aria-live="polite"></div>
+  </div>
+</section>
+
 <section id="derivar">
   <h2><svg class="ic"><use href="#i-send"/></svg>Criterios de derivación a Neumología</h2>
 
@@ -1594,6 +1724,67 @@ function exportarInforme(){
   addEventListener('afterprint',done);setTimeout(()=>window.print(),50);
 }
 
+
+/* ---------- Educación y plan de acción ---------- */
+function eduView(v){
+  document.getElementById('eduPac').hidden=v!=='pac';document.getElementById('eduPro').hidden=v!=='pro';
+  document.getElementById('eduBtnPac').setAttribute('aria-pressed',v==='pac');document.getElementById('eduBtnPro').setAttribute('aria-pressed',v==='pro');
+}
+const PLAN_PED={resc:'Salbutamol 100 µg con cámara: 2-4 inhalaciones, una a una, agitando entre dosis (30-60 s). Se puede repetir cada 20 minutos, máximo 3 veces. Observar durante 1 hora. Nunca esperar a ver si se pasa solo.',
+ corti:'Solo si su pediatra lo ha pautado: si no mejora en 1 hora, empezar glucocorticoide oral (1 mg/kg/día; máx. 40 mg en niños y 50 mg en adolescentes) durante 3-5 días y acudir al centro de salud o a Urgencias.'};
+function planTipo(){
+  const t=document.getElementById('plTipo').value;
+  document.querySelectorAll('#planCard [data-for]').forEach(f=>f.style.display=f.dataset.for.split(' ').includes(t)?'':'none');
+  const L=(id,x)=>document.getElementById(id).textContent=x;
+  if(t==='epoc'){L('lbMant','Tratamiento habitual (cada día)');L('lbResc','Inhalador de rescate y cómo usarlo');L('lbCorti','Tratamiento del empeoramiento (solo si su médico lo ha pautado)');}
+  else{L('lbMant','Tratamiento habitual (cada día)');L('lbResc','Tratamiento de rescate / crisis (fármaco, nº de inhalaciones, máximo diario)');L('lbCorti','Glucocorticoide oral (solo si el plan individual lo indica): fármaco, dosis y días');}
+  const r=document.getElementById('plResc'),c=document.getElementById('plCorti');
+  if(t==='ped'){if(!r.value||r.dataset.auto==='1'){r.value=PLAN_PED.resc;r.dataset.auto='1';}if(!c.value||c.dataset.auto==='1'){c.value=PLAN_PED.corti;c.dataset.auto='1';}}
+  else{if(r.dataset.auto==='1'){r.value='';r.dataset.auto='0';}if(c.dataset.auto==='1'){c.value='';c.dataset.auto='0';}}
+  renderPlan();
+}
+function buildPlan(){
+  const v=id=>(document.getElementById(id)||{}).value||'';
+  const t=v('plTipo');
+  const nl=x=>esc(x).replace(/\n/g,'<br>');
+  const ln=(x,w)=>x.trim()?'<b>'+nl(x)+'</b>':'<span class="ln" style="min-width:'+(w||12)+'em">&nbsp;</span>';
+  const f=v('plFecha');const fecha=f?f.split('-').reverse().join('/'):new Date().toLocaleDateString('es-ES');
+  const titulo=t==='epoc'?'Plan de acción · EPOC':t==='ped'?'Plan de acción · Asma infantil':'Plan de acción · Asma';
+  let h='<header><div><h1>'+titulo+'</h1><div class="cs">RESPIRAAP · ES/LD CS VENTANIELLES</div></div><div class="dt">'+fecha+'</div></header>';
+  h+='<p style="margin:0 0 4pt"><b>Nombre:</b> '+(v('plNom').trim()?esc(v('plNom')):'______________________________')+'</p>';
+  const tel=v('plTel').trim()?esc(v('plTel')):'__________________ ';
+  if(t==='epoc'){
+    h+='<div class="pz v"><b class="t">VERDE · Me encuentro como siempre</b>Tomo cada día: '+ln(v('plMant'),18)+'<br>Sigo mi rutina, camino a diario y no fumo.</div>';
+    h+='<div class="pz a"><b class="t">AMARILLO · Estoy peor de lo habitual</b>Más falta de aire, más tos, esputo más abundante o con pus, o duermo mal por los síntomas.<ul><li>Uso mi inhalador de rescate: '+ln(v('plResc'),14)+'</li>'+(v('plCorti').trim()?'<li>Tratamiento pautado por mi médico: <b>'+nl(v('plCorti'))+'</b></li>':'<li>Contacto con mi centro de salud el mismo día: '+tel+'</li>')+'<li>Aviso a mi médico aunque mejore.</li></ul></div>';
+    h+='<div class="pz r"><b class="t">ROJO · EMERGENCIA</b>Falta de aire intensa en reposo o solo puedo decir frases cortas · labios azulados · confusión o mucho sueño · dolor en el pecho · no mejora con el rescate.<ul><li><b>Llamo al 112 o voy a Urgencias.</b> '+tel+'</li><li>Mientras llega la ayuda, sigo con el inhalador de rescate.</li></ul></div>';
+  }else{
+    const ped=t==='ped';
+    h+='<div class="pz v"><b class="t">VERDE · '+(ped?'Mi asma está controlada':'Asma controlada: tratamiento habitual')+'</b>Cada día tomo: '+ln(v('plMant'),18)+'<br>Antes del ejercicio tomo: '+ln(v('plEjer'),14)+'</div>';
+    h+='<div class="pz a"><b class="t">AMARILLO · Cuándo aumentar el tratamiento</b>En los últimos 7 días, ¿he tenido...?<ul><li>síntomas más de 2 veces al día</li><li>limitación del ejercicio o la actividad por el asma</li><li>despertares por la noche por el asma</li><li>necesidad de rescate más de 2 veces al día</li>'+(v('plPEF').trim()?'<li>PEF por debajo de <b>'+esc(v('plPEF'))+'</b> L/min</li>':'<li>(si mido el PEF) valor por debajo de _______ L/min</li>')+'</ul><b>Si contesto «sí» a 3 o más, mi asma no está bien controlada.</b><br>Aumento así: '+ln(v('plInc'),18)+' durante '+ln(v('plDias'),3)+' días y valoro la mejoría cada día.<br>Si no mejoro, llamo a mi médico: '+tel+'</div>';
+    h+='<div class="pz r"><b class="t">ROJO · '+(ped?'Crisis de asma en casa':'EMERGENCIA: pérdida grave del control')+'</b>'+(ped?'Señales de peligro: labios azulados · se hunden las costillas al respirar · dificultad para hablar · adormecimiento.':'Ahogo tan fuerte que solo puedo hablar con frases cortas · crisis grave · rescate necesario cada 4 horas sin mejoría.')+'<ul><li>Rescate: '+ln(v('plResc'),20)+'</li>'+(v('plCorti').trim()?'<li>Glucocorticoide oral (solo si lo ha pautado mi médico): <b>'+nl(v('plCorti'))+'</b></li>':'<li>Glucocorticoide oral: solo si mi médico lo ha indicado: ________________</li>')+'<li><b>Pido ayuda médica urgente</b> (112 / Urgencias): '+tel+'</li><li>Sigo con el rescate hasta que llegue la ayuda.</li></ul></div>';
+  }
+  if(v('plNota').trim())h+='<div class="sub">Notas del médico</div><p style="margin:0 0 4pt">'+nl(v('plNota'))+'</p>';
+  h+='<div class="sub">Consejos básicos</div><ul>'+(t==='epoc'
+    ?'<li>No fume ni esté con humo de otras personas.</li><li>Tome el tratamiento de mantenimiento todos los días; revise la técnica del inhalador en cada visita.</li><li>Vacúnese según le indique su médico y muévase cada día.</li><li>Si empeora, no espere: aplique este plan y avise.</li>'
+    :'<li>El asma es crónica e inflamatoria: no deje el tratamiento de mantenimiento aunque esté bien.</li><li>No fume ni esté en presencia de humo.</li><li>Si pierde el control, actúe: aplique este plan y, si no mejora, pida ayuda médica.</li><li>Si tiene alergia, evite lo que la desencadena.</li><li>Si necesita repetir un ciclo de corticoide oral, contacte con su médico.</li>')+'</ul>';
+  h+='<p style="margin:8pt 0 0"><b>Médico / firma:</b> ______________________________________</p>'
+   +'<footer>Plan basado en GEMA 6.0 (tablas 3.8, 5.3 y 5.4) y GOLD 2026 (plan de acción en EPOC). Debe individualizarse según el tratamiento prescrito y revisarse en cada visita. Herramienta de apoyo: no sustituye el juicio clínico.</footer>';
+  return h;
+}
+function renderPlan(){const e=document.getElementById('planPrev');if(e)e.innerHTML=buildPlan();}
+function exportarPlan(){
+  let sh=document.getElementById('printSheet');if(!sh){sh=document.createElement('div');sh.id='printSheet';document.body.append(sh);}
+  sh.innerHTML=buildPlan();
+  document.body.classList.add('pg');
+  const done=()=>{document.body.classList.remove('pg');removeEventListener('afterprint',done);};
+  addEventListener('afterprint',done);setTimeout(()=>window.print(),50);
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const d=document.getElementById('plFecha');if(d&&!d.value)d.value=new Date().toISOString().slice(0,10);
+  document.querySelectorAll('#planCard input,#planCard textarea').forEach(e=>e.addEventListener('input',()=>{if(e.dataset.auto)e.dataset.auto='0';renderPlan();}));
+  planTipo();
+});
+
 function copiarResumen() {
   if (navigator.clipboard) {
     navigator.clipboard.writeText(window._resumen || '').then(() => {
@@ -1756,6 +1947,31 @@ function gliLMS(sex,f,age,hCm,eth){
 }
 function gliZ(x,p){return p.L===0?Math.log(x/p.M)/p.S:(Math.pow(x/p.M,p.L)-1)/(p.L*p.S);}
 function gliLLN(p){return p.M*Math.pow(1-1.645*p.L*p.S,1/p.L);}
+function ctrlSpiro(){
+  const f0=parseFloat(document.getElementById('ctF0').value),f1=parseFloat(document.getElementById('ctF1').value);
+  const d0=document.getElementById('ctD0').value,d1=document.getElementById('ctD1').value;
+  const R=document.getElementById('ctrlResult');
+  if(!f0||!f1||f0<=0||f1<=0){R.innerHTML='<div class="result warn">Introduce los dos valores de FEV1 (ml).</div>';return;}
+  const d=f1-f0,pct=d/f0*100,sg=d>0?'+':'';
+  let out='<div class="result"><strong>Cambio: '+sg+Math.round(d)+' ml ('+sg+pct.toFixed(1).replace('.',',')+' %)</strong></div>';
+  let yrs=null;
+  if(d0&&d1){const days=(new Date(d1)-new Date(d0))/864e5;
+    if(days<=0){out+='<div class="result warn">La fecha actual debe ser posterior a la anterior.</div>';R.innerHTML=out;return;}
+    yrs=days/365.25;out+='<div class="result">Intervalo: '+(yrs*12).toFixed(1).replace('.',',')+' meses.'+(yrs>=0.5?' Ritmo: '+(d/yrs>0?'+':'')+Math.round(d/yrs)+' ml/año.':' Con menos de 6 meses no se calcula el ritmo anual.')+'</div>';}
+  const big=Math.abs(pct)>=12&&Math.abs(d)>=200;
+  if(yrs!==null&&yrs>=0.75){
+    if(pct<=-15)out+='<div class="result danger"><strong>Descenso ≥ 15 %</strong> entre pruebas anuales: relevante. Confirma con otra espirometría, revisa técnica, adherencia, exacerbaciones y tabaquismo.</div>';
+    else if(d/yrs<=-40)out+='<div class="result warn"><strong>Descenso de '+Math.round(-d/yrs)+' ml/año</strong>: por encima de lo esperado en pulmón sano (&gt; 30-40 ml/año). Mira la tendencia en varias mediciones.</div>';
+    else if(pct>=12&&d>=200)out+='<div class="result success"><strong>Mejoría relevante</strong> (≥ 12 % y ≥ 200 ml).</div>';
+    else out+='<div class="result success">Dentro de la variabilidad esperada entre pruebas anuales. No hay evidencia de descenso excesivo con estas dos pruebas.</div>';
+  } else {
+    if(big&&d<0)out+='<div class="result danger"><strong>Descenso significativo</strong> (≥ 12 % y ≥ 200 ml) en poco tiempo: más que la variabilidad de la prueba. Repite si hay duda y busca descompensación o fallo de técnica.</div>';
+    else if(big&&d>0)out+='<div class="result success"><strong>Mejoría significativa</strong> (≥ 12 % y ≥ 200 ml), mayor que la variabilidad de la prueba.</div>';
+    else out+='<div class="result">Dentro de la variabilidad de la prueba (no cumple ≥ 12 % y ≥ 200 ml).</div>';
+  }
+  if(!d0||!d1)out+='<div class="result warn">Sin fechas no puedo distinguir un cambio a corto plazo de uno interanual: he aplicado el criterio a corto plazo.</div>';
+  R.innerHTML=out;
+}
 function interpSpiroPed(){
   const out=document.getElementById('spiroPedResult');
   const sex=document.getElementById('pSex').value,eth=parseInt(document.getElementById('pEth').value);
