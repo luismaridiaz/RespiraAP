@@ -327,7 +327,7 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
 <header class="top">
   <div class="brand">
     <div class="logo"><svg class="ic"><use href="#i-lungs"/></svg></div>
-    <div><h1>RespiraAP</h1><p>EPOC · ASMA · ATENCIÓN PRIMARIA</p><p class="brand-cs">ES/IM/LD CS VENTANIELLES</p></div>
+    <div><h1>RespiraAP</h1><p>EPOC · ASMA · ATENCIÓN PRIMARIA</p><p class="brand-cs">ES/AN/IM/LD CS VENTANIELLES</p></div>
     <button class="theme-btn" id="themeBtn" aria-label="Cambiar entre tema claro y oscuro" title="Claro / oscuro"><svg class="ic"><use href="#i-moon"/></svg></button>
   </div>
   <nav id="nav" role="tablist" aria-label="Secciones">
@@ -1487,6 +1487,164 @@ catQuestions.forEach((q, i) => {
   catContainer.appendChild(div);
 });
 
+/* ====================================================================
+   MOTOR DE CÁLCULO (sin DOM). La interfaz solo lee campos, llama aquí y pinta.
+   makeEngine(mut) fabrica una copia con constantes alteradas: lo usa el autotest
+   para comprobar que los tests detectan errores de umbral, factor, unidad o redondeo.
+   ==================================================================== */
+function makeEngine(mut){
+  const K=Object.assign({
+    catBajo:10,catMedio:20,catAlto:30,
+    actBien:20,actParcial:16,actTotal:25,
+    cociente:0.70,mmrcB:2,catB:10,eos:300,
+    revPct:12,revMl:200,
+    zLIN:1.645,zCorte:-1.64,bdBasal:12,bdTeor:9,ml:1000,
+    thMayor:[20,35,50],thMenor:[30,45,60],pcLeve:3,pcMod:6,satAlta:94,satBaja:91,
+    neb:0.15,nebMin:2,nebMax:5,pred1:1,pred2:2,predMax:40,dexaLo:0.3,dexaHi:0.6,dexaMax:12,mgLo:40,mgHi:50,mgMax:2000,
+    ctPct:12,ctMl:200,ctCaida:-15,ctRitmo:-40,diasAnio:365.25,ctAnual:0.75,ctRitmoMin:0.5,
+    redondeo:'round'
+  },mut||{});
+  const E={K};
+  /* --- cuestionarios --- */
+  E.catClass=function(total){
+    if(total<K.catBajo)return{msg:'Impacto bajo',cls:'success',nivel:0};
+    if(total<=K.catMedio)return{msg:'Impacto medio',cls:'warn',nivel:1};
+    if(total<=K.catAlto)return{msg:'Impacto alto',cls:'warn',nivel:2};
+    return{msg:'Impacto muy alto',cls:'danger',nivel:3};
+  };
+  E.actClass=function(total){
+    if(total>=K.actBien)return{msg:total===K.actTotal?'Asma totalmente controlada':'Asma bien controlada',cls:'success',nivel:0};
+    if(total>=K.actParcial)return{msg:'Parcialmente controlada',cls:'warn',nivel:1};
+    return{msg:'Mal controlada',cls:'danger',nivel:2};
+  };
+  /* --- EPOC --- */
+  E.epocDiag=function(ratio){
+    if(ratio&&ratio<K.cociente)return'epoc';
+    if(ratio>=K.cociente)return'noobs';
+    return'';
+  };
+  E.epocGrupo=function(mmrc,exac,cat){
+    const sint=mmrc>=K.mmrcB||(cat!==null&&cat>=K.catB);
+    if(exac>=1)return'E';
+    if(sint)return'B';
+    return'A';
+  };
+  E.epocICS=function(eos){return eos>=K.eos;};
+  /* --- asma del adulto: decisión de escalón (los textos están en la interfaz) --- */
+  E.asma=function(exac,saba,actual,act){
+    let idx=(exac>=1||saba===3)?1:0;
+    if(act!==null&&act<K.actBien)idx=Math.max(idx,1);
+    const controlado=exac===0&&(act!==null?act>=K.actBien:saba<=1);
+    if(actual===0)return{modo:'inicial',idx,controlado};
+    const cur=Math.min(actual-1,3);
+    if(controlado)return{modo:'mantener',idx,cur,controlado};
+    const nxt=Math.min(cur+1,3);
+    return{modo:'subir',idx,cur,nxt,derivar:cur===3,controlado};
+  };
+  /* --- espirometría del adulto --- */
+  E.spiro=function(ratio,pre,post){
+    if(!ratio)return{estado:'sin'};
+    if(!(ratio<K.cociente))return{estado:'normal'};
+    const r={estado:'obst'};
+    if(pre&&post){
+      const delta=post-pre;
+      const pct=pre?(delta/pre)*100:0;
+      r.delta=delta;r.pct=pct;r.rev=(pct>=K.revPct&&delta>=K.revMl);
+    }
+    return r;
+  };
+  /* --- unidades y redondeo --- */
+  E.mlToL=function(ml){return ml/K.ml;};
+  E.lToMl=function(l){return l*K.ml;};
+  E.fmt1=function(n){
+    const r=K.redondeo==='floor'?Math.floor(n*10)/10:K.redondeo==='trunc'?Math.trunc(n*10)/10:Math.round(n*10)/10;
+    return r.toString().replace('.',',');
+  };
+  /* --- crisis de asma en el niño (Pulmonary Score + SaO2 + dosis) --- */
+  E.crisis=function(ge6,fr,sib,ecm,sat,peso){
+    if(isNaN(fr))return null;
+    const th=ge6?K.thMayor:K.thMenor;
+    const pf=fr<=th[0]?0:fr<=th[1]?1:fr<=th[2]?2:3;
+    if(sib===0&&ecm>=2)sib=3;
+    const score=pf+sib+ecm;
+    let g=score<=K.pcLeve?0:score<=K.pcMod?1:2;
+    let gs=null;
+    if(!isNaN(sat)){gs=sat>K.satAlta?0:sat>=K.satBaja?1:2;g=Math.max(g,gs);}
+    let dosis=null;
+    if(!isNaN(peso)&&peso>0){
+      dosis={
+        pred1:Math.min(peso*K.pred1,K.predMax),pred2:Math.min(peso*K.pred2,K.predMax),
+        neb:Math.min(Math.max(peso*K.neb,K.nebMin),K.nebMax),
+        dexaLo:Math.min(peso*K.dexaLo,K.dexaMax),dexaHi:Math.min(peso*K.dexaHi,K.dexaMax),
+        mgLo:Math.min(peso*K.mgLo,K.mgMax),mgHi:Math.min(peso*K.mgHi,K.mgMax)
+      };
+    }
+    return{pf,sib,score,g,gs,dosis};
+  };
+  /* --- GLI-2012 (3-20 años) --- */
+  E.gliLMS=function(sex,f,age,hCm,eth){
+    const o=GLI[sex+f],c=o.c;
+    let i=Math.floor((age-o.a)/0.25);if(i<0)i=0;if(i>=o.n)i=o.n-1;
+    const t=(age-(o.a+i*0.25))/0.25,r=o.r[i];
+    const Ls=r[0]+(r[1]-r[0])*t,Ms=r[2]+(r[3]-r[2])*t,Ss=r[4]+(r[5]-r[4])*t;
+    const L=c[13]+c[14]*Math.log(age)+Ls;
+    const eM=eth>=2?c[eth+1]:0,eS=eth>=2?c[eth+7]:0;
+    const M=Math.exp(c[0]+c[1]*Math.log(hCm)+c[2]*Math.log(age)+eM+Ms);
+    const S=Math.exp(c[7]+c[8]*Math.log(age)+eS+Ss);
+    return{L,M,S};
+  };
+  E.gliZ=function(x,p){return p.L===0?Math.log(x/p.M)/p.S:(Math.pow(x/p.M,p.L)-1)/(p.L*p.S);};
+  E.gliLLN=function(p){return p.M*Math.pow(1-K.zLIN*p.L*p.S,1/p.L);};
+  E.pedSpiro=function(sex,eth,age,ht,fev,fvc,post){
+    const pe=E.gliLMS(sex,'FEV1',age,ht,eth),pv=E.gliLMS(sex,'FVC',age,ht,eth),pr=E.gliLMS(sex,'FEV1FVC',age,ht,eth);
+    const e=E.mlToL(fev),v=E.mlToL(fvc),ratio=e/v;
+    const zE=E.gliZ(e,pe),zV=E.gliZ(v,pv),zR=E.gliZ(ratio,pr);
+    const R={pe,pv,pr,e,v,ratio,zE,zV,zR,obst:zR<K.zCorte,fevBajo:zE<K.zCorte,fvcBaja:zV<K.zCorte,bd:null};
+    if(!isNaN(post)&&post>0){
+      const d=(post-fev)/fev*100,dt=(E.mlToL(post)-e)/pe.M*100;
+      R.bd={d,dt,pos:d>=K.bdBasal||dt>=K.bdTeor};
+    }
+    return R;
+  };
+  /* --- control espirométrico (dos mediciones de FEV1 en ml) --- */
+  E.ctrl=function(f0,f1,d0,d1){
+    if(!f0||!f1||f0<=0||f1<=0)return{err:'valores'};
+    const d=f1-f0,pct=d/f0*100;
+    const R={d,pct,yrs:null,ritmo:null,sinFechas:!(d0&&d1)};
+    if(d0&&d1){
+      const days=(new Date(d1)-new Date(d0))/864e5;
+      if(days<=0){R.err='fechas';return R;}
+      R.yrs=days/K.diasAnio;R.ritmo=d/R.yrs;R.ritmoOk=R.yrs>=K.ctRitmoMin;
+    }
+    const big=Math.abs(pct)>=K.ctPct&&Math.abs(d)>=K.ctMl;
+    if(R.yrs!==null&&R.yrs>=K.ctAnual){
+      if(pct<=K.ctCaida)R.cat='caida';
+      else if(d/R.yrs<=K.ctRitmo)R.cat='ritmo';
+      else if(pct>=K.ctPct&&d>=K.ctMl)R.cat='mejora';
+      else R.cat='estable';
+    }else{
+      if(big&&d<0)R.cat='cortoBaja';
+      else if(big&&d>0)R.cat='cortoSube';
+      else R.cat='cortoVar';
+    }
+    return R;
+  };
+  /* --- simulador de la curva volumen-tiempo (parámetros S = {FVC,PEF,p,slow,cut}) --- */
+  E.sx=function(S){
+    const tp=S.slow?0.45:0.08,FVC=S.FVC,p=S.p;
+    let PEF=S.slow?S.PEF*0.9:S.PEF;PEF=Math.min(PEF,0.45*FVC*3/(2*tp));
+    const vp=2*PEF*tp/3,D=FVC-vp;
+    const V=t=>{if(t<=0)return 0;if(t<=tp)return PEF*(t-(tp/3)*(1-Math.pow(1-t/tp,3)));
+      const inner=Math.pow(D,1-p)+(t-tp)*PEF*(p-1)/Math.pow(D,p);return FVC-Math.pow(inner,1/(1-p));};
+    const T=S.cut?1.6:12,t0=tp-V(tp)/PEF,fvc=V(T),fev=V(t0+1);
+    const tv=v=>{let lo=0,hi=T;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(V(m)<v)lo=m;else hi=m;}return hi;};
+    const fef=0.5*fvc/(tv(0.75*fvc)-tv(0.25*fvc));
+    return{V,T,tp,PEF,t0,fvc,fev,fef,vext:V(t0),naive:V(1),plateau:(V(T)-V(T-1))*1000};
+  };
+  return E;
+}
+const RespEngine=makeEngine();
+
 let lastCAT=null, lastACT=null;
 function calcCAT() {
   let total = 0;
@@ -1495,12 +1653,8 @@ function calcCAT() {
     if (v === '') { lastCAT = null; document.getElementById('catResult').innerHTML = '<div class="result warn">Faltan respuestas: contesta las 8 preguntas.</div>'; return; }
     total += parseInt(v);
   }
-  let msg, cls;
   lastCAT = total;
-  if (total < 10) { msg = "Impacto bajo"; cls = 'success'; }
-  else if (total <= 20) { msg = "Impacto medio"; cls = 'warn'; }
-  else if (total <= 30) { msg = "Impacto alto"; cls = 'warn'; }
-  else { msg = "Impacto muy alto"; cls = 'danger'; }
+  const _c = RespEngine.catClass(total), msg = _c.msg, cls = _c.cls;
   document.getElementById('catResult').innerHTML =
     `<div class="result ${cls}"><strong>CAT = ${total}</strong> · ${msg}</div>`;
 }
@@ -1513,15 +1667,12 @@ function evalEPOC() {
   const ratio = parseFloat(document.getElementById('fevfvc').value) || 0;
 
   let diag = '';
-  if (ratio && ratio < 0.70) diag = '<span class="badge epoc">Obstrucción confirmada · EPOC</span>';
-  else if (ratio >= 0.70) diag = '<span class="badge danger">Sin obstrucción · reconsiderar diagnóstico</span>';
+  const _dg = RespEngine.epocDiag(ratio);
+  if (_dg === 'epoc') diag = '<span class="badge epoc">Obstrucción confirmada · EPOC</span>';
+  else if (_dg === 'noobs') diag = '<span class="badge danger">Sin obstrucción · reconsiderar diagnóstico</span>';
 
-  let grupo;
   const cat = lastCAT;
-  const sint = mmrc >= 2 || (cat !== null && cat >= 10);
-  if (exac >= 1) grupo = 'E';
-  else if (sint) grupo = 'B';
-  else grupo = 'A';
+  const grupo = RespEngine.epocGrupo(mmrc, exac, cat);
 
   let tto, ejemplos;
   if (grupo === 'A') {
@@ -1531,7 +1682,7 @@ function evalEPOC() {
     tto = 'LABA + LAMA.';
     ejemplos = 'Spiolto, Anoro, Ultibro, Duaklir, Brimica.';
   } else {
-    if (eos >= 300) {
+    if (RespEngine.epocICS(eos)) {
       tto = 'LABA + LAMA + ICS (eosinofilia ≥ 300/µL).';
       ejemplos = 'Triple terapia: Trelegy Ellipta, Trimbow.';
     } else {
@@ -1540,7 +1691,7 @@ function evalEPOC() {
     }
   }
 
-  let alertaICS = eos >= 300
+  let alertaICS = RespEngine.epocICS(eos)
     ? '<div class="alert-critical">Eosinofilia ≥ 300/µL: valorar añadir ICS (Trelegy Ellipta, Trimbow).</div>'
     : '';
 
@@ -1583,10 +1734,7 @@ function calcACT() {
     total += parseInt(v);
   }
   lastACT = total;
-  let msg, cls;
-  if (total >= 20) { msg = total === 25 ? "Asma totalmente controlada" : "Asma bien controlada"; cls = 'success'; }
-  else if (total >= 16) { msg = "Parcialmente controlada"; cls = 'warn'; }
-  else { msg = "Mal controlada"; cls = 'danger'; }
+  const _a = RespEngine.actClass(total), msg = _a.msg, cls = _a.cls;
   document.getElementById('actResult').innerHTML =
     `<div class="result ${cls}"><strong>ACT = ${total}</strong> · ${msg}</div>`;
 }
@@ -1604,22 +1752,20 @@ function evalAsma() {
     {n:'Escalón 4', t:'GCI dosis media + LABA (MART si hay exacerbaciones). Si sigue sin control, valorar triple con LAMA sin retrasar el fenotipado.', e:'Budesonida/formoterol o beclometasona/formoterol a dosis media; triple (Trimbow, Trelegy, Enerzair) según ficha técnica.'},
     {n:'Escalón 5-6', t:'GCI dosis alta + LABA + LAMA y derivar a unidad de asma grave para fenotipar y valorar biológico (escalón 6).', e:'Tiotropio (Spiriva Respimat) o triple; biológicos hospitalarios.'}
   ];
-  let idx = (exac >= 1 || saba === 3) ? 1 : 0;
-  if (act !== null && act < 20) idx = Math.max(idx, 1);
-  const controlado = exac === 0 && (act !== null ? act >= 20 : saba <= 1);
+  const D = RespEngine.asma(exac, saba, actual, act);
   let paso, tto, ejemplos, extra = '';
-  if (actual === 0) {
-    ({n:paso, t:tto, e:ejemplos} = P[idx]);
+  if (D.modo === 'inicial') {
+    ({n:paso, t:tto, e:ejemplos} = P[D.idx]);
     extra = 'Tratamiento inicial según síntomas y riesgo de exacerbación. SABA solo está desaconsejado en el adulto.';
   } else {
-    const cur = Math.min(actual - 1, 3);
-    if (controlado) {
+    const cur = D.cur;
+    if (D.modo === 'mantener') {
       paso = P[cur].n + ' (actual)';
       tto = 'Control adecuado: mantener. Si lleva ≥ 3 meses controlado, valorar reducir de forma prudente; no retirar por completo el GCI. Objetivo: remisión clínica.';
       ejemplos = '';
     } else {
-      const nxt = Math.min(cur + 1, 3);
-      paso = cur === 3 ? 'Escalón 5-6 · derivar' : P[nxt].n;
+      const nxt = D.nxt;
+      paso = D.derivar ? 'Escalón 5-6 · derivar' : P[nxt].n;
       tto = P[nxt].t;
       ejemplos = P[nxt].e;
       extra = 'Antes de subir: confirmar diagnóstico, adherencia, técnica inhalatoria, rescate, desencadenantes y comorbilidad (rinitis, reflujo, obesidad, tabaco). No subir de forma automática.';
@@ -1652,13 +1798,13 @@ function interpSpiro() {
   const post = parseInt(document.getElementById('fev1post').value) || 0;
 
   let out = '';
-  if (!ratio) { out = '<div class="result warn">Introduce el cociente FEV1/FVC post-BD.</div>'; }
-  else if (ratio < 0.70) {
+  const _s = RespEngine.spiro(ratio, pre, post);
+  if (_s.estado === 'sin') { out = '<div class="result warn">Introduce el cociente FEV1/FVC post-BD.</div>'; }
+  else if (_s.estado === 'obst') {
     out = '<div class="result danger"><strong>Obstrucción al flujo aéreo</strong> (FEV1/FVC < 0,70) → compatible con EPOC.</div>';
     if (pre && post) {
-      const delta = post - pre;
-      const pct = pre ? (delta / pre) * 100 : 0;
-      if (pct >= 12 && delta >= 200) {
+      const delta = _s.delta, pct = _s.pct;
+      if (_s.rev) {
         out += '<div class="result warn"><strong>Reversibilidad significativa</strong> (↑ ' + delta + ' ml, ' + pct.toFixed(1) + '%) → orienta a asma o EPOC con componente reversible.</div>';
       } else {
         out += '<div class="result">Reversibilidad no significativa (↑ ' + delta + ' ml, ' + pct.toFixed(1) + '%).</div>';
@@ -1710,7 +1856,7 @@ function exportarInforme(){
   const d=window._informe;if(!d)return;
   let sh=document.getElementById('printSheet');if(!sh){sh=document.createElement('div');sh.id='printSheet';document.body.append(sh);}
   const nl=t=>esc(t).replace(/\n/g,'<br>');
-  let h='<header><div><h1>Informe de derivación · resumen</h1><div class="cs">RESPIRAAP · ES/IM/LD CS VENTANIELLES</div></div><div class="dt">'+d.fecha+'</div></header>'
+  let h='<header><div><h1>Informe de derivación · resumen</h1><div class="cs">RESPIRAAP · ES/AN/IM/LD CS VENTANIELLES</div></div><div class="dt">'+d.fecha+'</div></header>'
    +'<p style="margin:0 0 6pt"><b>Paciente / NHC:</b> ______________________________________ &nbsp; <b>Edad:</b> ________</p>'
    +'<div class="sub">Motivo de derivación</div><p style="margin:0 0 6pt">'+nl(d.motivo)+'</p>'
    +'<div class="sub">Notas</div><p style="margin:0 0 6pt">'+(d.notas?nl(d.notas):'(sin notas)')+'</p>';
@@ -1751,7 +1897,7 @@ function buildPlan(){
   const ln=(x,w)=>x.trim()?'<b>'+nl(x)+'</b>':'<span class="ln" style="min-width:'+(w||12)+'em">&nbsp;</span>';
   const f=v('plFecha');const fecha=f?f.split('-').reverse().join('/'):new Date().toLocaleDateString('es-ES');
   const titulo=t==='epoc'?'Plan de acción · EPOC':t==='ped'?'Plan de acción · Asma infantil':'Plan de acción · Asma';
-  let h='<header><div><h1>'+titulo+'</h1><div class="cs">RESPIRAAP · ES/IM/LD CS VENTANIELLES</div></div><div class="dt">'+fecha+'</div></header>';
+  let h='<header><div><h1>'+titulo+'</h1><div class="cs">RESPIRAAP · ES/AN/IM/LD CS VENTANIELLES</div></div><div class="dt">'+fecha+'</div></header>';
   h+='<p style="margin:0 0 4pt"><b>Nombre:</b> '+(v('plNom').trim()?esc(v('plNom')):'______________________________')+'</p>';
   const tel=v('plTel').trim()?esc(v('plTel')):'__________________ ';
   if(t==='epoc'){
@@ -1903,29 +2049,24 @@ function evalCrisisPed(){
   const peso=parseFloat(document.getElementById('pcPeso').value);
   const out=document.getElementById('pcResult');
   if(isNaN(fr)){out.innerHTML='<div class="result warn">Introduce la frecuencia respiratoria.</div>';return;}
-  const th=ge6?[20,35,50]:[30,45,60];
-  const pf=fr<=th[0]?0:fr<=th[1]?1:fr<=th[2]?2:3;
-  if(sib===0&&ecm>=2)sib=3;
-  const score=pf+sib+ecm;
-  let g=score<=3?0:score<=6?1:2;
-  let gs=null;
-  if(!isNaN(sat)){gs=sat>94?0:sat>=91?1:2;g=Math.max(g,gs);}
+  const C=RespEngine.crisis(ge6,fr,sib,ecm,sat,peso);
+  const score=C.score,g=C.g,gs=C.gs;
   const nom=['Crisis leve','Crisis moderada','Crisis grave'][g];
   const cls=['success','warn','danger'][g];
-  const f=n=>(Math.round(n*10)/10).toString().replace('.',',');
+  const f=RespEngine.fmt1;
   let t='';
   if(g===0){t='<li>Salbutamol con cámara: 2-4 pulsaciones (100 µg); reevaluar a los 15 min y repetir cada 20 min durante la 1.ª hora si precisa.</li><li>Corticoide oral si la respuesta es insuficiente o hay antecedente de crisis graves (en este caso, precoz).</li>';}
   else if(g===1){t='<li>Salbutamol con cámara: 6-8 pulsaciones cada 20 min, hasta 3 tandas; reevaluar a los 15 min tras cada una (alternativa: nebulizado 0,15 mg/kg).</li><li>Corticoide oral precoz: prednisolona/prednisona 1 mg/kg (máx. 40 mg) 3-5 días, o dexametasona 0,3-0,6 mg/kg una dosis.</li><li>Si no responde al SABA: añadir ipratropio cada 20 min en las 2 primeras horas.</li>';}
   else{t='<li>Oxígeno hasta SaO2 94-98 %.</li><li>Salbutamol con cámara: 10 pulsaciones + ipratropio 2-4 pulsaciones (20 µg) cada 20 min, hasta 3 dosis; o nebulizado (salbutamol 0,15 mg/kg, máx. 5 mg + ipratropio 250 µg si &lt; 30 kg o 500 µg si ≥ 30 kg).</li><li>Corticoide: prednisolona/prednisona 2 mg/kg (máx. 40-50 mg), o dexametasona 0,6 mg/kg, oral o IV.</li><li>Sulfato de magnesio IV 40-50 mg/kg (máx. 2 g) en 20-30 min si la respuesta es insuficiente (hospital).</li><li><b>Derivar a hospital en ambulancia medicalizada</b>, acompañado por sanitarios.</li>';}
   let dosis='';
-  if(!isNaN(peso)&&peso>0){
-    const pred1=Math.min(peso*1,40), pred2=Math.min(peso*2,40);
-    const neb=Math.min(Math.max(peso*0.15,2),5);
+  if(C.dosis){
+    const pred1=C.dosis.pred1, pred2=C.dosis.pred2;
+    const neb=C.dosis.neb;
     dosis='<div style="margin-top:.5rem;font-size:.85rem"><b>Dosis para '+f(peso)+' kg:</b> '
       +(g===2?'prednisolona 2 mg/kg = '+f(pred2)+' mg (máx. 40 mg en niño, 50 en adolescente)':'prednisolona 1 mg/kg = '+f(pred1)+' mg (máx. 40 mg)')
-      +' · dexametasona 0,3-0,6 mg/kg = '+f(Math.min(peso*0.3,12))+'-'+f(Math.min(peso*0.6,12))+' mg (máx. 12 mg)'
+      +' · dexametasona 0,3-0,6 mg/kg = '+f(C.dosis.dexaLo)+'-'+f(C.dosis.dexaHi)+' mg (máx. 12 mg)'
       +' · salbutamol nebulizado = '+f(neb)+' mg (diluir hasta 3 ml)'
-      +(g===2?' · magnesio IV = '+f(Math.min(peso*40,2000))+'-'+f(Math.min(peso*50,2000))+' mg':'')+'.</div>';
+      +(g===2?' · magnesio IV = '+f(C.dosis.mgLo)+'-'+f(C.dosis.mgHi)+' mg':'')+'.</div>';
   }
   const satNote=(!isNaN(sat)&&sat<94)?'<div style="margin-top:.4rem;font-size:.85rem"><b>SaO2 &lt; 94 %:</b> administrar oxígeno para mantenerla entre 94 y 98 %. Una SaO2 &lt; 92 % tras el tratamiento inicial indica hospitalización.</div>':'';
   const pre=ge6?'':'<div style="margin-top:.4rem;font-size:.85rem">Menor de 6 años: los corticoides sistémicos en sibilancias víricas leves-moderadas tienen eficacia discutida; reservarlos para las crisis más graves.</div>';
@@ -1934,42 +2075,29 @@ function evalCrisisPed(){
 
 
 /* ---------- Espirometría en el niño · GLI-2012 ---------- */
-const GLI={"1FEV1":{"c":[-10.342,2.2196,0.0574,-0.1589,-0.0351,-0.0881,-0.0708,-2.3268,0.0798,0.1096,-0.3973,0.0327,0.0114,0.8866,0.085],"r":[[0.0,0.0,-0.1133,-0.1073,0.2143,0.2043],[0.0,0.0,-0.1073,-0.1011,0.2043,0.1954],[0.0,0.0,-0.1011,-0.0951,0.1954,0.1872],[0.0,0.0,-0.0951,-0.0893,0.1872,0.1794],[0.0,0.0,-0.0893,-0.0841,0.1794,0.1721],[0.0,0.0,-0.0841,-0.0799,0.1721,0.1653],[0.0,0.0,-0.0799,-0.0769,0.1653,0.1592],[0.0,0.0,-0.0769,-0.0752,0.1592,0.1535],[0.0,0.0,-0.0752,-0.075,0.1535,0.1479],[0.0,0.0,-0.075,-0.0758,0.1479,0.1421],[0.0,0.0,-0.0758,-0.0771,0.1421,0.1356],[0.0,0.0,-0.0771,-0.0787,0.1356,0.1285],[0.0,0.0,-0.0787,-0.0803,0.1285,0.1205],[0.0,0.0,-0.0803,-0.0816,0.1205,0.1115],[0.0,0.0,-0.0816,-0.0823,0.1115,0.1016],[0.0,0.0,-0.0823,-0.0822,0.1016,0.0912],[0.0,0.0,-0.0822,-0.0815,0.0912,0.0801],[0.0,0.0,-0.0815,-0.0804,0.0801,0.0685],[0.0,0.0,-0.0804,-0.0792,0.0685,0.0565],[0.0,0.0,-0.0792,-0.0778,0.0565,0.0439],[0.0,0.0,-0.0778,-0.0763,0.0439,0.0308],[0.0,0.0,-0.0763,-0.0745,0.0308,0.0174],[0.0,0.0,-0.0745,-0.0721,0.0174,0.0039],[0.0,0.0,-0.0721,-0.0691,0.0039,-0.0092],[0.0,0.0,-0.0691,-0.0658,-0.0092,-0.021],[0.0,0.0,-0.0658,-0.0622,-0.021,-0.0313],[0.0,0.0,-0.0622,-0.0586,-0.0313,-0.0397],[0.0,0.0,-0.0586,-0.0549,-0.0397,-0.0461],[0.0,0.0,-0.0549,-0.0513,-0.0461,-0.0504],[0.0,0.0,-0.0513,-0.0476,-0.0504,-0.0528],[0.0,0.0,-0.0476,-0.0437,-0.0528,-0.0535],[0.0,0.0,-0.0437,-0.0395,-0.0535,-0.0525],[0.0,0.0,-0.0395,-0.035,-0.0525,-0.0503],[0.0,0.0,-0.035,-0.0299,-0.0503,-0.0472],[0.0,0.0,-0.0299,-0.0241,-0.0472,-0.0432],[0.0,0.0,-0.0241,-0.0176,-0.0432,-0.0387],[0.0,0.0,-0.0176,-0.0101,-0.0387,-0.0339],[0.0,0.0,-0.0101,-0.0019,-0.0339,-0.029],[0.0,0.0,-0.0019,0.0071,-0.029,-0.0243],[0.0,0.0,0.0071,0.0169,-0.0243,-0.0199],[0.0,0.0,0.0169,0.0274,-0.0199,-0.0162],[0.0,0.0,0.0274,0.0384,-0.0162,-0.013],[0.0,0.0,0.0384,0.0497,-0.013,-0.0107],[0.0,0.0,0.0497,0.0612,-0.0107,-0.0091],[0.0,0.0,0.0612,0.0728,-0.0091,-0.0083],[0.0,0.0,0.0728,0.0844,-0.0083,-0.0084],[0.0,0.0,0.0844,0.0958,-0.0084,-0.0092],[0.0,0.0,0.0958,0.1068,-0.0092,-0.0108],[0.0,0.0,0.1068,0.1175,-0.0108,-0.0131],[0.0,0.0,0.1175,0.1276,-0.0131,-0.016],[0.0,0.0,0.1276,0.1371,-0.016,-0.0195],[0.0,0.0,0.1371,0.146,-0.0195,-0.0234],[0.0,0.0,0.146,0.1542,-0.0234,-0.0278],[0.0,0.0,0.1542,0.1616,-0.0278,-0.0324],[0.0,0.0,0.1616,0.1684,-0.0324,-0.0372],[0.0,0.0,0.1684,0.1744,-0.0372,-0.0421],[0.0,0.0,0.1744,0.1798,-0.0421,-0.0471],[0.0,0.0,0.1798,0.1845,-0.0471,-0.052],[0.0,0.0,0.1845,0.1887,-0.052,-0.0568],[0.0,0.0,0.1887,0.1924,-0.0568,-0.0614],[0.0,0.0,0.1924,0.1956,-0.0614,-0.0659],[0.0,0.0,0.1956,0.1984,-0.0659,-0.0702],[0.0,0.0,0.1984,0.2008,-0.0702,-0.0743],[0.0,0.0,0.2008,0.2029,-0.0743,-0.0781],[0.0,0.0,0.2029,0.2046,-0.0781,-0.0816],[0.0,0.0,0.2046,0.206,-0.0816,-0.0848],[0.0,0.0,0.206,0.2072,-0.0848,-0.0876],[0.0,0.0,0.2072,0.2081,-0.0876,-0.0901],[0.0,0.0,0.2081,0.2087,-0.0901,-0.0922],[0.0,0.0,0.2087,0.209,-0.0922,-0.094],[0.0,0.0,0.209,0.2092,-0.094,-0.0954],[0.0,0.0,0.2092,0.2091,-0.0954,-0.0965]],"a":3.0,"n":72},"1FVC":{"c":[-11.2281,2.4135,0.0865,-0.1684,-0.0405,-0.1177,-0.0825,-2.2963,0.0718,0.0794,-0.46,0.0325,-0.0503,0.9481,0.0],"r":[[0.0,0.0,-0.0938,-0.0888,0.2986,0.2785],[0.0,0.0,-0.0888,-0.0836,0.2785,0.2598],[0.0,0.0,-0.0836,-0.0783,0.2598,0.2425],[0.0,0.0,-0.0783,-0.0731,0.2425,0.2263],[0.0,0.0,-0.0731,-0.0683,0.2263,0.2109],[0.0,0.0,-0.0683,-0.0642,0.2109,0.1963],[0.0,0.0,-0.0642,-0.0611,0.1963,0.1824],[0.0,0.0,-0.0611,-0.0589,0.1824,0.1691],[0.0,0.0,-0.0589,-0.0578,0.1691,0.1562],[0.0,0.0,-0.0578,-0.0576,0.1562,0.1439],[0.0,0.0,-0.0576,-0.0581,0.1439,0.1318],[0.0,0.0,-0.0581,-0.0591,0.1318,0.1202],[0.0,0.0,-0.0591,-0.0605,0.1202,0.1088],[0.0,0.0,-0.0605,-0.0618,0.1088,0.0978],[0.0,0.0,-0.0618,-0.0627,0.0978,0.0871],[0.0,0.0,-0.0627,-0.0632,0.0871,0.0766],[0.0,0.0,-0.0632,-0.0633,0.0766,0.0665],[0.0,0.0,-0.0633,-0.0631,0.0665,0.0567],[0.0,0.0,-0.0631,-0.0628,0.0567,0.0472],[0.0,0.0,-0.0628,-0.0622,0.0472,0.0381],[0.0,0.0,-0.0622,-0.0613,0.0381,0.0292],[0.0,0.0,-0.0613,-0.0598,0.0292,0.0207],[0.0,0.0,-0.0598,-0.0576,0.0207,0.0126],[0.0,0.0,-0.0576,-0.0547,0.0126,0.0048],[0.0,0.0,-0.0547,-0.0515,0.0048,-0.0024],[0.0,0.0,-0.0515,-0.0482,-0.0024,-0.0092],[0.0,0.0,-0.0482,-0.0449,-0.0092,-0.0155],[0.0,0.0,-0.0449,-0.0418,-0.0155,-0.0211],[0.0,0.0,-0.0418,-0.0389,-0.0211,-0.0262],[0.0,0.0,-0.0389,-0.0361,-0.0262,-0.0308],[0.0,0.0,-0.0361,-0.0334,-0.0308,-0.0348],[0.0,0.0,-0.0334,-0.0308,-0.0348,-0.0383],[0.0,0.0,-0.0308,-0.028,-0.0383,-0.0414],[0.0,0.0,-0.028,-0.025,-0.0414,-0.0441],[0.0,0.0,-0.025,-0.0217,-0.0441,-0.0464],[0.0,0.0,-0.0217,-0.0178,-0.0464,-0.0484],[0.0,0.0,-0.0178,-0.0134,-0.0484,-0.0502],[0.0,0.0,-0.0134,-0.0083,-0.0502,-0.0517],[0.0,0.0,-0.0083,-0.0026,-0.0517,-0.053],[0.0,0.0,-0.0026,0.0038,-0.053,-0.0542],[0.0,0.0,0.0038,0.0108,-0.0542,-0.0553],[0.0,0.0,0.0108,0.0184,-0.0553,-0.0563],[0.0,0.0,0.0184,0.0263,-0.0563,-0.0571],[0.0,0.0,0.0263,0.0346,-0.0571,-0.058],[0.0,0.0,0.0346,0.0431,-0.058,-0.0588],[0.0,0.0,0.0431,0.0518,-0.0588,-0.0596],[0.0,0.0,0.0518,0.0606,-0.0596,-0.0603],[0.0,0.0,0.0606,0.0693,-0.0603,-0.0611],[0.0,0.0,0.0693,0.0779,-0.0611,-0.0618],[0.0,0.0,0.0779,0.0862,-0.0618,-0.0626],[0.0,0.0,0.0862,0.0943,-0.0626,-0.0634],[0.0,0.0,0.0943,0.102,-0.0634,-0.0641],[0.0,0.0,0.102,0.1094,-0.0641,-0.0649],[0.0,0.0,0.1094,0.1163,-0.0649,-0.0657],[0.0,0.0,0.1163,0.1227,-0.0657,-0.0665],[0.0,0.0,0.1227,0.1287,-0.0665,-0.0673],[0.0,0.0,0.1287,0.1342,-0.0673,-0.0682],[0.0,0.0,0.1342,0.1392,-0.0682,-0.069],[0.0,0.0,0.1392,0.1437,-0.069,-0.0698],[0.0,0.0,0.1437,0.1478,-0.0698,-0.0706],[0.0,0.0,0.1478,0.1515,-0.0706,-0.0714],[0.0,0.0,0.1515,0.1548,-0.0714,-0.0722],[0.0,0.0,0.1548,0.1578,-0.0722,-0.073],[0.0,0.0,0.1578,0.1603,-0.073,-0.0738],[0.0,0.0,0.1603,0.1625,-0.0738,-0.0746],[0.0,0.0,0.1625,0.1644,-0.0746,-0.0753],[0.0,0.0,0.1644,0.1659,-0.0753,-0.076],[0.0,0.0,0.1659,0.1672,-0.076,-0.0767],[0.0,0.0,0.1672,0.1681,-0.0767,-0.0773],[0.0,0.0,0.1681,0.1689,-0.0773,-0.0779],[0.0,0.0,0.1689,0.1694,-0.0779,-0.0785],[0.0,0.0,0.1694,0.1697,-0.0785,-0.079]],"a":3.0,"n":72},"1FEV1FVC":{"c":[0.7403,-0.1595,-0.0366,0.0079,0.0055,0.0283,0.0106,-2.9595,0.1156,-0.0381,-0.2227,-0.1414,-0.086,4.7101,-0.6774],"r":[[1.3876,1.2621,-0.0221,-0.0191,-0.0832,-0.0616],[1.2621,1.146,-0.0191,-0.0167,-0.0616,-0.042],[1.146,1.0382,-0.0167,-0.0147,-0.042,-0.0242],[1.0382,0.9377,-0.0147,-0.0132,-0.0242,-0.0085],[0.9377,0.8437,-0.0132,-0.0122,-0.0085,0.0047],[0.8437,0.7556,-0.0122,-0.0117,0.0047,0.0153],[0.7556,0.6729,-0.0117,-0.0119,0.0153,0.0232],[0.6729,0.5953,-0.0119,-0.0125,0.0232,0.0287],[0.5953,0.5227,-0.0125,-0.0136,0.0287,0.0323],[0.5227,0.4549,-0.0136,-0.0148,0.0323,0.0342],[0.4549,0.3918,-0.0148,-0.0159,0.0342,0.0351],[0.3918,0.3331,-0.0159,-0.0167,0.0351,0.035],[0.3331,0.2788,-0.0167,-0.0171,0.035,0.0345],[0.2788,0.2285,-0.0171,-0.0173,0.0345,0.0339],[0.2285,0.1822,-0.0173,-0.0172,0.0339,0.0332],[0.1822,0.1397,-0.0172,-0.0169,0.0332,0.0327],[0.1397,0.1008,-0.0169,-0.0163,0.0327,0.0323],[0.1008,0.0651,-0.0163,-0.0156,0.0323,0.0318],[0.0651,0.0324,-0.0156,-0.0148,0.0318,0.031],[0.0324,0.0026,-0.0148,-0.014,0.031,0.0298],[0.0026,-0.0244,-0.014,-0.0134,0.0298,0.0278],[-0.0244,-0.049,-0.0134,-0.0131,0.0278,0.0249],[-0.049,-0.0712,-0.0131,-0.0132,0.0249,0.0208],[-0.0712,-0.0912,-0.0132,-0.0135,0.0208,0.0159],[-0.0912,-0.1092,-0.0135,-0.0139,0.0159,0.0104],[-0.1092,-0.1254,-0.0139,-0.0142,0.0104,0.0048],[-0.1254,-0.14,-0.0142,-0.0143,0.0048,-0.0007],[-0.14,-0.1533,-0.0143,-0.0143,-0.0007,-0.0058],[-0.1533,-0.1653,-0.0143,-0.0139,-0.0058,-0.0103],[-0.1653,-0.1762,-0.0139,-0.0132,-0.0103,-0.0143],[-0.1762,-0.1862,-0.0132,-0.0122,-0.0143,-0.0177],[-0.1862,-0.1953,-0.0122,-0.0108,-0.0177,-0.0204],[-0.1953,-0.2036,-0.0108,-0.0091,-0.0204,-0.0223],[-0.2036,-0.2112,-0.0091,-0.007,-0.0223,-0.0235],[-0.2112,-0.218,-0.007,-0.0047,-0.0235,-0.0239],[-0.218,-0.224,-0.0047,-0.0021,-0.0239,-0.0238],[-0.224,-0.2294,-0.0021,0.0006,-0.0238,-0.023],[-0.2294,-0.234,0.0006,0.0035,-0.023,-0.0217],[-0.234,-0.2378,0.0035,0.0065,-0.0217,-0.0199],[-0.2378,-0.241,0.0065,0.0095,-0.0199,-0.0177],[-0.241,-0.2434,0.0095,0.0126,-0.0177,-0.0153],[-0.2434,-0.2451,0.0126,0.0156,-0.0153,-0.0126],[-0.2451,-0.2462,0.0156,0.0186,-0.0126,-0.0098],[-0.2462,-0.2466,0.0186,0.0215,-0.0098,-0.0068],[-0.2466,-0.2465,0.0215,0.0242,-0.0068,-0.0038],[-0.2465,-0.2457,0.0242,0.0268,-0.0038,-0.0007],[-0.2457,-0.2445,0.0268,0.0293,-0.0007,0.0024],[-0.2445,-0.2427,0.0293,0.0315,0.0024,0.0054],[-0.2427,-0.2405,0.0315,0.0336,0.0054,0.0082],[-0.2405,-0.2378,0.0336,0.0354,0.0082,0.011],[-0.2378,-0.2348,0.0354,0.037,0.011,0.0135],[-0.2348,-0.2313,0.037,0.0385,0.0135,0.0159],[-0.2313,-0.2275,0.0385,0.0396,0.0159,0.018],[-0.2275,-0.2234,0.0396,0.0406,0.018,0.02],[-0.2234,-0.2189,0.0406,0.0414,0.02,0.0218],[-0.2189,-0.2142,0.0414,0.0421,0.0218,0.0233],[-0.2142,-0.2091,0.0421,0.0425,0.0233,0.0247],[-0.2091,-0.2039,0.0425,0.0429,0.0247,0.0258],[-0.2039,-0.1983,0.0429,0.0431,0.0258,0.0268],[-0.1983,-0.1926,0.0431,0.0432,0.0268,0.0275],[-0.1926,-0.1867,0.0432,0.0432,0.0275,0.028],[-0.1867,-0.1805,0.0432,0.0431,0.028,0.0283],[-0.1805,-0.1742,0.0431,0.0429,0.0283,0.0285],[-0.1742,-0.1678,0.0429,0.0427,0.0285,0.0284],[-0.1678,-0.1612,0.0427,0.0424,0.0284,0.0282],[-0.1612,-0.1544,0.0424,0.0421,0.0282,0.0278],[-0.1544,-0.1476,0.0421,0.0418,0.0278,0.0272],[-0.1476,-0.1406,0.0418,0.0414,0.0272,0.0265],[-0.1406,-0.1335,0.0414,0.041,0.0265,0.0257],[-0.1335,-0.1264,0.041,0.0406,0.0257,0.0248],[-0.1264,-0.1192,0.0406,0.0401,0.0248,0.0238],[-0.1192,-0.1119,0.0401,0.0397,0.0238,0.0226]],"a":3.0,"n":72},"2FEV1":{"c":[-9.6987,2.1211,-0.027,-0.1484,-0.0149,-0.1208,-0.0708,-2.3765,0.0972,0.1016,-0.0109,0.0733,0.0114,1.154,0.0],"r":[[0.0,0.0,-0.2311,-0.217,0.3351,0.3098],[0.0,0.0,-0.217,-0.204,0.3098,0.2862],[0.0,0.0,-0.204,-0.1922,0.2862,0.2643],[0.0,0.0,-0.1922,-0.1817,0.2643,0.2439],[0.0,0.0,-0.1817,-0.1727,0.2439,0.2248],[0.0,0.0,-0.1727,-0.1651,0.2248,0.2071],[0.0,0.0,-0.1651,-0.1592,0.2071,0.1905],[0.0,0.0,-0.1592,-0.1548,0.1905,0.1749],[0.0,0.0,-0.1548,-0.1518,0.1749,0.1602],[0.0,0.0,-0.1518,-0.1494,0.1602,0.1464],[0.0,0.0,-0.1494,-0.1474,0.1464,0.1333],[0.0,0.0,-0.1474,-0.1452,0.1333,0.1208],[0.0,0.0,-0.1452,-0.1426,0.1208,0.1091],[0.0,0.0,-0.1426,-0.1393,0.1091,0.0981],[0.0,0.0,-0.1393,-0.1354,0.0981,0.0877],[0.0,0.0,-0.1354,-0.131,0.0877,0.078],[0.0,0.0,-0.131,-0.1264,0.078,0.069],[0.0,0.0,-0.1264,-0.1217,0.069,0.0605],[0.0,0.0,-0.1217,-0.1171,0.0605,0.0526],[0.0,0.0,-0.1171,-0.1125,0.0526,0.0452],[0.0,0.0,-0.1125,-0.1076,0.0452,0.0383],[0.0,0.0,-0.1076,-0.1022,0.0383,0.0319],[0.0,0.0,-0.1022,-0.0963,0.0319,0.026],[0.0,0.0,-0.0963,-0.0897,0.026,0.0206],[0.0,0.0,-0.0897,-0.0825,0.0206,0.0157],[0.0,0.0,-0.0825,-0.0747,0.0157,0.0112],[0.0,0.0,-0.0747,-0.0663,0.0112,0.0072],[0.0,0.0,-0.0663,-0.0573,0.0072,0.0037],[0.0,0.0,-0.0573,-0.0479,0.0037,0.0004],[0.0,0.0,-0.0479,-0.038,0.0004,-0.0025],[0.0,0.0,-0.038,-0.0278,-0.0025,-0.0052],[0.0,0.0,-0.0278,-0.0172,-0.0052,-0.0076],[0.0,0.0,-0.0172,-0.0063,-0.0076,-0.0099],[0.0,0.0,-0.0063,0.0048,-0.0099,-0.012],[0.0,0.0,0.0048,0.0161,-0.012,-0.014],[0.0,0.0,0.0161,0.0274,-0.014,-0.016],[0.0,0.0,0.0274,0.0386,-0.016,-0.0178],[0.0,0.0,0.0386,0.0496,-0.0178,-0.0197],[0.0,0.0,0.0496,0.0604,-0.0197,-0.0215],[0.0,0.0,0.0604,0.0709,-0.0215,-0.0233],[0.0,0.0,0.0709,0.081,-0.0233,-0.0251],[0.0,0.0,0.081,0.0907,-0.0251,-0.0269],[0.0,0.0,0.0907,0.0999,-0.0269,-0.0287],[0.0,0.0,0.0999,0.1086,-0.0287,-0.0305],[0.0,0.0,0.1086,0.1168,-0.0305,-0.0322],[0.0,0.0,0.1168,0.1244,-0.0322,-0.0339],[0.0,0.0,0.1244,0.1315,-0.0339,-0.0356],[0.0,0.0,0.1315,0.1379,-0.0356,-0.0373],[0.0,0.0,0.1379,0.1438,-0.0373,-0.039],[0.0,0.0,0.1438,0.1492,-0.039,-0.0406],[0.0,0.0,0.1492,0.154,-0.0406,-0.0422],[0.0,0.0,0.154,0.1583,-0.0422,-0.0437],[0.0,0.0,0.1583,0.1621,-0.0437,-0.0452],[0.0,0.0,0.1621,0.1655,-0.0452,-0.0467],[0.0,0.0,0.1655,0.1684,-0.0467,-0.0481],[0.0,0.0,0.1684,0.1711,-0.0481,-0.0495],[0.0,0.0,0.1711,0.1733,-0.0495,-0.0509],[0.0,0.0,0.1733,0.1753,-0.0509,-0.0522],[0.0,0.0,0.1753,0.177,-0.0522,-0.0534],[0.0,0.0,0.177,0.1785,-0.0534,-0.0546],[0.0,0.0,0.1785,0.1797,-0.0546,-0.0558],[0.0,0.0,0.1797,0.1808,-0.0558,-0.0569],[0.0,0.0,0.1808,0.1816,-0.0569,-0.0579],[0.0,0.0,0.1816,0.1823,-0.0579,-0.059],[0.0,0.0,0.1823,0.1829,-0.059,-0.06],[0.0,0.0,0.1829,0.1833,-0.06,-0.0609],[0.0,0.0,0.1833,0.1837,-0.0609,-0.0618],[0.0,0.0,0.1837,0.1839,-0.0618,-0.0627],[0.0,0.0,0.1839,0.1841,-0.0627,-0.0636],[0.0,0.0,0.1841,0.1842,-0.0636,-0.0644],[0.0,0.0,0.1842,0.1842,-0.0644,-0.0652],[0.0,0.0,0.1842,0.1841,-0.0652,-0.066]],"a":3.0,"n":72},"2FVC":{"c":[-10.403,2.2633,0.0234,-0.1555,-0.0262,-0.1516,-0.0833,-2.3549,0.1017,0.081,-0.1809,0.0459,-0.0503,0.8236,0.0],"r":[[0.0,0.0,-0.194,-0.1824,0.3694,0.3431],[0.0,0.0,-0.1824,-0.1717,0.3431,0.3186],[0.0,0.0,-0.1717,-0.1619,0.3186,0.2958],[0.0,0.0,-0.1619,-0.153,0.2958,0.2744],[0.0,0.0,-0.153,-0.1451,0.2744,0.2542],[0.0,0.0,-0.1451,-0.1382,0.2542,0.2352],[0.0,0.0,-0.1382,-0.1324,0.2352,0.217],[0.0,0.0,-0.1324,-0.1276,0.217,0.1995],[0.0,0.0,-0.1276,-0.1238,0.1995,0.1827],[0.0,0.0,-0.1238,-0.1206,0.1827,0.1664],[0.0,0.0,-0.1206,-0.1179,0.1664,0.1507],[0.0,0.0,-0.1179,-0.1153,0.1507,0.1355],[0.0,0.0,-0.1153,-0.1128,0.1355,0.1209],[0.0,0.0,-0.1128,-0.1102,0.1209,0.1069],[0.0,0.0,-0.1102,-0.1074,0.1069,0.0938],[0.0,0.0,-0.1074,-0.1045,0.0938,0.0815],[0.0,0.0,-0.1045,-0.1014,0.0815,0.07],[0.0,0.0,-0.1014,-0.0983,0.07,0.0592],[0.0,0.0,-0.0983,-0.0952,0.0592,0.0491],[0.0,0.0,-0.0952,-0.0918,0.0491,0.0396],[0.0,0.0,-0.0918,-0.0881,0.0396,0.0307],[0.0,0.0,-0.0881,-0.0838,0.0307,0.0223],[0.0,0.0,-0.0838,-0.0787,0.0223,0.0145],[0.0,0.0,-0.0787,-0.0731,0.0145,0.0074],[0.0,0.0,-0.0731,-0.0669,0.0074,0.001],[0.0,0.0,-0.0669,-0.0604,0.001,-0.0046],[0.0,0.0,-0.0604,-0.0534,-0.0046,-0.0095],[0.0,0.0,-0.0534,-0.0461,-0.0095,-0.0137],[0.0,0.0,-0.0461,-0.0386,-0.0137,-0.0173],[0.0,0.0,-0.0386,-0.031,-0.0173,-0.0203],[0.0,0.0,-0.031,-0.0232,-0.0203,-0.0227],[0.0,0.0,-0.0232,-0.0154,-0.0227,-0.0246],[0.0,0.0,-0.0154,-0.0074,-0.0246,-0.0261],[0.0,0.0,-0.0074,0.0006,-0.0261,-0.0273],[0.0,0.0,0.0006,0.0086,-0.0273,-0.0282],[0.0,0.0,0.0086,0.0166,-0.0282,-0.0289],[0.0,0.0,0.0166,0.0244,-0.0289,-0.0294],[0.0,0.0,0.0244,0.0322,-0.0294,-0.0298],[0.0,0.0,0.0322,0.0399,-0.0298,-0.0301],[0.0,0.0,0.0399,0.0473,-0.0301,-0.0304],[0.0,0.0,0.0473,0.0546,-0.0304,-0.0306],[0.0,0.0,0.0546,0.0616,-0.0306,-0.0307],[0.0,0.0,0.0616,0.0684,-0.0307,-0.0308],[0.0,0.0,0.0684,0.0749,-0.0308,-0.031],[0.0,0.0,0.0749,0.0811,-0.031,-0.0311],[0.0,0.0,0.0811,0.087,-0.0311,-0.0312],[0.0,0.0,0.087,0.0925,-0.0312,-0.0314],[0.0,0.0,0.0925,0.0977,-0.0314,-0.0316],[0.0,0.0,0.0977,0.1026,-0.0316,-0.0318],[0.0,0.0,0.1026,0.1071,-0.0318,-0.032],[0.0,0.0,0.1071,0.1113,-0.032,-0.0323],[0.0,0.0,0.1113,0.1151,-0.0323,-0.0326],[0.0,0.0,0.1151,0.1186,-0.0326,-0.0329],[0.0,0.0,0.1186,0.1217,-0.0329,-0.0332],[0.0,0.0,0.1217,0.1247,-0.0332,-0.0336],[0.0,0.0,0.1247,0.1273,-0.0336,-0.0339],[0.0,0.0,0.1273,0.1297,-0.0339,-0.0343],[0.0,0.0,0.1297,0.1318,-0.0343,-0.0346],[0.0,0.0,0.1318,0.1338,-0.0346,-0.035],[0.0,0.0,0.1338,0.1355,-0.035,-0.0354],[0.0,0.0,0.1355,0.137,-0.0354,-0.0358],[0.0,0.0,0.137,0.1384,-0.0358,-0.0362],[0.0,0.0,0.1384,0.1396,-0.0362,-0.0366],[0.0,0.0,0.1396,0.1406,-0.0366,-0.0371],[0.0,0.0,0.1406,0.1415,-0.0371,-0.0375],[0.0,0.0,0.1415,0.1423,-0.0375,-0.038],[0.0,0.0,0.1423,0.143,-0.038,-0.0385],[0.0,0.0,0.143,0.1436,-0.0385,-0.0391],[0.0,0.0,0.1436,0.1442,-0.0391,-0.0396],[0.0,0.0,0.1442,0.1446,-0.0396,-0.0402],[0.0,0.0,0.1446,0.145,-0.0402,-0.0408],[0.0,0.0,0.145,0.1453,-0.0408,-0.0414]],"a":3.0,"n":72},"2FEV1FVC":{"c":[0.5506,-0.1078,-0.0544,0.0055,0.0088,0.0285,0.0106,-3.2395,0.185,0.03072,-0.164,-0.1521,-0.086,7.032,-1.197],"r":[[0.0,0.0,-0.0443,-0.0397,0.0305,0.0359],[0.0,0.0,-0.0397,-0.0356,0.0359,0.0406],[0.0,0.0,-0.0356,-0.0318,0.0406,0.0447],[0.0,0.0,-0.0318,-0.0286,0.0447,0.048],[0.0,0.0,-0.0286,-0.0261,0.048,0.0506],[0.0,0.0,-0.0261,-0.0244,0.0506,0.0523],[0.0,0.0,-0.0244,-0.0235,0.0523,0.0532],[0.0,0.0,-0.0235,-0.0233,0.0532,0.0534],[0.0,0.0,-0.0233,-0.0237,0.0534,0.0528],[0.0,0.0,-0.0237,-0.0244,0.0528,0.0515],[0.0,0.0,-0.0244,-0.0252,0.0515,0.0496],[0.0,0.0,-0.0252,-0.0259,0.0496,0.0473],[0.0,0.0,-0.0259,-0.0262,0.0473,0.0448],[0.0,0.0,-0.0262,-0.026,0.0448,0.0423],[0.0,0.0,-0.026,-0.0253,0.0423,0.0399],[0.0,0.0,-0.0253,-0.0243,0.0399,0.0376],[0.0,0.0,-0.0243,-0.023,0.0376,0.0355],[0.0,0.0,-0.023,-0.0215,0.0355,0.0334],[0.0,0.0,-0.0215,-0.02,0.0334,0.0312],[0.0,0.0,-0.02,-0.0185,0.0312,0.0289],[0.0,0.0,-0.0185,-0.0172,0.0289,0.0265],[0.0,0.0,-0.0172,-0.0161,0.0265,0.0238],[0.0,0.0,-0.0161,-0.0152,0.0238,0.0207],[0.0,0.0,-0.0152,-0.0145,0.0207,0.0175],[0.0,0.0,-0.0145,-0.0137,0.0175,0.0142],[0.0,0.0,-0.0137,-0.0129,0.0142,0.0108],[0.0,0.0,-0.0129,-0.0119,0.0108,0.0076],[0.0,0.0,-0.0119,-0.0106,0.0076,0.0045],[0.0,0.0,-0.0106,-0.0091,0.0045,0.0017],[0.0,0.0,-0.0091,-0.0073,0.0017,-0.0009],[0.0,0.0,-0.0073,-0.0052,-0.0009,-0.0033],[0.0,0.0,-0.0052,-0.0029,-0.0033,-0.0055],[0.0,0.0,-0.0029,-0.0004,-0.0055,-0.0074],[0.0,0.0,-0.0004,0.0023,-0.0074,-0.0092],[0.0,0.0,0.0023,0.0051,-0.0092,-0.0107],[0.0,0.0,0.0051,0.008,-0.0107,-0.0121],[0.0,0.0,0.008,0.0109,-0.0121,-0.0134],[0.0,0.0,0.0109,0.0138,-0.0134,-0.0145],[0.0,0.0,0.0138,0.0167,-0.0145,-0.0155],[0.0,0.0,0.0167,0.0194,-0.0155,-0.0163],[0.0,0.0,0.0194,0.0221,-0.0163,-0.0171],[0.0,0.0,0.0221,0.0245,-0.0171,-0.0178],[0.0,0.0,0.0245,0.0268,-0.0178,-0.0184],[0.0,0.0,0.0268,0.0289,-0.0184,-0.019],[0.0,0.0,0.0289,0.0309,-0.019,-0.0194],[0.0,0.0,0.0309,0.0326,-0.0194,-0.0198],[0.0,0.0,0.0326,0.0342,-0.0198,-0.02],[0.0,0.0,0.0342,0.0355,-0.02,-0.0203],[0.0,0.0,0.0355,0.0367,-0.0203,-0.0204],[0.0,0.0,0.0367,0.0377,-0.0204,-0.0205],[0.0,0.0,0.0377,0.0386,-0.0205,-0.0205],[0.0,0.0,0.0386,0.0393,-0.0205,-0.0204],[0.0,0.0,0.0393,0.0399,-0.0204,-0.0203],[0.0,0.0,0.0399,0.0403,-0.0203,-0.0202],[0.0,0.0,0.0403,0.0407,-0.0202,-0.0199],[0.0,0.0,0.0407,0.0409,-0.0199,-0.0196],[0.0,0.0,0.0409,0.0411,-0.0196,-0.0193],[0.0,0.0,0.0411,0.0411,-0.0193,-0.0188],[0.0,0.0,0.0411,0.0411,-0.0188,-0.0184],[0.0,0.0,0.0411,0.0411,-0.0184,-0.0179],[0.0,0.0,0.0411,0.0409,-0.0179,-0.0173],[0.0,0.0,0.0409,0.0408,-0.0173,-0.0168],[0.0,0.0,0.0408,0.0406,-0.0168,-0.0162],[0.0,0.0,0.0406,0.0403,-0.0162,-0.0156],[0.0,0.0,0.0403,0.04,-0.0156,-0.0149],[0.0,0.0,0.04,0.0396,-0.0149,-0.0143],[0.0,0.0,0.0396,0.0393,-0.0143,-0.0137],[0.0,0.0,0.0393,0.0389,-0.0137,-0.0131],[0.0,0.0,0.0389,0.0384,-0.0131,-0.0125],[0.0,0.0,0.0384,0.038,-0.0125,-0.0119],[0.0,0.0,0.038,0.0375,-0.0119,-0.0113],[0.0,0.0,0.0375,0.037,-0.0113,-0.0108]],"a":3.0,"n":72}};
-function gliLMS(sex,f,age,hCm,eth){
-  const o=GLI[sex+f],c=o.c;
-  let i=Math.floor((age-o.a)/0.25);if(i<0)i=0;if(i>=o.n)i=o.n-1;
-  const t=(age-(o.a+i*0.25))/0.25,r=o.r[i];
-  const Ls=r[0]+(r[1]-r[0])*t,Ms=r[2]+(r[3]-r[2])*t,Ss=r[4]+(r[5]-r[4])*t;
-  const L=c[13]+c[14]*Math.log(age)+Ls;
-  const eM=eth>=2?c[eth+1]:0, eS=eth>=2?c[eth+7]:0;
-  const M=Math.exp(c[0]+c[1]*Math.log(hCm)+c[2]*Math.log(age)+eM+Ms);
-  const S=Math.exp(c[7]+c[8]*Math.log(age)+eS+Ss);
-  return {L,M,S};
-}
-function gliZ(x,p){return p.L===0?Math.log(x/p.M)/p.S:(Math.pow(x/p.M,p.L)-1)/(p.L*p.S);}
-function gliLLN(p){return p.M*Math.pow(1-1.645*p.L*p.S,1/p.L);}
+const GLI={"1FEV1":{"c":[-10.342,2.2196,0.0574,-0.1589,-0.0351,-0.0881,-0.0708,-2.3268,0.0798,0.1096,-0.3973,0.0327,0.0114,0.8866,0.085],"r":[[0.0,0.0,-0.1133,-0.1073,0.2143,0.2043],[0.0,0.0,-0.1073,-0.1011,0.2043,0.1954],[0.0,0.0,-0.1011,-0.0951,0.1954,0.1872],[0.0,0.0,-0.0951,-0.0893,0.1872,0.1794],[0.0,0.0,-0.0893,-0.0841,0.1794,0.1721],[0.0,0.0,-0.0841,-0.0799,0.1721,0.1653],[0.0,0.0,-0.0799,-0.0769,0.1653,0.1592],[0.0,0.0,-0.0769,-0.0752,0.1592,0.1535],[0.0,0.0,-0.0752,-0.075,0.1535,0.1479],[0.0,0.0,-0.075,-0.0758,0.1479,0.1421],[0.0,0.0,-0.0758,-0.0771,0.1421,0.1356],[0.0,0.0,-0.0771,-0.0787,0.1356,0.1285],[0.0,0.0,-0.0787,-0.0803,0.1285,0.1205],[0.0,0.0,-0.0803,-0.0816,0.1205,0.1115],[0.0,0.0,-0.0816,-0.0823,0.1115,0.1016],[0.0,0.0,-0.0823,-0.0822,0.1016,0.0912],[0.0,0.0,-0.0822,-0.0815,0.0912,0.0801],[0.0,0.0,-0.0815,-0.0804,0.0801,0.0685],[0.0,0.0,-0.0804,-0.0792,0.0685,0.0565],[0.0,0.0,-0.0792,-0.0778,0.0565,0.0439],[0.0,0.0,-0.0778,-0.0763,0.0439,0.0308],[0.0,0.0,-0.0763,-0.0745,0.0308,0.0174],[0.0,0.0,-0.0745,-0.0721,0.0174,0.0039],[0.0,0.0,-0.0721,-0.0691,0.0039,-0.0092],[0.0,0.0,-0.0691,-0.0658,-0.0092,-0.021],[0.0,0.0,-0.0658,-0.0622,-0.021,-0.0313],[0.0,0.0,-0.0622,-0.0586,-0.0313,-0.0397],[0.0,0.0,-0.0586,-0.0549,-0.0397,-0.0461],[0.0,0.0,-0.0549,-0.0513,-0.0461,-0.0504],[0.0,0.0,-0.0513,-0.0476,-0.0504,-0.0528],[0.0,0.0,-0.0476,-0.0437,-0.0528,-0.0535],[0.0,0.0,-0.0437,-0.0395,-0.0535,-0.0525],[0.0,0.0,-0.0395,-0.035,-0.0525,-0.0503],[0.0,0.0,-0.035,-0.0299,-0.0503,-0.0472],[0.0,0.0,-0.0299,-0.0241,-0.0472,-0.0432],[0.0,0.0,-0.0241,-0.0176,-0.0432,-0.0387],[0.0,0.0,-0.0176,-0.0101,-0.0387,-0.0339],[0.0,0.0,-0.0101,-0.0019,-0.0339,-0.029],[0.0,0.0,-0.0019,0.0071,-0.029,-0.0243],[0.0,0.0,0.0071,0.0169,-0.0243,-0.0199],[0.0,0.0,0.0169,0.0274,-0.0199,-0.0162],[0.0,0.0,0.0274,0.0384,-0.0162,-0.013],[0.0,0.0,0.0384,0.0497,-0.013,-0.0107],[0.0,0.0,0.0497,0.0612,-0.0107,-0.0091],[0.0,0.0,0.0612,0.0728,-0.0091,-0.0083],[0.0,0.0,0.0728,0.0844,-0.0083,-0.0084],[0.0,0.0,0.0844,0.0958,-0.0084,-0.0092],[0.0,0.0,0.0958,0.1068,-0.0092,-0.0108],[0.0,0.0,0.1068,0.1175,-0.0108,-0.0131],[0.0,0.0,0.1175,0.1276,-0.0131,-0.016],[0.0,0.0,0.1276,0.1371,-0.016,-0.0195],[0.0,0.0,0.1371,0.146,-0.0195,-0.0234],[0.0,0.0,0.146,0.1542,-0.0234,-0.0278],[0.0,0.0,0.1542,0.1616,-0.0278,-0.0324],[0.0,0.0,0.1616,0.1684,-0.0324,-0.0372],[0.0,0.0,0.1684,0.1744,-0.0372,-0.0421],[0.0,0.0,0.1744,0.1798,-0.0421,-0.0471],[0.0,0.0,0.1798,0.1845,-0.0471,-0.052],[0.0,0.0,0.1845,0.1887,-0.052,-0.0568],[0.0,0.0,0.1887,0.1924,-0.0568,-0.0614],[0.0,0.0,0.1924,0.1956,-0.0614,-0.0659],[0.0,0.0,0.1956,0.1984,-0.0659,-0.0702],[0.0,0.0,0.1984,0.2008,-0.0702,-0.0743],[0.0,0.0,0.2008,0.2029,-0.0743,-0.0781],[0.0,0.0,0.2029,0.2046,-0.0781,-0.0816],[0.0,0.0,0.2046,0.206,-0.0816,-0.0848],[0.0,0.0,0.206,0.2072,-0.0848,-0.0876],[0.0,0.0,0.2072,0.2081,-0.0876,-0.0901],[0.0,0.0,0.2081,0.2087,-0.0901,-0.0922],[0.0,0.0,0.2087,0.209,-0.0922,-0.094],[0.0,0.0,0.209,0.2092,-0.094,-0.0954],[0.0,0.0,0.2092,0.2091,-0.0954,-0.0965]],"a":3.0,"n":72},"1FVC":{"c":[-11.2281,2.4135,0.0865,-0.1684,-0.0405,-0.1177,-0.0825,-2.2963,0.0718,0.0794,-0.46,0.0325,-0.0503,0.9481,0.0],"r":[[0.0,0.0,-0.0938,-0.0888,0.2986,0.2785],[0.0,0.0,-0.0888,-0.0836,0.2785,0.2598],[0.0,0.0,-0.0836,-0.0783,0.2598,0.2425],[0.0,0.0,-0.0783,-0.0731,0.2425,0.2263],[0.0,0.0,-0.0731,-0.0683,0.2263,0.2109],[0.0,0.0,-0.0683,-0.0642,0.2109,0.1963],[0.0,0.0,-0.0642,-0.0611,0.1963,0.1824],[0.0,0.0,-0.0611,-0.0589,0.1824,0.1691],[0.0,0.0,-0.0589,-0.0578,0.1691,0.1562],[0.0,0.0,-0.0578,-0.0576,0.1562,0.1439],[0.0,0.0,-0.0576,-0.0581,0.1439,0.1318],[0.0,0.0,-0.0581,-0.0591,0.1318,0.1202],[0.0,0.0,-0.0591,-0.0605,0.1202,0.1088],[0.0,0.0,-0.0605,-0.0618,0.1088,0.0978],[0.0,0.0,-0.0618,-0.0627,0.0978,0.0871],[0.0,0.0,-0.0627,-0.0632,0.0871,0.0766],[0.0,0.0,-0.0632,-0.0633,0.0766,0.0665],[0.0,0.0,-0.0633,-0.0631,0.0665,0.0567],[0.0,0.0,-0.0631,-0.0628,0.0567,0.0472],[0.0,0.0,-0.0628,-0.0622,0.0472,0.0381],[0.0,0.0,-0.0622,-0.0613,0.0381,0.0292],[0.0,0.0,-0.0613,-0.0598,0.0292,0.0207],[0.0,0.0,-0.0598,-0.0576,0.0207,0.0126],[0.0,0.0,-0.0576,-0.0547,0.0126,0.0048],[0.0,0.0,-0.0547,-0.0515,0.0048,-0.0024],[0.0,0.0,-0.0515,-0.0482,-0.0024,-0.0092],[0.0,0.0,-0.0482,-0.0449,-0.0092,-0.0155],[0.0,0.0,-0.0449,-0.0418,-0.0155,-0.0211],[0.0,0.0,-0.0418,-0.0389,-0.0211,-0.0262],[0.0,0.0,-0.0389,-0.0361,-0.0262,-0.0308],[0.0,0.0,-0.0361,-0.0334,-0.0308,-0.0348],[0.0,0.0,-0.0334,-0.0308,-0.0348,-0.0383],[0.0,0.0,-0.0308,-0.028,-0.0383,-0.0414],[0.0,0.0,-0.028,-0.025,-0.0414,-0.0441],[0.0,0.0,-0.025,-0.0217,-0.0441,-0.0464],[0.0,0.0,-0.0217,-0.0178,-0.0464,-0.0484],[0.0,0.0,-0.0178,-0.0134,-0.0484,-0.0502],[0.0,0.0,-0.0134,-0.0083,-0.0502,-0.0517],[0.0,0.0,-0.0083,-0.0026,-0.0517,-0.053],[0.0,0.0,-0.0026,0.0038,-0.053,-0.0542],[0.0,0.0,0.0038,0.0108,-0.0542,-0.0553],[0.0,0.0,0.0108,0.0184,-0.0553,-0.0563],[0.0,0.0,0.0184,0.0263,-0.0563,-0.0571],[0.0,0.0,0.0263,0.0346,-0.0571,-0.058],[0.0,0.0,0.0346,0.0431,-0.058,-0.0588],[0.0,0.0,0.0431,0.0518,-0.0588,-0.0596],[0.0,0.0,0.0518,0.0606,-0.0596,-0.0603],[0.0,0.0,0.0606,0.0693,-0.0603,-0.0611],[0.0,0.0,0.0693,0.0779,-0.0611,-0.0618],[0.0,0.0,0.0779,0.0862,-0.0618,-0.0626],[0.0,0.0,0.0862,0.0943,-0.0626,-0.0634],[0.0,0.0,0.0943,0.102,-0.0634,-0.0641],[0.0,0.0,0.102,0.1094,-0.0641,-0.0649],[0.0,0.0,0.1094,0.1163,-0.0649,-0.0657],[0.0,0.0,0.1163,0.1227,-0.0657,-0.0665],[0.0,0.0,0.1227,0.1287,-0.0665,-0.0673],[0.0,0.0,0.1287,0.1342,-0.0673,-0.0682],[0.0,0.0,0.1342,0.1392,-0.0682,-0.069],[0.0,0.0,0.1392,0.1437,-0.069,-0.0698],[0.0,0.0,0.1437,0.1478,-0.0698,-0.0706],[0.0,0.0,0.1478,0.1515,-0.0706,-0.0714],[0.0,0.0,0.1515,0.1548,-0.0714,-0.0722],[0.0,0.0,0.1548,0.1578,-0.0722,-0.073],[0.0,0.0,0.1578,0.1603,-0.073,-0.0738],[0.0,0.0,0.1603,0.1625,-0.0738,-0.0746],[0.0,0.0,0.1625,0.1644,-0.0746,-0.0753],[0.0,0.0,0.1644,0.1659,-0.0753,-0.076],[0.0,0.0,0.1659,0.1672,-0.076,-0.0767],[0.0,0.0,0.1672,0.1681,-0.0767,-0.0773],[0.0,0.0,0.1681,0.1689,-0.0773,-0.0779],[0.0,0.0,0.1689,0.1694,-0.0779,-0.0785],[0.0,0.0,0.1694,0.1697,-0.0785,-0.079]],"a":3.0,"n":72},"1FEV1FVC":{"c":[0.7403,-0.1595,-0.0366,0.0079,0.0055,0.0283,0.0106,-2.9595,0.1156,-0.0381,-0.2227,-0.1414,-0.086,4.7101,-0.6774],"r":[[1.3876,1.2621,-0.0221,-0.0191,-0.0832,-0.0616],[1.2621,1.146,-0.0191,-0.0167,-0.0616,-0.042],[1.146,1.0382,-0.0167,-0.0147,-0.042,-0.0242],[1.0382,0.9377,-0.0147,-0.0132,-0.0242,-0.0085],[0.9377,0.8437,-0.0132,-0.0122,-0.0085,0.0047],[0.8437,0.7556,-0.0122,-0.0117,0.0047,0.0153],[0.7556,0.6729,-0.0117,-0.0119,0.0153,0.0232],[0.6729,0.5953,-0.0119,-0.0125,0.0232,0.0287],[0.5953,0.5227,-0.0125,-0.0136,0.0287,0.0323],[0.5227,0.4549,-0.0136,-0.0148,0.0323,0.0342],[0.4549,0.3918,-0.0148,-0.0159,0.0342,0.0351],[0.3918,0.3331,-0.0159,-0.0167,0.0351,0.035],[0.3331,0.2788,-0.0167,-0.0171,0.035,0.0345],[0.2788,0.2285,-0.0171,-0.0173,0.0345,0.0339],[0.2285,0.1822,-0.0173,-0.0172,0.0339,0.0332],[0.1822,0.1397,-0.0172,-0.0169,0.0332,0.0327],[0.1397,0.1008,-0.0169,-0.0163,0.0327,0.0323],[0.1008,0.0651,-0.0163,-0.0156,0.0323,0.0318],[0.0651,0.0324,-0.0156,-0.0148,0.0318,0.031],[0.0324,0.0026,-0.0148,-0.014,0.031,0.0298],[0.0026,-0.0244,-0.014,-0.0134,0.0298,0.0278],[-0.0244,-0.049,-0.0134,-0.0131,0.0278,0.0249],[-0.049,-0.0712,-0.0131,-0.0132,0.0249,0.0208],[-0.0712,-0.0912,-0.0132,-0.0135,0.0208,0.0159],[-0.0912,-0.1092,-0.0135,-0.0139,0.0159,0.0104],[-0.1092,-0.1254,-0.0139,-0.0142,0.0104,0.0048],[-0.1254,-0.14,-0.0142,-0.0143,0.0048,-0.0007],[-0.14,-0.1533,-0.0143,-0.0143,-0.0007,-0.0058],[-0.1533,-0.1653,-0.0143,-0.0139,-0.0058,-0.0103],[-0.1653,-0.1762,-0.0139,-0.0132,-0.0103,-0.0143],[-0.1762,-0.1862,-0.0132,-0.0122,-0.0143,-0.0177],[-0.1862,-0.1953,-0.0122,-0.0108,-0.0177,-0.0204],[-0.1953,-0.2036,-0.0108,-0.0091,-0.0204,-0.0223],[-0.2036,-0.2112,-0.0091,-0.007,-0.0223,-0.0235],[-0.2112,-0.218,-0.007,-0.0047,-0.0235,-0.0239],[-0.218,-0.224,-0.0047,-0.0021,-0.0239,-0.0238],[-0.224,-0.2294,-0.0021,0.0006,-0.0238,-0.023],[-0.2294,-0.234,0.0006,0.0035,-0.023,-0.0217],[-0.234,-0.2378,0.0035,0.0065,-0.0217,-0.0199],[-0.2378,-0.241,0.0065,0.0095,-0.0199,-0.0177],[-0.241,-0.2434,0.0095,0.0126,-0.0177,-0.0153],[-0.2434,-0.2451,0.0126,0.0156,-0.0153,-0.0126],[-0.2451,-0.2462,0.0156,0.0186,-0.0126,-0.0098],[-0.2462,-0.2466,0.0186,0.0215,-0.0098,-0.0068],[-0.2466,-0.2465,0.0215,0.0242,-0.0068,-0.0038],[-0.2465,-0.2457,0.0242,0.0268,-0.0038,-0.0007],[-0.2457,-0.2445,0.0268,0.0293,-0.0007,0.0024],[-0.2445,-0.2427,0.0293,0.0315,0.0024,0.0054],[-0.2427,-0.2405,0.0315,0.0336,0.0054,0.0082],[-0.2405,-0.2378,0.0336,0.0354,0.0082,0.011],[-0.2378,-0.2348,0.0354,0.037,0.011,0.0135],[-0.2348,-0.2313,0.037,0.0385,0.0135,0.0159],[-0.2313,-0.2275,0.0385,0.0396,0.0159,0.018],[-0.2275,-0.2234,0.0396,0.0406,0.018,0.02],[-0.2234,-0.2189,0.0406,0.0414,0.02,0.0218],[-0.2189,-0.2142,0.0414,0.0421,0.0218,0.0233],[-0.2142,-0.2091,0.0421,0.0425,0.0233,0.0247],[-0.2091,-0.2039,0.0425,0.0429,0.0247,0.0258],[-0.2039,-0.1983,0.0429,0.0431,0.0258,0.0268],[-0.1983,-0.1926,0.0431,0.0432,0.0268,0.0275],[-0.1926,-0.1867,0.0432,0.0432,0.0275,0.028],[-0.1867,-0.1805,0.0432,0.0431,0.028,0.0283],[-0.1805,-0.1742,0.0431,0.0429,0.0283,0.0285],[-0.1742,-0.1678,0.0429,0.0427,0.0285,0.0284],[-0.1678,-0.1612,0.0427,0.0424,0.0284,0.0282],[-0.1612,-0.1544,0.0424,0.0421,0.0282,0.0278],[-0.1544,-0.1476,0.0421,0.0418,0.0278,0.0272],[-0.1476,-0.1406,0.0418,0.0414,0.0272,0.0265],[-0.1406,-0.1335,0.0414,0.041,0.0265,0.0257],[-0.1335,-0.1264,0.041,0.0406,0.0257,0.0248],[-0.1264,-0.1192,0.0406,0.0401,0.0248,0.0238],[-0.1192,-0.1119,0.0401,0.0397,0.0238,0.0226]],"a":3.0,"n":72},"2FEV1":{"c":[-9.6987,2.1211,-0.027,-0.1484,-0.0149,-0.1208,-0.0708,-2.3765,0.0972,0.1016,-0.0109,0.0733,0.0114,1.154,0.0],"r":[[0.0,0.0,-0.2311,-0.217,0.3351,0.3098],[0.0,0.0,-0.217,-0.204,0.3098,0.2862],[0.0,0.0,-0.204,-0.1922,0.2862,0.2643],[0.0,0.0,-0.1922,-0.1817,0.2643,0.2439],[0.0,0.0,-0.1817,-0.1727,0.2439,0.2248],[0.0,0.0,-0.1727,-0.1651,0.2248,0.2071],[0.0,0.0,-0.1651,-0.1592,0.2071,0.1905],[0.0,0.0,-0.1592,-0.1548,0.1905,0.1749],[0.0,0.0,-0.1548,-0.1518,0.1749,0.1602],[0.0,0.0,-0.1518,-0.1494,0.1602,0.1464],[0.0,0.0,-0.1494,-0.1474,0.1464,0.1333],[0.0,0.0,-0.1474,-0.1452,0.1333,0.1208],[0.0,0.0,-0.1452,-0.1426,0.1208,0.1091],[0.0,0.0,-0.1426,-0.1393,0.1091,0.0981],[0.0,0.0,-0.1393,-0.1354,0.0981,0.0877],[0.0,0.0,-0.1354,-0.131,0.0877,0.078],[0.0,0.0,-0.131,-0.1264,0.078,0.069],[0.0,0.0,-0.1264,-0.1217,0.069,0.0605],[0.0,0.0,-0.1217,-0.1171,0.0605,0.0526],[0.0,0.0,-0.1171,-0.1125,0.0526,0.0452],[0.0,0.0,-0.1125,-0.1076,0.0452,0.0383],[0.0,0.0,-0.1076,-0.1022,0.0383,0.0319],[0.0,0.0,-0.1022,-0.0963,0.0319,0.026],[0.0,0.0,-0.0963,-0.0897,0.026,0.0206],[0.0,0.0,-0.0897,-0.0825,0.0206,0.0157],[0.0,0.0,-0.0825,-0.0747,0.0157,0.0112],[0.0,0.0,-0.0747,-0.0663,0.0112,0.0072],[0.0,0.0,-0.0663,-0.0573,0.0072,0.0037],[0.0,0.0,-0.0573,-0.0479,0.0037,0.0004],[0.0,0.0,-0.0479,-0.038,0.0004,-0.0025],[0.0,0.0,-0.038,-0.0278,-0.0025,-0.0052],[0.0,0.0,-0.0278,-0.0172,-0.0052,-0.0076],[0.0,0.0,-0.0172,-0.0063,-0.0076,-0.0099],[0.0,0.0,-0.0063,0.0048,-0.0099,-0.012],[0.0,0.0,0.0048,0.0161,-0.012,-0.014],[0.0,0.0,0.0161,0.0274,-0.014,-0.016],[0.0,0.0,0.0274,0.0386,-0.016,-0.0178],[0.0,0.0,0.0386,0.0496,-0.0178,-0.0197],[0.0,0.0,0.0496,0.0604,-0.0197,-0.0215],[0.0,0.0,0.0604,0.0709,-0.0215,-0.0233],[0.0,0.0,0.0709,0.081,-0.0233,-0.0251],[0.0,0.0,0.081,0.0907,-0.0251,-0.0269],[0.0,0.0,0.0907,0.0999,-0.0269,-0.0287],[0.0,0.0,0.0999,0.1086,-0.0287,-0.0305],[0.0,0.0,0.1086,0.1168,-0.0305,-0.0322],[0.0,0.0,0.1168,0.1244,-0.0322,-0.0339],[0.0,0.0,0.1244,0.1315,-0.0339,-0.0356],[0.0,0.0,0.1315,0.1379,-0.0356,-0.0373],[0.0,0.0,0.1379,0.1438,-0.0373,-0.039],[0.0,0.0,0.1438,0.1492,-0.039,-0.0406],[0.0,0.0,0.1492,0.154,-0.0406,-0.0422],[0.0,0.0,0.154,0.1583,-0.0422,-0.0437],[0.0,0.0,0.1583,0.1621,-0.0437,-0.0452],[0.0,0.0,0.1621,0.1655,-0.0452,-0.0467],[0.0,0.0,0.1655,0.1684,-0.0467,-0.0481],[0.0,0.0,0.1684,0.1711,-0.0481,-0.0495],[0.0,0.0,0.1711,0.1733,-0.0495,-0.0509],[0.0,0.0,0.1733,0.1753,-0.0509,-0.0522],[0.0,0.0,0.1753,0.177,-0.0522,-0.0534],[0.0,0.0,0.177,0.1785,-0.0534,-0.0546],[0.0,0.0,0.1785,0.1797,-0.0546,-0.0558],[0.0,0.0,0.1797,0.1808,-0.0558,-0.0569],[0.0,0.0,0.1808,0.1816,-0.0569,-0.0579],[0.0,0.0,0.1816,0.1823,-0.0579,-0.059],[0.0,0.0,0.1823,0.1829,-0.059,-0.06],[0.0,0.0,0.1829,0.1833,-0.06,-0.0609],[0.0,0.0,0.1833,0.1837,-0.0609,-0.0618],[0.0,0.0,0.1837,0.1839,-0.0618,-0.0627],[0.0,0.0,0.1839,0.1841,-0.0627,-0.0636],[0.0,0.0,0.1841,0.1842,-0.0636,-0.0644],[0.0,0.0,0.1842,0.1842,-0.0644,-0.0652],[0.0,0.0,0.1842,0.1841,-0.0652,-0.066]],"a":3.0,"n":72},"2FVC":{"c":[-10.403,2.2633,0.0234,-0.1555,-0.0262,-0.1516,-0.0833,-2.3549,0.1017,0.081,-0.1809,0.0459,-0.0503,0.8236,0.0],"r":[[0.0,0.0,-0.194,-0.1824,0.3694,0.3431],[0.0,0.0,-0.1824,-0.1717,0.3431,0.3186],[0.0,0.0,-0.1717,-0.1619,0.3186,0.2958],[0.0,0.0,-0.1619,-0.153,0.2958,0.2744],[0.0,0.0,-0.153,-0.1451,0.2744,0.2542],[0.0,0.0,-0.1451,-0.1382,0.2542,0.2352],[0.0,0.0,-0.1382,-0.1324,0.2352,0.217],[0.0,0.0,-0.1324,-0.1276,0.217,0.1995],[0.0,0.0,-0.1276,-0.1238,0.1995,0.1827],[0.0,0.0,-0.1238,-0.1206,0.1827,0.1664],[0.0,0.0,-0.1206,-0.1179,0.1664,0.1507],[0.0,0.0,-0.1179,-0.1153,0.1507,0.1355],[0.0,0.0,-0.1153,-0.1128,0.1355,0.1209],[0.0,0.0,-0.1128,-0.1102,0.1209,0.1069],[0.0,0.0,-0.1102,-0.1074,0.1069,0.0938],[0.0,0.0,-0.1074,-0.1045,0.0938,0.0815],[0.0,0.0,-0.1045,-0.1014,0.0815,0.07],[0.0,0.0,-0.1014,-0.0983,0.07,0.0592],[0.0,0.0,-0.0983,-0.0952,0.0592,0.0491],[0.0,0.0,-0.0952,-0.0918,0.0491,0.0396],[0.0,0.0,-0.0918,-0.0881,0.0396,0.0307],[0.0,0.0,-0.0881,-0.0838,0.0307,0.0223],[0.0,0.0,-0.0838,-0.0787,0.0223,0.0145],[0.0,0.0,-0.0787,-0.0731,0.0145,0.0074],[0.0,0.0,-0.0731,-0.0669,0.0074,0.001],[0.0,0.0,-0.0669,-0.0604,0.001,-0.0046],[0.0,0.0,-0.0604,-0.0534,-0.0046,-0.0095],[0.0,0.0,-0.0534,-0.0461,-0.0095,-0.0137],[0.0,0.0,-0.0461,-0.0386,-0.0137,-0.0173],[0.0,0.0,-0.0386,-0.031,-0.0173,-0.0203],[0.0,0.0,-0.031,-0.0232,-0.0203,-0.0227],[0.0,0.0,-0.0232,-0.0154,-0.0227,-0.0246],[0.0,0.0,-0.0154,-0.0074,-0.0246,-0.0261],[0.0,0.0,-0.0074,0.0006,-0.0261,-0.0273],[0.0,0.0,0.0006,0.0086,-0.0273,-0.0282],[0.0,0.0,0.0086,0.0166,-0.0282,-0.0289],[0.0,0.0,0.0166,0.0244,-0.0289,-0.0294],[0.0,0.0,0.0244,0.0322,-0.0294,-0.0298],[0.0,0.0,0.0322,0.0399,-0.0298,-0.0301],[0.0,0.0,0.0399,0.0473,-0.0301,-0.0304],[0.0,0.0,0.0473,0.0546,-0.0304,-0.0306],[0.0,0.0,0.0546,0.0616,-0.0306,-0.0307],[0.0,0.0,0.0616,0.0684,-0.0307,-0.0308],[0.0,0.0,0.0684,0.0749,-0.0308,-0.031],[0.0,0.0,0.0749,0.0811,-0.031,-0.0311],[0.0,0.0,0.0811,0.087,-0.0311,-0.0312],[0.0,0.0,0.087,0.0925,-0.0312,-0.0314],[0.0,0.0,0.0925,0.0977,-0.0314,-0.0316],[0.0,0.0,0.0977,0.1026,-0.0316,-0.0318],[0.0,0.0,0.1026,0.1071,-0.0318,-0.032],[0.0,0.0,0.1071,0.1113,-0.032,-0.0323],[0.0,0.0,0.1113,0.1151,-0.0323,-0.0326],[0.0,0.0,0.1151,0.1186,-0.0326,-0.0329],[0.0,0.0,0.1186,0.1217,-0.0329,-0.0332],[0.0,0.0,0.1217,0.1247,-0.0332,-0.0336],[0.0,0.0,0.1247,0.1273,-0.0336,-0.0339],[0.0,0.0,0.1273,0.1297,-0.0339,-0.0343],[0.0,0.0,0.1297,0.1318,-0.0343,-0.0346],[0.0,0.0,0.1318,0.1338,-0.0346,-0.035],[0.0,0.0,0.1338,0.1355,-0.035,-0.0354],[0.0,0.0,0.1355,0.137,-0.0354,-0.0358],[0.0,0.0,0.137,0.1384,-0.0358,-0.0362],[0.0,0.0,0.1384,0.1396,-0.0362,-0.0366],[0.0,0.0,0.1396,0.1406,-0.0366,-0.0371],[0.0,0.0,0.1406,0.1415,-0.0371,-0.0375],[0.0,0.0,0.1415,0.1423,-0.0375,-0.038],[0.0,0.0,0.1423,0.143,-0.038,-0.0385],[0.0,0.0,0.143,0.1436,-0.0385,-0.0391],[0.0,0.0,0.1436,0.1442,-0.0391,-0.0396],[0.0,0.0,0.1442,0.1446,-0.0396,-0.0402],[0.0,0.0,0.1446,0.145,-0.0402,-0.0408],[0.0,0.0,0.145,0.1453,-0.0408,-0.0414]],"a":3.0,"n":72},"2FEV1FVC":{"c":[0.5506,-0.1078,-0.0544,0.0055,0.0088,0.0285,0.0106,-3.2395,0.185,-0.03072,-0.164,-0.1521,-0.086,7.032,-1.197],"r":[[0.0,0.0,-0.0443,-0.0397,0.0305,0.0359],[0.0,0.0,-0.0397,-0.0356,0.0359,0.0406],[0.0,0.0,-0.0356,-0.0318,0.0406,0.0447],[0.0,0.0,-0.0318,-0.0286,0.0447,0.048],[0.0,0.0,-0.0286,-0.0261,0.048,0.0506],[0.0,0.0,-0.0261,-0.0244,0.0506,0.0523],[0.0,0.0,-0.0244,-0.0235,0.0523,0.0532],[0.0,0.0,-0.0235,-0.0233,0.0532,0.0534],[0.0,0.0,-0.0233,-0.0237,0.0534,0.0528],[0.0,0.0,-0.0237,-0.0244,0.0528,0.0515],[0.0,0.0,-0.0244,-0.0252,0.0515,0.0496],[0.0,0.0,-0.0252,-0.0259,0.0496,0.0473],[0.0,0.0,-0.0259,-0.0262,0.0473,0.0448],[0.0,0.0,-0.0262,-0.026,0.0448,0.0423],[0.0,0.0,-0.026,-0.0253,0.0423,0.0399],[0.0,0.0,-0.0253,-0.0243,0.0399,0.0376],[0.0,0.0,-0.0243,-0.023,0.0376,0.0355],[0.0,0.0,-0.023,-0.0215,0.0355,0.0334],[0.0,0.0,-0.0215,-0.02,0.0334,0.0312],[0.0,0.0,-0.02,-0.0185,0.0312,0.0289],[0.0,0.0,-0.0185,-0.0172,0.0289,0.0265],[0.0,0.0,-0.0172,-0.0161,0.0265,0.0238],[0.0,0.0,-0.0161,-0.0152,0.0238,0.0207],[0.0,0.0,-0.0152,-0.0145,0.0207,0.0175],[0.0,0.0,-0.0145,-0.0137,0.0175,0.0142],[0.0,0.0,-0.0137,-0.0129,0.0142,0.0108],[0.0,0.0,-0.0129,-0.0119,0.0108,0.0076],[0.0,0.0,-0.0119,-0.0106,0.0076,0.0045],[0.0,0.0,-0.0106,-0.0091,0.0045,0.0017],[0.0,0.0,-0.0091,-0.0073,0.0017,-0.0009],[0.0,0.0,-0.0073,-0.0052,-0.0009,-0.0033],[0.0,0.0,-0.0052,-0.0029,-0.0033,-0.0055],[0.0,0.0,-0.0029,-0.0004,-0.0055,-0.0074],[0.0,0.0,-0.0004,0.0023,-0.0074,-0.0092],[0.0,0.0,0.0023,0.0051,-0.0092,-0.0107],[0.0,0.0,0.0051,0.008,-0.0107,-0.0121],[0.0,0.0,0.008,0.0109,-0.0121,-0.0134],[0.0,0.0,0.0109,0.0138,-0.0134,-0.0145],[0.0,0.0,0.0138,0.0167,-0.0145,-0.0155],[0.0,0.0,0.0167,0.0194,-0.0155,-0.0163],[0.0,0.0,0.0194,0.0221,-0.0163,-0.0171],[0.0,0.0,0.0221,0.0245,-0.0171,-0.0178],[0.0,0.0,0.0245,0.0268,-0.0178,-0.0184],[0.0,0.0,0.0268,0.0289,-0.0184,-0.019],[0.0,0.0,0.0289,0.0309,-0.019,-0.0194],[0.0,0.0,0.0309,0.0326,-0.0194,-0.0198],[0.0,0.0,0.0326,0.0342,-0.0198,-0.02],[0.0,0.0,0.0342,0.0355,-0.02,-0.0203],[0.0,0.0,0.0355,0.0367,-0.0203,-0.0204],[0.0,0.0,0.0367,0.0377,-0.0204,-0.0205],[0.0,0.0,0.0377,0.0386,-0.0205,-0.0205],[0.0,0.0,0.0386,0.0393,-0.0205,-0.0204],[0.0,0.0,0.0393,0.0399,-0.0204,-0.0203],[0.0,0.0,0.0399,0.0403,-0.0203,-0.0202],[0.0,0.0,0.0403,0.0407,-0.0202,-0.0199],[0.0,0.0,0.0407,0.0409,-0.0199,-0.0196],[0.0,0.0,0.0409,0.0411,-0.0196,-0.0193],[0.0,0.0,0.0411,0.0411,-0.0193,-0.0188],[0.0,0.0,0.0411,0.0411,-0.0188,-0.0184],[0.0,0.0,0.0411,0.0411,-0.0184,-0.0179],[0.0,0.0,0.0411,0.0409,-0.0179,-0.0173],[0.0,0.0,0.0409,0.0408,-0.0173,-0.0168],[0.0,0.0,0.0408,0.0406,-0.0168,-0.0162],[0.0,0.0,0.0406,0.0403,-0.0162,-0.0156],[0.0,0.0,0.0403,0.04,-0.0156,-0.0149],[0.0,0.0,0.04,0.0396,-0.0149,-0.0143],[0.0,0.0,0.0396,0.0393,-0.0143,-0.0137],[0.0,0.0,0.0393,0.0389,-0.0137,-0.0131],[0.0,0.0,0.0389,0.0384,-0.0131,-0.0125],[0.0,0.0,0.0384,0.038,-0.0125,-0.0119],[0.0,0.0,0.038,0.0375,-0.0119,-0.0113],[0.0,0.0,0.0375,0.037,-0.0113,-0.0108]],"a":3.0,"n":72}};
+function gliLMS(sex,f,age,hCm,eth){return RespEngine.gliLMS(sex,f,age,hCm,eth);}
+function gliZ(x,p){return RespEngine.gliZ(x,p);}
+function gliLLN(p){return RespEngine.gliLLN(p);}
 function ctrlSpiro(){
   const f0=parseFloat(document.getElementById('ctF0').value),f1=parseFloat(document.getElementById('ctF1').value);
   const d0=document.getElementById('ctD0').value,d1=document.getElementById('ctD1').value;
   const R=document.getElementById('ctrlResult');
-  if(!f0||!f1||f0<=0||f1<=0){R.innerHTML='<div class="result warn">Introduce los dos valores de FEV1 (ml).</div>';return;}
-  const d=f1-f0,pct=d/f0*100,sg=d>0?'+':'';
+  const C=RespEngine.ctrl(f0,f1,d0,d1);
+  if(C.err==='valores'){R.innerHTML='<div class="result warn">Introduce los dos valores de FEV1 (ml).</div>';return;}
+  const d=C.d,pct=C.pct,sg=d>0?'+':'';
   let out='<div class="result"><strong>Cambio: '+sg+Math.round(d)+' ml ('+sg+pct.toFixed(1).replace('.',',')+' %)</strong></div>';
-  let yrs=null;
-  if(d0&&d1){const days=(new Date(d1)-new Date(d0))/864e5;
-    if(days<=0){out+='<div class="result warn">La fecha actual debe ser posterior a la anterior.</div>';R.innerHTML=out;return;}
-    yrs=days/365.25;out+='<div class="result">Intervalo: '+(yrs*12).toFixed(1).replace('.',',')+' meses.'+(yrs>=0.5?' Ritmo: '+(d/yrs>0?'+':'')+Math.round(d/yrs)+' ml/año.':' Con menos de 6 meses no se calcula el ritmo anual.')+'</div>';}
-  const big=Math.abs(pct)>=12&&Math.abs(d)>=200;
-  if(yrs!==null&&yrs>=0.75){
-    if(pct<=-15)out+='<div class="result danger"><strong>Descenso ≥ 15 %</strong> entre pruebas anuales: relevante. Confirma con otra espirometría, revisa técnica, adherencia, exacerbaciones y tabaquismo.</div>';
-    else if(d/yrs<=-40)out+='<div class="result warn"><strong>Descenso de '+Math.round(-d/yrs)+' ml/año</strong>: por encima de lo esperado en pulmón sano (&gt; 30-40 ml/año). Mira la tendencia en varias mediciones.</div>';
-    else if(pct>=12&&d>=200)out+='<div class="result success"><strong>Mejoría relevante</strong> (≥ 12 % y ≥ 200 ml).</div>';
-    else out+='<div class="result success">Dentro de la variabilidad esperada entre pruebas anuales. No hay evidencia de descenso excesivo con estas dos pruebas.</div>';
-  } else {
-    if(big&&d<0)out+='<div class="result danger"><strong>Descenso significativo</strong> (≥ 12 % y ≥ 200 ml) en poco tiempo: más que la variabilidad de la prueba. Repite si hay duda y busca descompensación o fallo de técnica.</div>';
-    else if(big&&d>0)out+='<div class="result success"><strong>Mejoría significativa</strong> (≥ 12 % y ≥ 200 ml), mayor que la variabilidad de la prueba.</div>';
-    else out+='<div class="result">Dentro de la variabilidad de la prueba (no cumple ≥ 12 % y ≥ 200 ml).</div>';
-  }
+  const yrs=C.yrs;
+  if(d0&&d1){
+    if(C.err==='fechas'){out+='<div class="result warn">La fecha actual debe ser posterior a la anterior.</div>';R.innerHTML=out;return;}
+    out+='<div class="result">Intervalo: '+(yrs*12).toFixed(1).replace('.',',')+' meses.'+(C.ritmoOk?' Ritmo: '+(d/yrs>0?'+':'')+Math.round(d/yrs)+' ml/año.':' Con menos de 6 meses no se calcula el ritmo anual.')+'</div>';}
+  if(C.cat==='caida')out+='<div class="result danger"><strong>Descenso ≥ 15 %</strong> entre pruebas anuales: relevante. Confirma con otra espirometría, revisa técnica, adherencia, exacerbaciones y tabaquismo.</div>';
+  else if(C.cat==='ritmo')out+='<div class="result warn"><strong>Descenso de '+Math.round(-d/yrs)+' ml/año</strong>: por encima de lo esperado en pulmón sano (&gt; 30-40 ml/año). Mira la tendencia en varias mediciones.</div>';
+  else if(C.cat==='mejora')out+='<div class="result success"><strong>Mejoría relevante</strong> (≥ 12 % y ≥ 200 ml).</div>';
+  else if(C.cat==='estable')out+='<div class="result success">Dentro de la variabilidad esperada entre pruebas anuales. No hay evidencia de descenso excesivo con estas dos pruebas.</div>';
+  else if(C.cat==='cortoBaja')out+='<div class="result danger"><strong>Descenso significativo</strong> (≥ 12 % y ≥ 200 ml) en poco tiempo: más que la variabilidad de la prueba. Repite si hay duda y busca descompensación o fallo de técnica.</div>';
+  else if(C.cat==='cortoSube')out+='<div class="result success"><strong>Mejoría significativa</strong> (≥ 12 % y ≥ 200 ml), mayor que la variabilidad de la prueba.</div>';
+  else out+='<div class="result">Dentro de la variabilidad de la prueba (no cumple ≥ 12 % y ≥ 200 ml).</div>';
   if(!d0||!d1)out+='<div class="result warn">Sin fechas no puedo distinguir un cambio a corto plazo de uno interanual: he aplicado el criterio a corto plazo.</div>';
   R.innerHTML=out;
 }
@@ -1980,23 +2108,22 @@ function interpSpiroPed(){
   const fev=parseFloat(document.getElementById('pFev').value),fvc=parseFloat(document.getElementById('pFvc').value),post=parseFloat(document.getElementById('pPost').value);
   const f1=n=>n.toFixed(1).replace('.',','), f2=n=>n.toFixed(2).replace('.',',');
   if(isNaN(age)||age<3||age>=21||isNaN(ht)||isNaN(fev)||isNaN(fvc)||fev<=0||fvc<=0){out.innerHTML='<div class="result warn">Introduce edad (3 a 20 años), talla, FEV1 y FVC. Fuera de ese rango GLI-2012 de 3 a 20 años no se aplica aquí.</div>';return;}
-  const pe=gliLMS(sex,'FEV1',age,ht,eth),pv=gliLMS(sex,'FVC',age,ht,eth),pr=gliLMS(sex,'FEV1FVC',age,ht,eth);
-  const e=fev/1000,v=fvc/1000,ratio=e/v;
-  const zE=gliZ(e,pe),zV=gliZ(v,pv),zR=gliZ(ratio,pr);
+  const P=RespEngine.pedSpiro(sex,eth,age,ht,fev,fvc,post);
+  const pe=P.pe,pv=P.pv,pr=P.pr,e=P.e,v=P.v,ratio=P.ratio,zE=P.zE,zV=P.zV,zR=P.zR;
   const row=(n,val,u,p,z)=>'<tr><td><b>'+n+'</b></td><td>'+f2(val)+u+'</td><td>'+f2(p.M)+u+'</td><td>'+f2(gliLLN(p))+u+'</td><td>'+f1(val/p.M*100)+' %</td><td><b>'+f1(z)+'</b></td></tr>';
   let h='<table><tr><th></th><th>Obs.</th><th>Teórico</th><th>LIN</th><th>% teór.</th><th>Z</th></tr>'
    +row('FEV1',e,' L',pe,zE).replace(/<td>[\d,]+ L<\/td><td>/,m=>m)
    +row('FVC',v,' L',pv,zV)
    +'<tr><td><b>FEV1/FVC</b></td><td>'+f2(ratio)+'</td><td>'+f2(pr.M)+'</td><td>'+f2(gliLLN(pr))+'</td><td>'+f1(ratio/pr.M*100)+' %</td><td><b>'+f1(zR)+'</b></td></tr></table>';
   let cls='success',txt;
-  if(zR<-1.64){cls='warn';txt='<b>Patrón obstructivo:</b> FEV1/FVC por debajo del LIN (Z &lt; −1,64)'+(zE<-1.64?', con FEV1 reducido (repercusión funcional).':'.');}
-  else if(zV<-1.64){cls='warn';txt='FEV1/FVC normal con <b>FVC baja</b>: puede ser una maniobra incompleta o un patrón restrictivo; repetir y confirmar con pruebas completas.';}
+  if(P.obst){cls='warn';txt='<b>Patrón obstructivo:</b> FEV1/FVC por debajo del LIN (Z &lt; −1,64)'+(P.fevBajo?', con FEV1 reducido (repercusión funcional).':'.');}
+  else if(P.fvcBaja){cls='warn';txt='FEV1/FVC normal con <b>FVC baja</b>: puede ser una maniobra incompleta o un patrón restrictivo; repetir y confirmar con pruebas completas.';}
   else{txt='Dentro del margen de referencia. No descarta asma.';}
   h+='<div style="margin-top:.5rem">'+txt+'</div>';
   if(age<7)h+='<div style="margin-top:.4rem;font-size:.85rem"><b>Menor de 7 años:</b> en preescolares españoles el FEV1/FVC sale ~0,5 Z por encima de GLI, por lo que el LIN puede ser laxo y un cociente normal no descarta obstrucción. GLI recomienda FEV0,75 (no disponible aquí) en lugar de FEV1 de 3 a 6 años.</div>';
   else if(age<15)h+='<div style="margin-top:.4rem;font-size:.85rem"><b>7-14 años:</b> en escolares de Barcelona FVC y FEV1 salieron ~0,4-0,7 Z por encima de GLI (resumen de congreso); el cociente encaja. Un Z normal de FVC o FEV1 puede sobrestimar la función; apóyate sobre todo en el cociente.</div>';
   if(!isNaN(post)&&post>0){
-    const d=(post-fev)/fev*100,dt=(post/1000-e)/pe.M*100,pos=d>=12||dt>=9;
+    const d=P.bd.d,dt=P.bd.dt,pos=P.bd.pos;
     h+='<div style="margin-top:.4rem"><b>Broncodilatación:</b> ΔFEV1 '+f1(d)+' % del basal · '+f1(dt)+' % del teórico → '+(pos?'<b>positiva</b> (≥ 12 % del basal o ≥ 9 % del teórico).':'negativa. Una prueba aislada negativa no excluye asma.')+'</div>';
     if(pos)cls='warn';
   }
@@ -2009,17 +2136,7 @@ function interpSpiroPed(){
 /* ---------- Simulación espirometría ---------- */
 const SXP={n:{FVC:4.4,PEF:7,p:1.1},o:{FVC:4.0,PEF:4.2,p:2.0},r:{FVC:2.9,PEF:6,p:1.1}};
 const SX={FVC:4.4,PEF:7,p:1.1,slow:false,cut:false};
-function sxModel(){
-  const tp=SX.slow?0.45:0.08,FVC=SX.FVC,p=SX.p;
-  let PEF=SX.slow?SX.PEF*0.9:SX.PEF;PEF=Math.min(PEF,0.45*FVC*3/(2*tp));
-  const vp=2*PEF*tp/3,D=FVC-vp;
-  const V=t=>{if(t<=0)return 0;if(t<=tp)return PEF*(t-(tp/3)*(1-Math.pow(1-t/tp,3)));
-    const inner=Math.pow(D,1-p)+(t-tp)*PEF*(p-1)/Math.pow(D,p);return FVC-Math.pow(inner,1/(1-p));};
-  const T=SX.cut?1.6:12,t0=tp-V(tp)/PEF,fvc=V(T),fev=V(t0+1);
-  const tv=v=>{let lo=0,hi=T;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(V(m)<v)lo=m;else hi=m;}return hi;};
-  const fef=0.5*fvc/(tv(0.75*fvc)-tv(0.25*fvc));
-  return {V,T,tp,PEF,t0,fvc,fev,fef,vext:V(t0),naive:V(1),plateau:(V(T)-V(T-1))*1000};
-}
+function sxModel(){return RespEngine.sx(SX);}
 function sxRender(){
   const m=sxModel(),f2=n=>n.toFixed(2).replace('.',','),f1=n=>n.toFixed(1).replace('.',',');
   document.getElementById('sxFvcO').textContent=f1(SX.FVC);document.getElementById('sxPefO').textContent=f1(SX.PEF);document.getElementById('sxPO').textContent=f2(SX.p);
@@ -2089,7 +2206,7 @@ function exportSpiroPed(){
   let sh=document.getElementById('printSheet');if(!sh){sh=document.createElement('div');sh.id='printSheet';document.body.append(sh);}
   const fecha=new Date().toLocaleDateString('es-ES');
   const f1=n=>n.toFixed(1).replace('.',',');
-  sh.innerHTML='<header><div><h1>Espirometría en el niño · resumen</h1><div class="cs">RESPIRAAP · ES/IM/LD CS VENTANIELLES</div></div><div class="dt">'+fecha+'</div></header>'
+  sh.innerHTML='<header><div><h1>Espirometría en el niño · resumen</h1><div class="cs">RESPIRAAP · ES/AN/IM/LD CS VENTANIELLES</div></div><div class="dt">'+fecha+'</div></header>'
    +'<p style="margin:0 0 6pt"><b>Paciente / NHC:</b> ______________________________________</p>'
    +'<table><tr><th>Sexo</th><th>Etnia (GLI)</th><th>Edad</th><th>Talla</th><th>FEV1 pre</th><th>FVC pre</th><th>FEV1 post</th></tr><tr><td>'+d.sx+'</td><td>'+d.eth+'</td><td>'+f1(d.age)+' años</td><td>'+f1(d.ht)+' cm</td><td>'+d.fev+' ml</td><td>'+d.fvc+' ml</td><td>'+(d.post?d.post+' ml':'—')+'</td></tr></table>'
    +'<div class="sub">Resultado</div>'+d.h
@@ -2886,7 +3003,7 @@ const SHEET=()=>{
  const as=D.asma.lad.map(x=>`<tr><td><b>${x[1]}</b></td><td>${x[2]}</td></tr>`).join('');
  const ul=a=>a.map(x=>`<li>${x}</li>`).join('');
  const d=new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'long',year:'numeric'});
- return `<header><div><h1>RespiraAP · Guía rápida EPOC y asma</h1><div class="cs">ES/IM/LD CS VENTANIELLES</div></div><div class="dt">Impreso el ${d}</div></header>
+ return `<header><div><h1>RespiraAP · Guía rápida EPOC y asma</h1><div class="cs">ES/AN/IM/LD CS VENTANIELLES</div></div><div class="dt">Impreso el ${d}</div></header>
  <div class="cols"><div><h2 class="e">EPOC</h2><ol>${li(D.epoc.steps)}</ol><table><tr><th>Grupo GOLD</th><th>Tratamiento</th></tr>${ep}</table></div>
  <div><h2 class="a">Asma</h2><ol>${li(D.asma.steps)}</ol><table><tr><th>Escalón GEMA</th><th>Tratamiento</th></tr>${as}</table></div></div>
  <div class="cols"><div><h2 class="d">Elegir dispositivo</h2><table><tr><th>Coordina</th><th>Inspira rápido y profundo</th><th>Orientación</th></tr>
@@ -2895,7 +3012,7 @@ const SHEET=()=>{
  <p style="font-size:8.2pt">Individualiza por edad, destreza, cognición y preferencia. Mismo tipo de dispositivo para todos sus fármacos, sin cambios innecesarios. Revisa la técnica en cada visita.</p>
  <p style="font-size:8.2pt"><b>Dispositivos:</b> presurizado (± cámara), Respimat, Turbuhaler, Accuhaler, Ellipta, Breezhaler, Genuair, HandiHaler, Zonda, Spiromax, Easyhaler, Nexthaler, Novolizer, Clickhaler, Aerolizer, Forspiro, Airmaster.</p></div>
  <div><h2 class="x">Derivar a neumología</h2><div class="sub">EPOC</div><ul>${ul(D.der.epoc)}</ul><div class="sub">Asma</div><ul>${ul(D.der.asma)}</ul></div></div>
- <div style="break-before:page;page-break-before:always"><header><div><h1>RespiraAP · Asma infantil</h1><div class="cs">ES/IM/LD CS VENTANIELLES</div></div><div class="dt">Niño y adolescente · GEMA 6.0</div></header>
+ <div style="break-before:page;page-break-before:always"><header><div><h1>RespiraAP · Asma infantil</h1><div class="cs">ES/AN/IM/LD CS VENTANIELLES</div></div><div class="dt">Niño y adolescente · GEMA 6.0</div></header>
  <div class="cols"><div><h2 class="a">Mantenimiento por escalones</h2><table><tr><th>Esc.</th><th>&lt; 4 años</th><th>≥ 4 años</th></tr>
  <tr><td><b>1</b></td><td colspan="2">SABA a demanda; con factores de riesgo, escalón 2</td></tr>
  <tr><td><b>2</b></td><td colspan="2">GCI dosis baja (o ARLT)</td></tr>
@@ -2916,7 +3033,7 @@ const SHEET=()=>{
  <h2 class="e">Espirometría en el niño</h2><ul><li>Fiable desde los 3-4 años; siempre con broncodilatador.</li><li>Obstrucción: FEV1/FVC &lt; LIN (Z &lt; −1,64).</li><li>Broncodilatación positiva: ΔFEV1 ≥ 12 % del basal o ≥ 9 % del teórico.</li></ul>
  <h2 class="x">Derivar</h2><ul><li>Crisis grave o SaO2 &lt; 92 % tras tratamiento: hospital en ambulancia medicalizada.</li><li>Asma grave (escalón 5-6) o candidato a biológico.</li><li>Diagnóstico dudoso (sobre todo &lt; 5 años) o signos de alerta: estancamiento ponderal, inicio neonatal, vómitos, sibilancias continuas, acropaquias.</li><li>Mal control pese a escalón 3-4 con buena técnica y adherencia.</li></ul></div></div></div>
 
- <div style="break-before:page;page-break-before:always"><header><div><h1>RespiraAP · Espirometría y fenotipos</h1><div class="cs">ES/IM/LD CS VENTANIELLES</div></div><div class="dt">ATS/ERS 2019 · GLI-2012 · GesEPOC 2025</div></header>
+ <div style="break-before:page;page-break-before:always"><header><div><h1>RespiraAP · Espirometría y fenotipos</h1><div class="cs">ES/AN/IM/LD CS VENTANIELLES</div></div><div class="dt">ATS/ERS 2019 · GLI-2012 · GesEPOC 2025</div></header>
  <div class="cols"><div><h2 class="d">Calidad de la maniobra (ATS/ERS 2019)</h2><ul>
  <li><b>Inicio:</b> volumen de extrapolación retrógrada ≤ 5 % de la FVC o 0,100 L (el mayor).</li>
  <li><b>Final:</b> meseta (cambio &lt; 25 ml durante ≥ 1 s) o 15 s de espiración. Ya no hay mínimo de 6 s en adultos.</li>
@@ -2956,6 +3073,442 @@ document.getElementById('grPrint').addEventListener('click',()=>{
  const done=()=>{document.body.classList.remove('pg');removeEventListener('afterprint',done);};
  addEventListener('afterprint',done);setTimeout(()=>window.print(),50);});
 render();
+})();
+</script>
+<script id="guiaEnf">
+(function(){
+'use strict';
+/* Guía rápida de enfermería: espirometría e inhaladores. Los pasos de cada dispositivo salen de COACH_INH / COACH_SPIRO (la misma fuente que las animaciones). */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const DEV=[
+ ['mdi','Inhalador presurizado (IPDM / cartucho)','Ventolin · Foster · Trimbow','Modulite (Foster, Formodual, Clenil) es un cartucho presurizado: misma técnica. Recomendar cámara espaciadora. Esperar unos 30 s entre dosis.'],
+ ['spacer','IPDM con cámara espaciadora','Solo con cartucho presurizado','Una sola pulsación por cada inhalación; varias seguidas en la cámara pueden perder hasta un 30 % de la dosis. No sirve para polvo seco ni para Respimat.'],
+ ['ellipta','Ellipta','Relvar · Trelegy · Anoro','Si se abre y se cierra la tapa sin inhalar, se pierde la dosis. Sigue el prospecto oficial.'],
+ ['turbuhaler','Turbuhaler','Symbicort · Oxis · Terbasmin','Sigue el prospecto oficial. Esperar al menos 30 s entre dosis.'],
+ ['accuhaler','Accuhaler','Seretide · Serevent','No mover la palanca otra vez sin inhalar: se pierde la dosis. Sigue el prospecto oficial.'],
+ ['genuair','Genuair','Eklira · Duaklir · Brimica','Ventana de control: rojo antes de usar, verde tras pulsar, rojo tras inhalar bien. Si sigue verde, repetir la inspiración sin volver a pulsar.'],
+ ['breezhaler','Breezhaler','Ultibro · Onbrez · Seebri','La cápsula nunca va en la boquilla. Si queda polvo, repetir la inhalación sin pulsar los botones.'],
+ ['mist','Respimat','Spiriva · Spiolto · Striverdi','Inspiración lenta y pulsar. No se usa con cámara. Sigue el prospecto oficial.'],
+ ['spiromax','Spiromax','DuoResp · BiResp · Seffalair','Tapa hacia abajo hasta el clic: la dosis queda cargada.'],
+ ['easyhaler','Easyhaler','Bufomix · Gibiter · Flusamix','Es el único de estos polvos que se agita (3-5 veces). El contador avanza cada 5 activaciones y se pone rojo con 20 dosis. Boquilla solo con pañuelo seco, nunca con agua.'],
+ ['nexthaler','Nexthaler','Foster · Formodual (Nexthaler)','Abrir la tapa solo al ir a inhalar. Si no se inhala, el contador no baja; el clic durante la inspiración confirma la dosis. Boquilla solo con pañuelo seco.'],
+ ['novolizer','Novolizer','Ventilastin · Formatris','Siempre horizontal. El botón coloreado se pulsa solo justo antes de inhalar. Limpiar al cambiar el cartucho.'],
+ ['clickhaler','Clickhaler','Salbutamol Clickhaler','Cada dosis medida contiene 114 µg de salbutamol sulfato (95 µg de base). Segunda inhalación: repetir agitar, pulsar e inhalar.'],
+ ['aerolizer','Aerolizer','Foradil · Formoterol Aldo-Unión / Stada','Cápsula justo antes de usarla. Boquilla solo con pañuelo seco, nunca con agua.'],
+ ['forspiro','Forspiro','Airflusal · Cipla (budesonida/formoterol y salmeterol/fluticasona)','60 dosis en tira de aluminio, no recargable. Antes del primer uso se corta la tira que sobresale de la cámara lateral (nunca más de 2 secciones dentro). Con 10 dosis el contador se ve sobre fondo rojo. Si se toca la palanca sin inhalar, se pierde la dosis.'],
+ ['airmaster','Airmaster','Inhalok · Amaira','El contador cuenta hacia atrás hasta 0; de 5 a 0 sale en rojo. La tapa es rosa en 50/250 y malva en 50/500.'],
+ ['handihaler','HandiHaler','Spiriva 18 µg (tiotropio)','Cada cápsula se inhala en dos veces. Cápsulas solo para inhalar: no se tragan ni se guardan dentro del dispositivo. Limpiar una vez al mes con agua caliente, secar al aire 24 h y desechar a los 12 meses.'],
+ ['zonda','Zonda','Braltus (tiotropio 10 µg)','Cada cápsula se inhala en dos veces. Riesgo de asfixia si la cápsula se coloca en la boquilla. Cápsulas solo para inhalar. Se desecha al terminar el frasco de cápsulas.']
+];
+const PAT={"mdi": "Coordinar pulsación · inspirar lento", "spacer": "Sin coordinación · respiración tranquila", "turbuhaler": "Inspiración fuerte y profunda", "accuhaler": "Inspiración rápida y profunda", "ellipta": "Inspiración larga y profunda", "breezhaler": "Inspiración rápida y profunda", "genuair": "Inspiración fuerte", "mist": "Inspiración lenta y pulsar"};
+const LAB={mdi:'Inhalador presurizado',spacer:'Inhalador con cámara espaciadora',ellipta:'Inhalador Ellipta',turbuhaler:'Inhalador Turbuhaler',accuhaler:'Inhalador Accuhaler',genuair:'Inhalador Genuair',breezhaler:'Inhalador Breezhaler',mist:'Inhalador Respimat',spiromax:'Inhalador Spiromax',easyhaler:'Inhalador Easyhaler',nexthaler:'Inhalador Nexthaler',novolizer:'Inhalador Novolizer',clickhaler:'Inhalador Clickhaler',aerolizer:'Inhalador Aerolizer',forspiro:'Inhalador Forspiro',airmaster:'Inhalador Airmaster',handihaler:'Inhalador HandiHaler',zonda:'Inhalador Zonda'};
+function svgOf(label){const sec=document.getElementById('inhaladores');if(!sec)return '';for(const v of sec.querySelectorAll('.device-card svg[aria-label]')){if(v.getAttribute('aria-label')===label){const c=v.cloneNode(true);c.removeAttribute('filter');c.setAttribute('class','dsvg');return c.outerHTML;}}return '';}
+const sec=(t,c)=>'<h2 class="'+c+'">'+t+'</h2>';
+function ol(a){return '<ol>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>';}
+function cl(a){return '<div class="cl">'+a.map(x=>'<div>'+x+'</div>').join('')+'</div>';}
+function ul(a){return '<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';}
+function steps(k){const c=(window.COACH_INH||COACH_INH)[k];return '<ol class="st">'+c.phases.map(p=>'<li><b>'+esc(p.t)+'.</b> '+esc(p.d.replace(/\s*\((animación acelerada|acelerado)\)/g,'').replace(/\s*\(animación acelerada\)/g,''))+'</li>').join('')+'</ol>';}
+function build(){
+  const fecha=new Date().toLocaleDateString('es-ES');
+  let h='<header><div><h1>Guía rápida de enfermería · Espirometría e inhaladores</h1><div class="cs">RESPIRAAP · ES/AN/IM/LD CS VENTANIELLES</div></div><div class="dt">'+fecha+'</div></header>';
+  /* ---------- ESPIROMETRÍA ---------- */
+  h+=sec('1. Espirometría','e');
+  h+='<div class="sub">Antes de la prueba</div>'+ul([
+   'Citar al paciente sin broncodilatadores previos: SABA 4-6 h y LABA 12 h (valores de la app). En la espirometría de seguimiento del EPOC no hace falta suspenderlos (GOLD 2026).',
+   'No fumar en las horas previas.',
+   'Explicar la maniobra con instrucciones claras y enérgicas, y demostrarla.',
+   'Paciente sentado, espalda recta, pies en el suelo y sin cruzar las piernas. Pinza nasal si procede y boquilla preparada.']);
+  h+='<div class="sub">La maniobra, paso a paso</div>'+ol([
+   '<b>Colócate bien.</b> Sentado, espalda recta, pies en el suelo, pinza nasal puesta.',
+   '<b>Inspiración máxima.</b> Llenar los pulmones al máximo, rápido y hasta el final.',
+   '<b>Sella la boquilla.</b> Entre los dientes, lengua debajo y labios sellados, sin fugas.',
+   '<b>¡Sopla fuerte y rápido!</b> Orden enérgica («¡fuera, fuera, fuera!»). El primer segundo es el que mide el FEV1.',
+   '<b>Sigue soplando hasta vaciar.</b> Animar con la voz hasta que no salga más aire (meseta). Ya no se exige un mínimo de 6 s en adultos.',
+   '<b>Inspira de nuevo al máximo</b>, sin sacar la boquilla: cierra el bucle flujo-volumen.',
+   '<b>Descansa y repite.</b> Mínimo 3 maniobras aceptables (máximo 8 en adultos).']);
+  h+='<div class="sub">Criterios de calidad (ATS/ERS 2019)</div><table><tr><th>Criterio</th><th>Qué se exige</th></tr>'
+   +'<tr><td>Inicio</td><td>Sin vacilaciones ni tos en el primer segundo. Volumen de extrapolación retrógrada ≤ 5 % de la FVC o 0,100 L (el mayor de los dos).</td></tr>'
+   +'<tr><td>Final</td><td>Meseta (cambio &lt; 25 ml durante al menos 1 s) o 15 s de espiración. Si no hay meseta, la FVC debe repetirse dentro de la tolerancia.</td></tr>'
+   +'<tr><td>Sin artefactos</td><td>Sin fugas, cierre de glotis ni obstrucción por la lengua.</td></tr>'
+   +'<tr><td>Repetibilidad</td><td>Al menos 3 maniobras aceptables. Las dos mejores FVC y los dos mejores FEV1 con diferencia ≤ 150 ml (≤ 100 ml o 10 % hasta los 6 años).</td></tr>'
+   +'<tr><td>Resultado</td><td>Se informa la mayor FVC y el mayor FEV1 aceptables, aunque sean de curvas distintas. El cociente se calcula con esos dos.</td></tr></table>';
+  h+='<div class="sub">Prueba broncodilatadora</div>'+ul([
+   'Medir primero el basal (pre-BD).',
+   'Salbutamol en cartucho presurizado con cámara: 4 dosis separadas de 100 µg, una pulsación cada vez (ATS/ERS 2005, tabla 9).',
+   'Repetir la espirometría a los 15 min.',
+   'Cambio (%) = (post − pre) / pre × 100.',
+   '<b>Adulto:</b> respuesta positiva si el FEV1 y/o la FVC suben ≥ 12 % y ≥ 200 ml sobre el basal (ATS/ERS 2005; criterio adoptado por la app). ERS/ATS 2022 propone otro criterio (&gt; 10 % del valor teórico).',
+   '<b>Niño:</b> positiva si sube ≥ 12 % del basal o ≥ 9 % del teórico (GEMA 6.0). En el niño se hace siempre.']);
+  h+='<div class="sub">Leer la hoja del espirómetro</div><table><tr><th>Dato</th><th>Significado</th></tr>'
+   +'<tr><td>FEV1</td><td>Volumen exhalado en el primer segundo tras el tiempo cero.</td></tr>'
+   +'<tr><td>FVC</td><td>Volumen total exhalado hasta el final de la maniobra.</td></tr>'
+   +'<tr><td>FEV1/FVC</td><td>FEV1 dividido por FVC. EPOC: &lt; 0,70 tras broncodilatador (GOLD). Asma y niño: bajo el LIN.</td></tr>'
+   +'<tr><td>LIN</td><td>Límite inferior de la normalidad (percentil 5, Z &lt; −1,64).</td></tr>'
+   +'<tr><td>% teórico</td><td>Observado / teórico × 100.</td></tr>'
+   +'<tr><td>Z-score</td><td>Desviaciones estándar respecto al esperado; corrige por edad, sexo y talla.</td></tr>'
+   +'<tr><td>FEF25-75</td><td>Depende de la FVC y del esfuerzo: no decide nada por sí solo.</td></tr></table>'
+   +'<p class="n">FVC baja con cociente normal: posible restricción; se confirma con volúmenes pulmonares.</p>';
+  h+='<div class="sub">Espirometría en el niño (GEMA 6.0)</div>'+ul([
+   'Fiable con buena técnica desde los 3-4 años; desde los 5-6 se interpreta como en el adulto.',
+   'Con niños pequeños: explicar con juegos y demostrar la maniobra. La enfermera anima y vigila la calidad.',
+   'Una espiración de 2-3 s puede valer si un experto confirma visualmente que la maniobra es correcta.',
+   'Valores de referencia GLI-2012 (3-20 años) en Z-score; obstrucción si FEV1/FVC &lt; LIN (Z &lt; −1,64). El FEF25-75 no aporta información útil.']);
+  h+='<div class="sub">Espirometría de control</div>'+ul([
+   'EPOC: al menos una vez al año (GOLD 2026). Asma del adulto: ayuda a valorar el control, junto con síntomas y ACT. Asma del niño: método básico de seguimiento (GEMA 6.0).',
+   'Para comparar dos pruebas: mismo espirómetro, maniobras de calidad, mismo tipo de valor (pre o post-BD) y paciente estable.']);
+  /* ---------- INHALADORES ---------- */
+  h+=sec('2. Inhaladores','i');
+  h+='<div class="sub">Reglas para todos los dispositivos</div>'+ul([
+   '<b>Verificar la técnica en cada visita</b> es un acto asistencial de primer orden.',
+   'Esperar al menos 30 s entre dosis de este u otro inhalador.',
+   'Si es un corticoide: enjuagar la boca con agua y escupir.',
+   '<b>Presurizado:</b> se agita. <b>Polvo seco:</b> no se agita, se mantiene horizontal y nunca se espira dentro de la boquilla (la humedad apelmaza el polvo). Excepción: Easyhaler se agita.',
+   '<b>Cámara espaciadora:</b> solo con inhaladores presurizados, nunca con polvo seco ni con Respimat.']);
+  h+='<div class="sub">Técnica paso a paso, dispositivo por dispositivo</div><p class="n">Ellipta, Turbuhaler, Genuair, Breezhaler, Accuhaler y Respimat siguen sus prospectos oficiales; el resto es un esquema general: consulta siempre la ficha del dispositivo.</p>';
+  h+='<table class="dv"><tr><th style="width:21%">Dispositivo</th><th>Pasos</th></tr>'+DEV.map(d=>'<tr><td>'+svgOf(LAB[d[0]])+'<b>'+esc(d[1])+'</b><br><span class="mc">'+esc(d[2])+'</span>'+(PAT[d[0]]?'<br><span class="pt">'+esc(PAT[d[0]])+'</span>':'')+'</td><td>'+steps(d[0])+'<p class="oj"><b>Ojo:</b> '+esc(d[3])+'</p></td></tr>').join('')+'</table>';
+  h+='<div class="sub">Cámara espaciadora</div><div class="cam">'+['Cámara con boquilla','Cámara con mascarilla','Cámara de gran volumen'].map(l=>'<div>'+svgOf(l)+'<span>'+l.replace('Cámara','Cámara')+'</span></div>').join('')+'</div>'+ul([
+   '<b>Compacta con boquilla</b> (Keychamber, Universal Chamber, Aerochamber Plus): adultos y niños que colaboran, desde unos 4 años.',
+   '<b>Con mascarilla</b> (Aerochamber Plus Flow-Vu, Babyhaler, Pediatric): lactantes y niños menores de 3-4 años; cubrir solo nariz y boca. Quitar la mascarilla en cuanto el niño colabore.',
+   '<b>Gran volumen</b> (Volumatic): siempre sin mascarilla; adaptador propio (solo algunos cartuchos). Volumen ideal 150-200 ml.',
+   '<b>Respirar con tranquilidad por la cámara:</b> 2-3 veces si es pequeña, 3-5 si es grande (contar 5-10 s si no colabora).',
+   'Si hay otra dosis: esperar 1 min, agitar y repetir. Nunca varias pulsaciones seguidas.',
+   'Si usó mascarilla, lavar la cara además de enjuagar la boca.']);
+  h+='<div class="sub">Mantenimiento de la cámara (AEP)</div>'+ul([
+   'Limpiar con agua y jabón neutro. Las de plástico: sumergir al menos 1 h una vez por semana en detergente doméstico, aclarar y dejar secar 24 h sin frotar.',
+   'Si es nueva, cebarla con varias pulsaciones del fármaco.',
+   'Comprobar las válvulas y cambiar la cámara si hay fisuras.']);
+  h+='<div class="sub">Elección del dispositivo en el niño (AEP)</div><table><tr><th>Edad</th><th>De elección</th><th>Alternativa</th></tr>'
+   +'<tr><td>&lt; 4 años</td><td>Presurizado con cámara y mascarilla facial</td><td>Nebulizador con mascarilla</td></tr>'
+   +'<tr><td>4-6 años</td><td>Presurizado con cámara y boquilla</td><td>Presurizado con cámara y mascarilla; nebulizador con mascarilla</td></tr>'
+   +'<tr><td>&gt; 6 años</td><td>Polvo seco, o presurizado con cámara y boquilla</td><td>Presurizado activado por inspiración; nebulizador con boquilla</td></tr></table>'
+   +ul(['Polvo seco: necesita un flujo inspiratorio de 30-60 l/min; no usar en niños pequeños ni en crisis moderadas o graves.',
+     'Presurizado de autodisparo (Easy-Breathe, Autohaler): se activa con 18-30 l/min.',
+       'Nebulización: reservada a crisis graves.']);
+  h+='<div class="sub">Lista de comprobación en consulta</div>'+cl([
+   '☐ Prepara bien la dosis (agitar o no, clic, giro, cápsula, según el dispositivo).',
+   '☐ Espira lejos del inhalador, sin soplar dentro.',
+   '☐ Sella los labios y no tapa las entradas de aire.',
+   '☐ Inspira como pide su dispositivo (lenta y profunda en presurizado y Respimat; rápida, fuerte y profunda en polvo seco; respiración tranquila en cámara).',
+   '☐ Aguanta la respiración unos segundos (hasta 10 s) y enjuaga la boca si es corticoide.',
+   '☐ No hace más de una pulsación por inhalación en la cámara.',
+   '☐ Mira el contador o la ventana de control, y limpia el dispositivo como indica su ficha.']);
+  h+='<footer>Fuentes: ATS/ERS 2019 (calidad de la espirometría) · ATS/ERS 2005 (Pellegrino, tabla 9, prueba broncodilatadora) · GEMA 6.0 · GOLD 2026 · GLI-2012 · fichas técnicas de la AEMPS y hojas de Osakidetza (dispositivos) · AEP (cámaras y elección en el niño). Los pasos de cada dispositivo son los de las animaciones de la app. Herramienta de apoyo: no sustituye al prospecto del dispositivo ni al juicio clínico.</footer>';
+  return h;
+}
+function exportar(){
+  let sh=document.getElementById('printSheet');if(!sh){sh=document.createElement('div');sh.id='printSheet';document.body.append(sh);}
+  sh.innerHTML=build();sh.classList.add('guia-enf');
+  document.body.classList.add('pg');
+  const done=()=>{document.body.classList.remove('pg');sh.classList.remove('guia-enf');removeEventListener('afterprint',done);};
+  addEventListener('afterprint',done);setTimeout(()=>window.print(),50);
+}
+window.buildGuiaEnf=build;window.exportarGuiaEnf=exportar;
+const st=document.createElement('style');
+st.textContent='#printSheet.guia-enf h2.e,#printSheet.guia-enf h2.i{font-size:11.5pt;margin:6pt 0 4pt}#printSheet.guia-enf h2.e{background:#1d5b7a}#printSheet.guia-enf h2.i{background:#2f4f8f}#printSheet.guia-enf .pb{break-after:page;page-break-after:always}#printSheet.guia-enf ol.st{margin:0 0 2pt 12pt}#printSheet.guia-enf ol.st li{margin-bottom:1pt}#printSheet.guia-enf .oj{font-size:8pt;color:#333;margin:1.5pt 0 0}#printSheet.guia-enf svg.dsvg{display:block;width:44mm;height:auto;margin:0 0 1pt}#printSheet.guia-enf .cam{display:flex;gap:6mm;margin:2pt 0 4pt}#printSheet.guia-enf .cam div{text-align:center;font-size:7.6pt;color:#333}#printSheet.guia-enf .cam svg.dsvg{width:54mm;margin:0 auto}#printSheet.guia-enf .cl div{margin:.5pt 0}#printSheet.guia-enf .pt{font-size:7.6pt;color:#555}#printSheet.guia-enf .mc{color:#1d4ed8;font-size:7.8pt}#printSheet.guia-enf table.dv td{font-size:8.2pt}#printSheet.guia-enf table.dv tr{break-inside:avoid}#printSheet.guia-enf .n{margin:2pt 0 4pt;font-size:8.6pt}.btn-guia-enf{margin:.3rem 0 .6rem}';
+document.head.appendChild(st);
+document.addEventListener('DOMContentLoaded',()=>{
+  const mk=()=>{const b=document.createElement('button');b.type='button';b.className='btn btn-guia-enf';b.textContent='Guía rápida de enfermería (PDF)';b.onclick=exportar;return b;};
+  const e=document.querySelector('#espiro h2');if(e)e.after(mk());
+  const i=document.querySelector('#inhaladores .lead');if(i)i.after(mk());
+});
+})();
+</script>
+<script id="autotest">
+(function(){
+'use strict';
+/* =====================================================================
+   AUTOTEST de RespiraAP. Prueba el motor de cálculo (RespEngine / makeEngine), no la interfaz.
+   T(nombre, ok, detalle): registra un resultado. Cada caso escribe su cálculo o su fuente.
+   Mutantes: copias del motor con una constante cambiada; el autotest exige que algún test falle.
+   ===================================================================== */
+const REFS=[
+ /* e: 1 = contrastado con un texto abierto; 0 = sin contrastar; 2 = criterio de la app (decisión de diseño, sin fuente que buscar) */
+ {p:'FEV1/FVC post-BD < 0,70 = obstrucción (adulto)',v:'0,70',f:'GOLD 2026, definición y diagnóstico de EPOC (texto extraído l. 1840 y 2247)',e:1},
+ {p:'Respuesta broncodilatadora positiva, adulto: ΔFEV1 ≥ 12 % y ≥ 200 ml sobre el basal',v:'12 % y 200 ml',f:'GEMA 6.0, apartado 2.3 y tabla 2.3 (l. 2021 y 2093); ATS/ERS 2005. Ojo: ERS/ATS 2022 (Stanojevic, pp. 11-12) propone sustituirlo por > 10 % del valor predicho, no por el basal. La app sigue GEMA/2005',e:1},
+ {p:'Respuesta broncodilatadora positiva, niño: ≥ 12 % del basal o ≥ 9 % del teórico',v:'12 % / 9 %',f:'GEMA 6.0, apartado 2.3 (l. 2222-2223)',e:1},
+ {p:'Límite inferior de la normalidad: Z-score −1,64 / −1,645 (percentil 5)',v:'−1,645 en LIN; −1,64 en la decisión',f:'GOLD 2026 (l. 4653, Z −1,645); GEMA 6.0 (l. 2011 y 2219, −1,64); calculadora GLI: LIN con z = −1,645',e:1},
+ {p:'mMRC ≥ 2 separa «menos disnea» de «más disnea» (grupo B)',v:'2',f:'GOLD 2026 (l. 5563-5565)',e:1},
+ {p:'Grupo E: una exacerbación moderada ya lo define (GOLD 2026 lo ampliaba desde ≥ 2 o 1 grave)',v:'≥ 1',f:'GOLD 2026 (l. 6005-6008: «Group E has been modified to include individuals with one moderate exacerbation»)',e:1},
+ {p:'CAT (CAAT) ≥ 10 = sintomático (grupo B)',v:'10',f:'GOLD 2026 (l. 8147 y 9681)',e:1},
+ {p:'CAT: bandas de impacto <10 bajo, 10-20 medio, 21-30 alto, >30 muy alto',v:'10 / 20 / 30',f:'Guía de uso CAT/CAAT, edición 10, noviembre de 2026, p. 10',e:1},
+ {p:'Eosinófilos ≥ 300/µL: triple (LABA+LAMA+ICS) inicial en grupo E',v:'300',f:'GOLD 2026 (l. 8207 y 8212)',e:1},
+ {p:'ACT: rango 5-25; ≥ 20 bien controlada, 16-19 parcialmente controlada, ≤ 15 mal controlada',v:'20 / 16 / 15',f:'GEMA 6.0, tabla de cuestionarios, p. 53 (l. 2636-2645)',e:1},
+ {p:'ACT: 25 = «totalmente controlada» frente a 20-24 «bien controlada»',v:'25',f:'sin contrastar (no figura en GEMA 6.0; solo se ha citado un folleto de pacientes que no se ha abierto)',e:0},
+ {p:'Asma del adulto, lógica de decisión: SABA ≥ 3 usos o ≥ 1 exacerbación o ACT < 20 → escalón 2 de inicio; «controlado» = 0 exacerbaciones y (ACT ≥ 20, o SABA ≤ 1 si no hay ACT); sube un escalón si no controlado; deriva desde el escalón 4',v:'ver motor',f:'sin contrastar en esta sesión (el algoritmo de GEMA/GINA que sigue no se ha abierto línea a línea)',e:0},
+ {p:'Fórmula LMS: Z = ((x/M)^L − 1)/(L·S); LIN = M·(1 − z·L·S)^(1/L); % predicho = x/M',v:'fórmula',f:'Suplemento GLI-2012 (l. 270-277). El suplemento escribe 1,644 en el LIN; el Excel y la calculadora oficiales usan 1,645, como la app (diferencia ~10⁻⁴)',e:1},
+ {p:'Simulador espirométrico (curva volumen-tiempo y flujo-volumen)',v:'modelo propio',f:'criterio de la app: modelo didáctico, no es un cálculo clínico',e:2},
+ {p:'Pulmonary Score: FR < 6 años ≤30 / 31-45 / 46-60 / >60; ≥ 6 años ≤20 / 21-35 / 36-50 / >50; leve 0-3, moderada 4-6, grave 7-9',v:'tabla',f:'GEMA 6.0, tabla 5.8 (l. 7126-7146)',e:1},
+ {p:'Gravedad global: SaO2 > 94 % leve, 91-94 % moderada, < 91 % grave; manda la mayor gravedad',v:'94 / 91',f:'GEMA 6.0, tabla 5.9 (l. 7153-7165)',e:1},
+ {p:'Dosis en crisis: prednisona 1 mg/kg (máx. 40 mg) leve-moderada y 2 mg/kg (máx. 40-50) grave; dexametasona 0,3-0,6 mg/kg (máx. 12 mg); salbutamol nebulizado 0,15 mg/kg (mín. 2, máx. 5 mg); sulfato de magnesio 40-50 mg/kg (máx. 2 g)',v:'ver motor',f:'GEMA 6.0, tabla 5.10 (l. 7176-7219). La app aplica tope 40 mg en la grave; GEMA admite 50 mg en adolescentes (el texto de la app lo dice)',e:1},
+ {p:'Coeficientes y splines GLI-2012 (3-20 años) del HTML',v:'tabla GLI',f:'Comparados con GLI Sheet Calculator V2 y Individual Calculator V4 (Excel oficiales de GLI, copia archivada). Coeficientes idénticos y splines con diferencia ≤ 5·10⁻⁵ (la app guarda 4 decimales), tras corregir en v43 el signo del coeficiente de S (FEV1/FVC, niña, etnia 2), que estaba invertido. Casos de M y LIN comprobados además en la calculadora web de GLI',e:1},
+ {p:'Control espirométrico: descenso ≥ 15 % del FEV1 a ~1 año',v:'−15 %',f:'ATS/ERS 2005 (Pellegrino), tabla 12, p. 961 (PDF p. 14): cambio significativo año a año ≥ 15 % del FEV1 en sanos',e:1},
+ {p:'Control espirométrico a corto plazo: ≥ 12 % y ≥ 200 ml',v:'12 % / 200 ml',f:'sin contrastar para seguimiento: el 12 %/200 ml es el criterio de broncodilatación de GEMA. En ATS/ERS 2005 el cambio entre semanas es ≥ 12 % en sanos y ≥ 20 % en EPOC, y en el mismo día ≥ 5 % y ≥ 13 %. No hay umbral de 200 ml para seguimiento',e:0},
+ {p:'Control espirométrico: ritmo de descenso > 40 ml/año',v:'−40 ml/año',f:'sin contrastar: no figura en el texto de GOLD 2026 ni en el de GesEPOC 2025 (búsqueda de «40 ml»). Se ha citado ECLIPSE (Vestbo, NEJM 2011), no abierto',e:0},
+ {p:'Control espirométrico: intervalo anual ≥ 0,75 años; ritmo mostrado desde 0,5 años; año = 365,25 días',v:'0,75 / 0,5 / 365,25',f:'criterio de la app (decisión de diseño; no hay fuente que contrastar)',e:2}
+];
+const near=(a,b,t)=>Math.abs(a-b)<=(t===undefined?1e-9:t);
+const rel=(a,b,t)=>Math.abs(a-b)<=Math.abs(b)*(t===undefined?1e-7:t);
+function lcg(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+
+function suite(E,T){
+  /* ---------- A. CASOS RESUELTOS A MANO ---------- */
+  // CAT: bandas de la app (10/20/30). Umbrales sin contrastar; aquí se prueba la aritmética de los límites.
+  [[0,0],[9,0],[10,1],[20,1],[21,2],[30,2],[31,3],[40,3]].forEach(([t,n])=>
+    T('CAT '+t+' → nivel '+n,E.catClass(t).nivel===n,'bandas: <10 bajo; 10-20 medio; 21-30 alto; >30 muy alto (guía CAT/CAAT ed. 10, nov. 2026, p. 10). '+t+' cae en la banda '+n));
+  [[25,0,'Asma totalmente controlada'],[24,0,'Asma bien controlada'],[20,0,'Asma bien controlada'],[19,1,'Parcialmente controlada'],[16,1,'Parcialmente controlada'],[15,2,'Mal controlada'],[5,2,'Mal controlada']].forEach(([t,n,m])=>{
+    const r=E.actClass(t);T('ACT '+t+' → '+m,r.nivel===n&&r.msg===m,'GEMA 6.0 p. 53: ≥ 20 bien controlada, 16-19 parcial, ≤ 15 mala; 25 = máximo («totalmente» sin contrastar)');});
+  T('Diagnóstico EPOC: 0,69 sí, 0,70 no',E.epocDiag(0.69)==='epoc'&&E.epocDiag(0.70)==='noobs'&&E.epocDiag(0.5)==='epoc'&&E.epocDiag(0)==='','GOLD: FEV1/FVC < 0,7 post-BD. 0,69 < 0,70; 0,70 no es < 0,70; 0 = sin dato');
+  [[1,0,null,'A'],[2,0,null,'B'],[1,0,9,'A'],[1,0,10,'B'],[0,1,null,'E'],[4,2,25,'E'],[0,0,null,'A'],[3,0,0,'B']].forEach(([m,x,c,g])=>
+    T('Grupo GOLD mMRC '+m+', exac '+x+', CAT '+c+' → '+g,E.epocGrupo(m,x,c)===g,'GOLD 2026: ≥ 1 exacerbación → E; si no, mMRC ≥ 2 o CAT ≥ 10 → B; si no, A'));
+  T('ICS por eosinófilos: 300 sí, 299 no',E.epocICS(300)===true&&E.epocICS(299)===false,'GOLD: ≥ 300 células/µL');
+  // Asma adulto
+  const A=(a,b,c,d)=>E.asma(a,b,c,d);
+  T('Asma inicial sin datos de riesgo → idx 0',A(0,0,0,null).modo==='inicial'&&A(0,0,0,null).idx===0,'exac 0, SABA 0, sin ACT: idx = 0');
+  T('Asma inicial con SABA 3 → idx 1',A(0,3,0,null).idx===1,'saba === 3 → idx 1');
+  T('Asma inicial con 1 exacerbación → idx 1',A(1,0,0,null).idx===1,'exac ≥ 1 → idx 1');
+  T('Asma inicial ACT 19 → idx 1; ACT 20 → idx 0',A(0,0,0,19).idx===1&&A(0,0,0,20).idx===0,'ACT < 20 sube a idx 1');
+  T('Controlado por SABA ≤ 1 sin ACT',A(0,1,2,null).controlado===true&&A(0,2,2,null).controlado===false,'sin ACT: SABA ≤ 1 y 0 exacerbaciones');
+  T('Controlado por ACT ≥ 20',A(0,3,2,20).controlado===true&&A(0,0,2,19).controlado===false,'con ACT manda ACT: 20 sí, 19 no');
+  T('Tratamiento 2 controlado → mantener en escalón idx 1',A(0,0,2,20).modo==='mantener'&&A(0,0,2,20).cur===1,'cur = min(actual − 1, 3) = 1');
+  T('Tratamiento 2 no controlado → subir al idx 2',A(0,0,2,19).modo==='subir'&&A(0,0,2,19).nxt===2&&!A(0,0,2,19).derivar,'nxt = min(cur + 1, 3) = 2');
+  T('Tratamiento 4 no controlado → derivar',A(1,0,4,null).derivar===true&&A(1,0,4,null).nxt===3,'cur = 3 → derivar; nxt se queda en 3');
+  T('Exacerbación impide «controlado» aunque ACT sea 25',A(1,0,2,25).controlado===false,'exac === 0 es obligatorio');
+  // Espirometría adulto
+  const S=(r,a,b)=>E.spiro(r,a,b);
+  T('Espiro: 0,69 obstrucción, 0,70 normal, vacío sin dato',S(0.69).estado==='obst'&&S(0.70).estado==='normal'&&S(0).estado==='sin','GOLD < 0,7');
+  T('Reversibilidad 2000→2250: +250 ml, +12,5 % → sí',S(0.6,2000,2250).rev===true&&near(S(0.6,2000,2250).pct,12.5),'250/2000 = 0,125 = 12,5 % (≥ 12 y ≥ 200) · GEMA tabla 2.3');
+  T('Reversibilidad 2000→2240: +240 ml, +12,0 % → sí (límite)',S(0.6,2000,2240).rev===true,'240/2000 = 12,0 %: el límite incluye el 12 % (≥)');
+  T('Reversibilidad 2000→2230: +11,5 % → no',S(0.6,2000,2230).rev===false,'230/2000 = 11,5 % < 12');
+  T('Reversibilidad 1000→1150: +15 % pero +150 ml → no',S(0.6,1000,1150).rev===false&&near(S(0.6,1000,1150).pct,15),'150/1000 = 15 % pero 150 < 200 ml');
+  T('Reversibilidad 2000→2200: +200 ml pero +10 % → no',S(0.6,2000,2200).rev===false,'200 ml cumple, 200/2000 = 10 % < 12');
+  T('Reversibilidad 1000→1200: +200 ml y +20 % → sí (límite de ml)',S(0.6,1000,1200).rev===true,'200 ≥ 200 incluido');
+  // Crisis niño
+  const C=(g6,fr,sib,ecm,sat,peso)=>E.crisis(g6,fr,sib,ecm,sat,peso===undefined?NaN:peso);
+  [[20,0],[21,1],[35,1],[36,2],[50,2],[51,3]].forEach(([fr,pf])=>T('Pulmonary Score ≥ 6 años: FR '+fr+' → '+pf+' pts',C(1,fr,0,0,NaN).pf===pf,'GEMA tabla 5.8: ≤20 → 0; 21-35 → 1; 36-50 → 2; >50 → 3'));
+  [[30,0],[31,1],[45,1],[46,2],[60,2],[61,3]].forEach(([fr,pf])=>T('Pulmonary Score < 6 años: FR '+fr+' → '+pf+' pts',C(0,fr,0,0,NaN).pf===pf,'GEMA tabla 5.8: ≤30 → 0; 31-45 → 1; 46-60 → 2; >60 → 3'));
+  T('Score 3 → leve, 4 → moderada, 6 → moderada, 7 → grave',C(1,10,3,0,NaN).g===0&&C(1,10,3,1,NaN).g===1&&C(1,10,3,3,NaN).g===1&&C(1,51,3,1,NaN).g===2,'0+3+0=3 leve; 0+3+1=4 mod; 0+3+3=6 mod; 3+3+1=7 grave · GEMA tabla 5.8');
+  T('Sin sibilancias con ECM ≥ 2 se puntúa sibilancias 3',C(1,10,0,2,NaN).sib===3&&C(1,10,0,2,NaN).score===5&&C(1,10,0,1,NaN).sib===0,'nota ** de la tabla 5.8: 0+3+2 = 5; con ECM 1 no se cambia');
+  [[95,0],[94,1],[91,1],[90,2]].forEach(([sa,g])=>T('SaO2 '+sa+' % → gravedad '+g,C(1,10,0,0,sa).g===g,'GEMA tabla 5.9: > 94 leve; 91-94 moderada; < 91 grave'));
+  T('Con SaO2 baja manda la mayor gravedad',C(1,10,0,0,90).g===2&&C(1,51,3,3,99).g===2&&C(1,10,3,1,90).g===2,'max(gravedad clínica, gravedad por SaO2) · GEMA tabla 5.9');
+  T('Sin SaO2 → gs nulo',C(1,10,0,0,NaN).gs===null,'isNaN(sat)');
+  const d20=C(1,10,0,0,NaN,20).dosis;
+  T('Dosis 20 kg',d20&&near(d20.pred1,20)&&near(d20.pred2,40)&&near(d20.neb,3)&&near(d20.dexaLo,6)&&near(d20.dexaHi,12)&&near(d20.mgLo,800)&&near(d20.mgHi,1000),'pred 1 mg/kg = 20; 2 mg/kg = 40 (tope 40); neb 0,15 × 20 = 3; dexa 0,3 × 20 = 6 y 0,6 × 20 = 12 (tope 12); Mg 40 × 20 = 800 y 50 × 20 = 1000 · GEMA tabla 5.10');
+  const d50=C(1,10,0,0,NaN,50).dosis;
+  T('Dosis 50 kg: topes',d50&&near(d50.pred1,40)&&near(d50.neb,5)&&near(d50.dexaHi,12)&&near(d50.mgLo,2000)&&near(d50.mgHi,2000),'1 × 50 = 50 → tope 40; 0,15 × 50 = 7,5 → tope 5; 0,6 × 50 = 30 → tope 12; Mg 2000 y 2500 → tope 2000');
+  const d10=C(1,10,0,0,NaN,10).dosis;
+  T('Dosis 10 kg: mínimo de nebulizado',d10&&near(d10.neb,2)&&near(d10.pred1,10)&&near(d10.pred2,20)&&near(d10.dexaLo,3)&&near(d10.dexaHi,6),'0,15 × 10 = 1,5 → mínimo 2 mg; pred 1 mg/kg = 10 y 2 mg/kg = 20 (bajo el tope); dexa 3-6');
+  T('Sin peso válido no hay dosis',C(1,10,0,0,NaN,NaN).dosis===null&&C(1,10,0,0,NaN,0).dosis===null&&C(1,10,0,0,NaN,-5).dosis===null,'peso NaN, 0 o negativo → sin dosis');
+  T('Sin FR no hay cálculo',E.crisis(1,NaN,0,0,NaN,20)===null,'FR obligatoria');
+  T('Redondeo a 1 decimal: 2,25 → 2,3; 2,595 → 2,6; 3 → 3; 0,04 → 0',E.fmt1(2.25)==='2,3'&&E.fmt1(2.595)==='2,6'&&E.fmt1(3)==='3'&&E.fmt1(0.04)==='0','2,25 × 10 = 22,5 → 23 → 2,3; 2,595 × 10 = 25,95 → 26 → 2,6; coma decimal');
+  // GLI: fórmula LMS a mano
+  const P1={L:1,M:2,S:0.1},P0={L:0,M:2,S:0.1},P2={L:2,M:2,S:0.1},Pm={L:-1,M:2,S:0.1};
+  T('Z de GLI, L = 1: x 1,8 → −1; x 2,2 → +1',near(E.gliZ(1.8,P1),-1)&&near(E.gliZ(2.2,P1),1),'z = ((x/M)^L − 1)/(L·S) = (0,9 − 1)/0,1 = −1');
+  T('Z de GLI, L = 0: x = 2·e^−0,1 → −1',near(E.gliZ(2*Math.exp(-0.1),P0),-1,1e-12),'z = ln(x/M)/S = −0,1/0,1 = −1');
+  T('Z de GLI, L = 2, x 2,2 → 1,05',near(E.gliZ(2.2,P2),1.05,1e-12),'((1,1)² − 1)/(2 · 0,1) = 0,21/0,2 = 1,05');
+  T('LIN de GLI, L = 1: 1,671; L = 2: 1,63829; L = −1: 1,71747',near(E.gliLLN(P1),1.671,1e-9)&&near(E.gliLLN(P2),1.638292,1e-5)&&near(E.gliLLN(Pm),1.717474,1e-5),'M·(1 − 1,645·L·S)^(1/L): 2·0,8355 = 1,671; 2·√0,671 = 1,63829; 2/1,1645 = 1,71747');
+  // GLI completo contra reimplementación independiente (Python) con los mismos coeficientes
+  [[1,1,12,152,'FEV1',1.097817065,2.544766369,0.114497253,2.060676966],[1,1,12,152,'FVC',0.9481,2.986732744,0.114602724,2.426594269],[1,1,12,152,'FEV1FVC',2.802824235,0.857223564,0.067471851,0.750504841],
+   [2,1,9.5,134,'FEV1',1.154,1.741284608,0.116895555,1.401016699],[2,1,9.5,134,'FEV1FVC',4.337203717,0.893367361,0.060072025,0.785217810],
+   [1,3,16,170,'FEV1',1.122270041,3.771469840,0.079958509,3.271176512],[2,5,5,110,'FEV1FVC',5.105502819,0.945193882,0.051080422,0.846942034]].forEach(([sx,et,ag,h,f,L,M,Sg,lln])=>{
+    const p=E.gliLMS(sx,f,ag,h,et);
+    T('GLI '+f+' sexo '+sx+' etnia '+et+' '+ag+' años '+h+' cm',rel(p.L,L,1e-7)&&rel(p.M,M,1e-7)&&rel(p.S,Sg,1e-7)&&rel(E.gliLLN(p),lln,1e-7),'L, M, S y LIN = '+L+', '+M+', '+Sg+', '+lln+' (reimplementación independiente en Python, no es una fuente externa)');});
+  // GLI contra el Excel oficial de GLI (Sheet Calculator V2, copia archivada), valores sin redondear
+  [[1, 1, 12, 152, "FEV1", 1.09781706523198, 2.544866659657981, 0.1144990856342369, 2.060750345508446],[2, 1, 9.5, 134, "FEV1", 1.154, 1.741312456277911, 0.1168998400608804, 1.401026412496233],[1, 3, 16, 170, "FEV1", 1.122270041390381, 3.77148848269301, 0.07995588505121701, 3.271209244629661],[2, 5, 5, 110, "FEV1FVC", 5.105502818816381, 0.9450779097649625, 0.05108358150553581, 0.8468304078843627]].forEach(([sx,et,ag,h,f,L,M,Sg,lln])=>{
+    const p=E.gliLMS(sx,f,ag,h,et);
+    T('GLI oficial '+f+' sexo '+sx+' etnia '+et+' '+ag+' años '+h+' cm',near(p.L,L,2e-4)&&near(p.M,M,2e-4)&&near(p.S,Sg,2e-4)&&near(E.gliLLN(p),lln,3e-4),'Excel oficial GLI: L '+L+', M '+M+', S '+Sg+', LIN (z −1,645) '+lln+'. La app guarda coeficientes con 4 decimales: tolerancia 2·10⁻⁴');});
+  const OFI=[[1, "FEV1", 1, 1.08232, 2.021255, 0.112014], [1, "FEV1", 2, 1.08232, 1.724296, 0.124989], [1, "FEV1", 3, 1.08232, 1.95154, 0.075288], [1, "FEV1", 4, 1.08232, 1.850801, 0.115738], [1, "FEV1", 5, 1.08232, 1.883099, 0.113299], [1, "FVC", 1, 0.9481, 2.353507, 0.11624], [1, "FVC", 2, 0.9481, 1.988751, 0.125845], [1, "FVC", 3, 0.9481, 2.260095, 0.07338], [1, "FVC", 4, 0.9481, 2.09218, 0.12008], [1, "FVC", 5, 0.9481, 2.167136, 0.110537], [1, "FEV1FVC", 1, 2.997047, 0.863791, 0.067268], [1, "FEV1FVC", 2, 2.997047, 0.870642, 0.064753], [1, "FEV1FVC", 3, 2.997047, 0.868555, 0.053838], [1, "FEV1FVC", 4, 2.997047, 0.888586, 0.058398], [1, "FEV1FVC", 5, 2.997047, 0.872996, 0.061724], [2, "FEV1", 1, 1.154, 1.941576, 0.116597], [2, "FEV1", 2, 1.154, 1.673806, 0.129066], [2, "FEV1", 3, 1.154, 1.912861, 0.115333], [2, "FEV1", 4, 1.154, 1.720647, 0.125464], [2, "FEV1", 5, 1.154, 1.808866, 0.117934], [2, "FVC", 1, 0.8236, 2.201575, 0.118307], [2, "FVC", 2, 0.8236, 1.884519, 0.128289], [2, "FVC", 3, 0.8236, 2.144642, 0.098729], [2, "FVC", 4, 0.8236, 1.891883, 0.123864], [2, "FVC", 5, 0.8236, 2.025614, 0.112503], [2, "FEV1FVC", 1, 4.275806, 0.888587, 0.06027], [2, "FEV1FVC", 2, 4.275806, 0.893475, 0.058447], [2, "FEV1FVC", 3, 4.275806, 0.896459, 0.051152], [2, "FEV1FVC", 4, 4.275806, 0.914316, 0.051767], [2, "FEV1FVC", 5, 4.275806, 0.898056, 0.055304]];
+  let okO=true,malO=[];OFI.forEach(([sx,f,et,L,M,Sg])=>{const p=E.gliLMS(sx,f,10.0,140,et);
+    if(!(near(p.L,L,2e-4)&&rel(p.M,M,3e-4)&&rel(p.S,Sg,3e-4))){okO=false;malO.push(sx+f+et);}});
+  T('GLI oficial: 30 combinaciones sexo × magnitud × etnia (10 años, 140 cm) coinciden con el Excel oficial',okO,'Excel oficial GLI, L, M y S a 10,0 años y 140 cm; tolerancia relativa 3·10⁻⁴'+(malO.length?'. Fallan: '+malO.join(', '):''));
+  // Espirometría pediátrica
+  const pe=E.pedSpiro(1,1,12,152,1620,2350,1880);
+  T('Niño 12 años 152 cm, FEV1 1620, FVC 2350: Z FEV1/FVC −2,417; obstructivo',near(pe.zR,-2.417080,1e-5)&&pe.obst===true&&near(pe.ratio,1.62/2.35,1e-12),'1620/2350 = 0,6894; Z calculado de forma independiente = −2,41708');
+  T('Mismo niño: Z FEV1 −3,110 y Z FVC −1,871',near(pe.zE,-3.109933,1e-5)&&near(pe.zV,-1.871384,1e-5)&&pe.fevBajo&&pe.fvcBaja,'cálculo independiente; ambos < −1,64');
+  T('Frontera del Z de decisión: Z −1,550 no obstructivo; −1,643 y −1,701 sí',!E.pedSpiro(1,1,12,152,1780,2350,NaN).obst&&E.pedSpiro(1,1,12,152,1764,2350,NaN).obst&&E.pedSpiro(1,1,12,152,1754,2350,NaN).obst,'FEV1 1780/1764/1754 con FVC 2350 → Z −1,5498; −1,6432; −1,7008 (independiente). Corte −1,64 (GEMA)');
+  const pf=E.pedSpiro(1,1,12,152,2000,2300,NaN);
+  T('FVC baja con cociente normal',pf.fvcBaja===true&&pf.obst===false&&near(pf.zV,-2.019371,1e-5),'2000/2300 → Z cociente +0,216; Z FVC −2,019 (independiente)');
+  T('BD niño 1620→1880: +16,05 % basal, +10,22 % teórico → positiva',near(pe.bd.d,16.049383,1e-5)&&near(pe.bd.dt,10.217048,1e-5)&&pe.bd.pos===true,'260/1620 = 16,049 %; 0,26 L / 2,5448 L (teórico) = 10,217 % · GEMA 2.3: ≥ 12 % basal o ≥ 9 % teórico');
+  const b2=E.pedSpiro(1,1,12,152,1620,2350,1798).bd;
+  T('BD niño 1620→1798: +10,99 % y +6,99 % → negativa',near(b2.d,10.987654,1e-5)&&near(b2.dt,6.994748,1e-5)&&b2.pos===false,'178/1620 = 10,988 %; 0,178/2,5448 = 6,995 %');
+  const b3=E.pedSpiro(1,1,12,152,1620,2350,1830).bd;
+  T('BD niño 1620→1830: +12,96 % basal, +8,25 % teórico → positiva solo por el basal',near(b3.d,12.962963,1e-5)&&near(b3.dt,8.252231,1e-5)&&b3.pos===true,'210/1620 = 12,963 % ≥ 12; 0,21/2,5448 = 8,25 % < 9');
+  const b4=E.pedSpiro(1,1,12,152,2500,3100,2740).bd;
+  T('BD niño 2500→2740: +9,6 % basal, +9,43 % teórico → positiva solo por el teórico',near(b4.d,9.6,1e-9)&&near(b4.dt,9.431121,1e-5)&&b4.pos===true,'240/2500 = 9,6 % < 12; 0,24/2,5448 = 9,431 % ≥ 9');
+  const b5=E.pedSpiro(1,1,12,152,2500,3100,2716).bd;
+  T('BD niño 2500→2716: +8,64 % basal y +8,49 % teórico → negativa',near(b5.d,8.64,1e-9)&&near(b5.dt,8.488,1e-3)&&b5.pos===false,'216/2500 = 8,64 % < 12; 0,216/2,5448 = 8,49 % < 9');
+  T('Sin FEV1 posterior no hay BD',E.pedSpiro(1,1,12,152,1620,2350,NaN).bd===null&&E.pedSpiro(1,1,12,152,1620,2350,0).bd===null,'post NaN o 0');
+  // Control espirométrico
+  const K1=(a,b,c,d)=>E.ctrl(a,b,c||'',d||'');
+  T('Control 2000→2300 sin fechas: +300 ml, +15 % → mejoría a corto plazo',K1(2000,2300).cat==='cortoSube'&&near(K1(2000,2300).pct,15)&&K1(2000,2300).sinFechas===true,'300/2000 = 15 %; ≥ 12 % y ≥ 200 ml');
+  T('Control 2000→1800: −10 %, −200 ml → dentro de la variabilidad',K1(2000,1800).cat==='cortoVar','−200/2000 = −10 % (> −12)');
+  T('Control 2000→1700: −15 %, −300 ml → descenso a corto plazo',K1(2000,1700).cat==='cortoBaja','−300/2000 = −15 %');
+  T('Control 2000→2240: exactamente 12 % y 240 ml → mejoría (límite)',K1(2000,2240).cat==='cortoSube','240/2000 = 12,0 %');
+  T('Control 1000→1150: 15 % pero 150 ml → variabilidad',K1(1000,1150).cat==='cortoVar','150 < 200 ml');
+  const Y0='2024-01-01',Y1='2025-01-01';
+  T('Control 2500→2100 a 366 días: −16 % → descenso ≥ 15 %',K1(2500,2100,Y0,Y1).cat==='caida','−400/2500 = −16 % ≤ −15; 366 días = 1,002 años ≥ 0,75');
+  T('Control 2500→2400 a 366 días: ritmo −99,80 ml/año',K1(2500,2400,Y0,Y1).cat==='ritmo'&&near(K1(2500,2400,Y0,Y1).ritmo,-99.79511,1e-3),'366/365,25 = 1,0020534 años; −100/1,0020534 = −99,795 ml/año ≤ −40');
+  T('Control 2500→2490 a 366 días: estable',K1(2500,2490,Y0,Y1).cat==='estable','−10 ml: ritmo −9,98 ml/año');
+  T('Control 2500→2465: −34,9 ml/año → estable; 2500→2455: −44,9 → ritmo',K1(2500,2465,Y0,Y1).cat==='estable'&&K1(2500,2455,Y0,Y1).cat==='ritmo','−35/1,0020534 = −34,93 > −40; −45/1,0020534 = −44,91 ≤ −40');
+  T('Control 2500→2150 a 366 días: −14 % → no «caída» pero sí ritmo',K1(2500,2150,Y0,Y1).cat==='ritmo','−350/2500 = −14 % > −15; ritmo −349 ml/año');
+  T('Control 2500→2800 a 366 días: +12 %, +300 ml → mejoría; 2500→2790 → estable',K1(2500,2800,Y0,Y1).cat==='mejora'&&K1(2500,2790,Y0,Y1).cat==='estable','300/2500 = 12,0 %; 290/2500 = 11,6 %');
+  T('Control a 91 días con −16 % → criterio a corto plazo, no «caída anual»',K1(2500,2100,Y0,'2024-04-01').cat==='cortoBaja','91 días = 0,249 años < 0,75');
+  T('Control a 273 días (0,7474 años) → corto plazo; a 274 días (0,7502) → anual',K1(2500,2400,Y0,'2024-09-30').cat==='cortoVar'&&K1(2500,2400,Y0,'2024-10-01').cat==='ritmo','273/365,25 = 0,74743 < 0,75; 274/365,25 = 0,75017 ≥ 0,75');
+  T('Ritmo anual solo con ≥ 0,5 años: 152 días no, 213 días sí',K1(2500,2400,Y0,'2024-06-01').ritmoOk===false&&K1(2500,2400,Y0,'2024-08-01').ritmoOk===true,'152/365,25 = 0,416; 213/365,25 = 0,583');
+  T('Control: fecha posterior < anterior → error de fechas',K1(2500,2400,Y1,Y0).err==='fechas','días ≤ 0');
+  T('Control: valores no válidos',K1(0,2000).err==='valores'&&K1(2000,-5).err==='valores'&&E.ctrl(NaN,2000,'','').err==='valores','0, negativo o NaN');
+  // Simulador
+  const m=E.sx({FVC:4.4,PEF:7,p:1.1,slow:false,cut:false});
+  T('Simulador: V(tp) = 2·PEF·tp/3 = 0,37333 L',near(m.V(m.tp),0.373333333,1e-8),'PEF = 7 L/s, tp = 0,08 s: 7 × (0,08 − 0,08/3) = 7 × 0,053333 = 0,37333');
+  T('Simulador preset normal: FVC ≤ 4,4 y FEV1/FVC entre 0 y 1',m.fvc<=4.4+1e-9&&m.fvc>4&&m.fev<m.fvc&&m.fev/m.fvc>0.5&&m.fev/m.fvc<1,'FVC '+m.fvc.toFixed(3)+' L, FEV1 '+m.fev.toFixed(3)+' L');
+
+  /* ---------- B. PROPIEDADES QUE DEBEN CUMPLIRSE SIEMPRE ---------- */
+  const R=lcg(2026);
+  // B1 ida y vuelta de unidades
+  let okU=true,worst=0;[0,1,12.5,1620,3999.9,R()*5000,R()*5000].forEach(v=>{const e1=Math.abs(E.lToMl(E.mlToL(v))-v),e2=Math.abs(E.mlToL(E.lToMl(v/1000))-v/1000);worst=Math.max(worst,e1,e2);if(e1>1e-9||e2>1e-12)okU=false;});
+  T('Propiedad: ml → L → ml devuelve el valor',okU,'7 valores; error máximo '+worst.toExponential(1));
+  T('Propiedad: 1620 ml = 1,62 L y 2,35 L = 2350 ml',near(E.mlToL(1620),1.62,1e-12)&&near(E.lToMl(2.35),2350,1e-9),'÷ 1000 y × 1000');
+  // B2 la escala no cambia el porcentaje
+  let okS=true;for(let i=0;i<40;i++){const a=500+R()*4000,b=500+R()*4000,k=[0.001,0.1,1,10,1000][i%5];const x=E.ctrl(a,b,'',''),y=E.ctrl(a*k,b*k,'',''); if(!near(x.pct,y.pct,1e-7)||!near(x.d*k,y.d,1e-6*Math.max(1,Math.abs(y.d))))okS=false;}
+  T('Propiedad: escalar los dos FEV1 no cambia el % y escala el Δ',okS,'40 pares aleatorios × 5 factores');
+  let okSg=true;for(let i=0;i<40;i++){const a=500+R()*4000,b=500+R()*4000,x=E.ctrl(a,b,'','');if(Math.sign(x.pct)!==Math.sign(x.d))okSg=false;}
+  T('Propiedad: el signo del % coincide con el del Δ',okSg,'40 pares');
+  // B3 monotonía
+  let mono=true;for(let t=1;t<=40;t++)if(E.catClass(t).nivel<E.catClass(t-1).nivel)mono=false;
+  T('Propiedad: la banda del CAT no baja al subir la puntuación (0-40)',mono,'41 valores');
+  mono=true;for(let t=6;t<=25;t++)if(E.actClass(t).nivel>E.actClass(t-1).nivel)mono=false;
+  T('Propiedad: la banda del ACT no empeora al subir la puntuación (5-25)',mono,'21 valores');
+  const ord={A:0,B:1,E:2};
+  mono=true;for(let mm=0;mm<4;mm++)for(let ex=0;ex<3;ex++)for(let c=0;c<40;c+=1){
+    if(ord[E.epocGrupo(mm+1,ex,c)]<ord[E.epocGrupo(mm,ex,c)])mono=false;
+    if(ord[E.epocGrupo(mm,ex+1,c)]<ord[E.epocGrupo(mm,ex,c)])mono=false;
+    if(ord[E.epocGrupo(mm,ex,c+1)]<ord[E.epocGrupo(mm,ex,c)])mono=false;}
+  T('Propiedad: el grupo GOLD (A < B < E) no baja al subir mMRC, exacerbaciones o CAT',mono,'4 × 3 × 40 combinaciones');
+  mono=true;for(const g6 of [0,1])for(let sib=0;sib<4;sib++)for(let ec=0;ec<4;ec++){let prev=-1,ps=-1;for(let fr=5;fr<=80;fr++){const r=E.crisis(g6,fr,sib,ec,NaN,NaN);if(r.g<prev||r.score<ps)mono=false;prev=r.g;ps=r.score;}}
+  T('Propiedad: gravedad y score de la crisis no bajan al subir la FR',mono,'2 edades × 16 combinaciones × 76 FR');
+  mono=true;for(const g6 of [0,1])for(const fr of [10,30,50,70])for(let ec=0;ec<4;ec++){let prev=-1;for(let sib=0;sib<4;sib++){if(sib===0&&ec>=2)continue;const r=E.crisis(g6,fr,sib,ec,NaN,NaN);if(r.score<prev)mono=false;prev=r.score;}}
+  T('Propiedad: el score no baja al subir sibilancias',mono,'combinaciones sin la regla de sibilancias 3');
+  mono=true;for(const g6 of [0,1])for(const fr of [10,40,70])for(let sib=0;sib<4;sib++)for(let ec=0;ec<4;ec++){let prev=3;for(let sa=70;sa<=100;sa++){const r=E.crisis(g6,fr,sib,ec,sa,NaN);if(r.g>prev)mono=false;prev=r.g;}}
+  T('Propiedad: la gravedad no sube al subir la SaO2',mono,'SaO2 70-100 %');
+  mono=true;{let prev=-Infinity;for(let x=0.5;x<=5;x+=0.05){const z=E.gliZ(x,{L:1.1,M:2.5,S:0.11});if(z<=prev)mono=false;prev=z;}
+  for(const L of [-1,0,0.5,2]){prev=-Infinity;for(let x=1;x<=4;x+=0.05){const z=E.gliZ(x,{L,M:2.5,S:0.1});if(z<=prev)mono=false;prev=z;}}}
+  T('Propiedad: el Z de GLI crece con el valor observado',mono,'L = −1, 0, 0,5, 1,1 y 2');
+  const grid=[];for(const sx of [1,2])for(const et of [1,2,3,4,5])for(let ag=3;ag<=20.9;ag+=0.7)for(let h=85;h<=195;h+=22)grid.push([sx,et,ag,h]);
+  mono=true;let okM=true,okLLN=true,okR=true,okZ0=true;
+  grid.forEach(([sx,et,ag,h])=>{['FEV1','FVC','FEV1FVC'].forEach(f=>{const p=E.gliLMS(sx,f,ag,h,et);
+     if(!(p.M>0&&p.S>0&&isFinite(p.L)&&isFinite(p.M)&&isFinite(p.S)))okM=false;
+     if(!(E.gliLLN(p)<p.M))okLLN=false;
+     if(!near(E.gliZ(p.M,p),0,1e-12))okZ0=false;
+     if(!near(E.gliZ(E.gliLLN(p),p),-1.645,1e-9))mono=false;});
+     if(!(E.gliLMS(sx,'FEV1FVC',ag,h,et).M<1))okR=false;});
+  T('Propiedad: GLI da M y S positivos y finitos en toda la malla ('+grid.length+' puntos × 3 magnitudes)',okM,'sexo, 5 etnias, 3-20,9 años, 85-195 cm');
+  T('Propiedad: Z(LIN) = −1,645 (ida y vuelta Z ↔ valor) en toda la malla',mono,'|error| < 1e-9');
+  T('Propiedad: Z(M) = 0 y LIN < M en toda la malla',okZ0&&okLLN,'mediana ↔ Z cero');
+  T('Propiedad: el FEV1/FVC teórico es < 1 en toda la malla',okR,'cociente predicho entre 0 y 1');
+  // B4 límites
+  let lim=true;for(let i=0;i<300;i++){const r=E.crisis(R()<.5?1:0,Math.floor(5+R()*75),Math.floor(R()*4),Math.floor(R()*4),R()<.3?NaN:Math.floor(80+R()*21),R()<.2?NaN:1+R()*119);
+    if(!(r.g>=0&&r.g<=2&&r.score>=0&&r.score<=9))lim=false;
+    if(r.dosis){const d=r.dosis;if(!(d.pred1<=40&&d.pred2<=40&&d.neb>=2&&d.neb<=5&&d.dexaHi<=12&&d.dexaLo<=d.dexaHi&&d.mgLo<=2000&&d.mgHi<=2000&&d.mgLo<=d.mgHi))lim=false;}}
+  T('Propiedad: la crisis tiene gravedad 0-2, score 0-9 y dosis dentro de los topes (300 casos aleatorios)',lim,'prednisona ≤ 40; salbutamol neb 2-5; dexametasona ≤ 12; Mg ≤ 2000 · GEMA tabla 5.10');
+  let lin=true;for(let pw=1;pw<=40;pw+=1){const d=E.crisis(1,10,0,0,NaN,pw).dosis;if(!near(d.pred1,pw,1e-9))lin=false;}
+  T('Propiedad: prednisona = 1 mg/kg hasta el tope de 40 mg',lin,'peso 1-40 kg');
+  let sxOK=true,sxMono=true,sxLim=true;for(let i=0;i<60;i++){const S={FVC:2+R()*5,PEF:3+R()*11,p:1.05+R()*1.95,slow:R()<.3,cut:R()<.3};const q=E.sx(S);let prev=-1;for(let t=0;t<=q.T;t+=q.T/80){const v=q.V(t);if(v<prev-1e-9)sxMono=false;if(v>S.FVC+1e-9)sxLim=false;prev=v;}
+    if(!(q.fev<=q.fvc+1e-9&&q.fvc>0&&q.V(0)===0))sxOK=false;}
+  T('Propiedad: la curva volumen-tiempo no decrece, no pasa de la FVC y empieza en 0 (60 parámetros)',sxMono&&sxLim&&sxOK,'FEV1 ≤ FVC; V(0) = 0');
+  const cut=E.sx({FVC:4.4,PEF:7,p:1.1,slow:false,cut:true});
+  T('Propiedad: un corte precoz acorta la FVC',cut.fvc<m.fvc,'FVC cortada '+cut.fvc.toFixed(2)+' L < '+m.fvc.toFixed(2)+' L');
+  let ob=true;for(let r=0.01;r<=1.0001;r+=0.01){if((E.spiro(r,0,0).estado==='obst')!==(r<0.70-1e-12))ob=false;}
+  T('Propiedad: obstrucción adulta ⇔ cociente < 0,70',ob,'cociente 0,01-1,00 de 0,01 en 0,01 (0,70 es normal)');
+  let bm=true;{let prev=false;for(let post=1620;post<=2400;post+=5){const x=E.pedSpiro(1,1,12,152,1620,2350,post).bd.pos;if(prev&&!x)bm=false;prev=x;}}
+  T('Propiedad: la BD pediátrica positiva no se pierde al subir el FEV1 posterior',bm,'1620-2400 ml');
+}
+
+/* ---------- Ejecución, mutantes, panel y semáforo ---------- */
+const MUT=[
+ {n:'CAT: banda baja 10 → 11',m:{catBajo:11}},{n:'CAT: banda media 20 → 21',m:{catMedio:21}},{n:'CAT: banda alta 30 → 31',m:{catAlto:31}},
+ {n:'ACT: control 20 → 19',m:{actBien:19}},{n:'ACT: control 20 → 21',m:{actBien:21}},{n:'ACT: parcial 16 → 15',m:{actParcial:15}},{n:'ACT: parcial 16 → 17',m:{actParcial:17}},{n:'ACT: total 25 → 24',m:{actTotal:24}},
+ {n:'Cociente EPOC 0,70 → 0,75',m:{cociente:0.75}},{n:'Cociente EPOC 0,70 → 0,65',m:{cociente:0.65}},
+ {n:'mMRC grupo B 2 → 3',m:{mmrcB:3}},{n:'mMRC grupo B 2 → 1',m:{mmrcB:1}},{n:'CAT grupo B 10 → 11',m:{catB:11}},{n:'CAT grupo B 10 → 9',m:{catB:9}},
+ {n:'Eosinófilos 300 → 250',m:{eos:250}},{n:'Eosinófilos 300 → 350',m:{eos:350}},
+ {n:'Reversibilidad adulto 12 % → 10 %',m:{revPct:10}},{n:'Reversibilidad adulto 12 % → 15 %',m:{revPct:15}},{n:'Reversibilidad adulto 200 ml → 150 ml',m:{revMl:150}},{n:'Reversibilidad adulto 200 ml → 250 ml',m:{revMl:250}},
+ {n:'LIN con factor 1,645 → 1,96',m:{zLIN:1.96}},{n:'LIN con factor 1,645 → 1,64',m:{zLIN:1.64}},
+ {n:'Corte del Z −1,64 → −1,5',m:{zCorte:-1.5}},{n:'Corte del Z −1,64 → −1,65',m:{zCorte:-1.65}},{n:'Corte del Z −1,64 → −1,75',m:{zCorte:-1.75}},
+ {n:'BD niño basal 12 % → 10 %',m:{bdBasal:10}},{n:'BD niño basal 12 % → 15 %',m:{bdBasal:15}},{n:'BD niño teórico 9 % → 10 %',m:{bdTeor:10}},{n:'BD niño teórico 9 % → 8 %',m:{bdTeor:8}},
+ {n:'Unidad: ml → L con 1000 → 100',m:{ml:100}},{n:'Unidad: ml → L con 1000 → 10000',m:{ml:10000}},
+ {n:'FR ≥ 6 años: primer corte 20 → 21',m:{thMayor:[21,35,50]}},{n:'FR ≥ 6 años: tercer corte 50 → 51',m:{thMayor:[20,35,51]}},{n:'FR < 6 años: primer corte 30 → 31',m:{thMenor:[31,45,60]}},{n:'FR < 6 años: tercer corte 60 → 61',m:{thMenor:[30,45,61]}},
+ {n:'Pulmonary Score leve 3 → 4',m:{pcLeve:4}},{n:'Pulmonary Score moderada 6 → 7',m:{pcMod:7}},{n:'SaO2 leve > 94 → > 95',m:{satAlta:95}},{n:'SaO2 grave < 91 → < 90',m:{satBaja:90}},{n:'SaO2 grave < 91 → < 92',m:{satBaja:92}},
+ {n:'Salbutamol neb 0,15 → 0,2 mg/kg',m:{neb:0.2}},{n:'Salbutamol neb máx. 5 → 6 mg',m:{nebMax:6}},{n:'Salbutamol neb mín. 2 → 1 mg',m:{nebMin:1}},
+ {n:'Prednisona 1 → 1,5 mg/kg',m:{pred1:1.5}},{n:'Prednisona grave 2 → 3 mg/kg',m:{pred2:3}},{n:'Prednisona máx. 40 → 50 mg',m:{predMax:50}},
+ {n:'Dexametasona 0,3 → 0,5 mg/kg',m:{dexaLo:0.5}},{n:'Dexametasona 0,6 → 0,8 mg/kg',m:{dexaHi:0.8}},{n:'Dexametasona máx. 12 → 10 mg',m:{dexaMax:10}},
+ {n:'Magnesio 40 → 30 mg/kg',m:{mgLo:30}},{n:'Magnesio 50 → 60 mg/kg',m:{mgHi:60}},{n:'Magnesio máx. 2000 → 2500 mg',m:{mgMax:2500}},
+ {n:'Control: % 12 → 15',m:{ctPct:15}},{n:'Control: % 12 → 10',m:{ctPct:10}},{n:'Control: ml 200 → 250',m:{ctMl:250}},{n:'Control: ml 200 → 150',m:{ctMl:150}},
+ {n:'Control: caída −15 % → −12 %',m:{ctCaida:-12}},{n:'Control: caída −15 % → −18 %',m:{ctCaida:-18}},{n:'Control: ritmo −40 → −30 ml/año',m:{ctRitmo:-30}},{n:'Control: ritmo −40 → −50 ml/año',m:{ctRitmo:-50}},
+ {n:'Control: año 365,25 → 365 días',m:{diasAnio:365}},{n:'Control: intervalo anual 0,75 → 0,7',m:{ctAnual:0.7}},{n:'Control: intervalo anual 0,75 → 0,8',m:{ctAnual:0.8}},{n:'Control: ritmo mostrado 0,5 → 0,4 años',m:{ctRitmoMin:0.4}},{n:'Control: ritmo mostrado 0,5 → 0,6 años',m:{ctRitmoMin:0.6}},
+ {n:'Redondeo: a la baja en lugar de al más próximo',m:{redondeo:'floor'}},{n:'Redondeo: truncado',m:{redondeo:'trunc'}},
+ {n:'GLI: Z con log10 en la rama L = 0',m:{},patch:E=>{const o=E.gliZ;E.gliZ=(x,p)=>p.L===0?Math.log10(x/p.M)/p.S:o(x,p);}},
+ {n:'GLI: talla en metros en lugar de cm',m:{},patch:E=>{const o=E.gliLMS;E.gliLMS=(s,f,a,h,e)=>o(s,f,a,h/100,e);}},
+ {n:'GLI: etnia desplazada una posición',m:{},patch:E=>{const o=E.gliLMS;E.gliLMS=(s,f,a,h,e)=>o(s,f,a,h,e>=2&&e<5?e+1:e);}},
+ {n:'GLI: sexo intercambiado',m:{},patch:E=>{const o=E.gliLMS;E.gliLMS=(s,f,a,h,e)=>o(s===1?2:1,f,a,h,e);}},
+ {n:'Control: % calculado sobre el valor final',m:{},patch:E=>{const o=E.ctrl;E.ctrl=(a,b,c,d)=>{const r=o(a,b,c,d);if(r.err)return r;const q=Object.assign({},r);q.pct=r.d/b*100;return q;};}}
+];
+function execute(){
+  const res=[];const T=(n,ok,d)=>res.push({n,ok:!!ok,d:d||''});
+  try{suite(RespEngine,T);}catch(e){T('El autotest lanzó una excepción',false,String(e));}
+  const mut=MUT.map(mu=>{
+    const E=makeEngine(mu.m);if(mu.patch)mu.patch(E);
+    const r=[];const T2=(n,ok)=>{if(!ok)r.push(n);};
+    let err=null;try{suite(E,T2);}catch(e){err='excepción: '+e.message;}
+    return{n:mu.n,killed:r.length>0||err!==null,by:err?[err]:r};
+  });
+  const fails=res.filter(x=>!x.ok),surv=mut.filter(x=>!x.killed);
+  const nOk=REFS.filter(r=>r.e===1).length,nApp=REFS.filter(r=>r.e===2).length,nSin=REFS.filter(r=>r.e===0).length;
+  return{res,mut,fails,surv,refs:{ok:nOk,sin:nSin,app:nApp},color:fails.length?'rojo':(surv.length?'ambar':'verde')};
+}
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function render(o){
+  const col={rojo:'#b42318',ambar:'#e8a317',verde:'#067647'}[o.color];
+  const pill=document.getElementById('atPill');
+  pill.style.setProperty('--atc',col);
+  pill.querySelector('.atl').textContent='Autotest '+(o.res.length-o.fails.length)+'/'+o.res.length;
+  pill.title='Casos '+(o.res.length-o.fails.length)+'/'+o.res.length+' · mutantes detectados '+(o.mut.length-o.surv.length)+'/'+o.mut.length+' · referencias: '+o.refs.ok+' contrastadas, '+o.refs.sin+' sin contrastar, '+o.refs.app+' criterio de la app';
+  pill.setAttribute('data-estado',o.color);
+  const lab={rojo:'ROJO · hay tests que fallan',ambar:'ÁMBAR · todos los tests pasan, pero algún mutante no se detecta',verde:'VERDE · todos los tests pasan y todos los mutantes se detectan'}[o.color];
+  let h='<div class="atx"><button type="button" class="btn" id="atPdf">Exportar PDF</button><button type="button" class="btn" id="atClose">Cerrar</button><button type="button" class="btn" id="atRerun">Repetir</button></div>';
+  h+='<h2 style="margin:.2rem 0"><span class="atdot" style="background:'+col+'"></span>'+lab+'</h2>';
+  h+='<p class="small-note">Comprueba el motor de cálculo (no la interfaz ni los textos clínicos). Semáforo: rojo = falla algún test; ámbar = pasan los tests pero algún mutante sobrevive; verde = pasan y se detectan todos. El semáforo no mide si los umbrales son clínicamente correctos: eso se ve en la tabla de referencias.</p>';
+  h+='<h3>Resumen</h3><ul><li>Casos y propiedades: <b>'+(o.res.length-o.fails.length)+' de '+o.res.length+'</b> correctos.</li><li>Mutantes detectados: <b>'+(o.mut.length-o.surv.length)+' de '+o.mut.length+'</b>.'+(o.surv.length?' Sobreviven: '+o.surv.map(x=>esc(x.n)).join('; ')+'.':'')+'</li><li>Valores de referencia: <b>'+o.refs.ok+'</b> contrastados con un texto abierto; <b>'+o.refs.sin+'</b> sin contrastar; <b>'+o.refs.app+'</b> criterio de la app.</li></ul>';
+  h+='<h3>Valores de referencia</h3><div class="attw"><table class="att"><tr><th>Parámetro</th><th>Valor en la app</th><th>Fuente</th><th>Estado</th></tr>'+REFS.map(r=>'<tr><td>'+esc(r.p)+'</td><td>'+esc(r.v)+'</td><td>'+esc(r.f)+'</td><td><b style="color:'+(r.e===1?'#067647':r.e===2?'#52606d':'#9a5b00')+'">'+(r.e===1?'contrastado':r.e===2?'criterio de la app':'sin contrastar')+'</b></td></tr>').join('')+'</table></div>';
+  h+='<h3>Mutantes</h3><div class="attw"><table class="att"><tr><th>Mutante</th><th>Detectado</th><th>Primeros tests que fallan</th></tr>'+o.mut.map(x=>'<tr><td>'+esc(x.n)+'</td><td><b style="color:'+(x.killed?'#067647':'#b42318')+'">'+(x.killed?'sí':'NO')+'</b></td><td>'+esc(x.by.slice(0,2).join(' · '))+'</td></tr>').join('')+'</table></div>';
+  h+='<h3>Casos y propiedades</h3><div class="attw"><table class="att"><tr><th></th><th>Test</th><th>Cálculo o fuente</th></tr>'+o.res.map(x=>'<tr><td><b style="color:'+(x.ok?'#067647':'#b42318')+'">'+(x.ok?'✓':'✗')+'</b></td><td>'+esc(x.n)+'</td><td>'+esc(x.d)+'</td></tr>').join('')+'</table></div>';
+  const pn=document.getElementById('atPanel');pn.innerHTML=h;
+  document.getElementById('atClose').onclick=()=>{pn.hidden=true;};
+  document.getElementById('atPdf').onclick=()=>exportPdf(o);
+  document.getElementById('atRerun').onclick=()=>{go();pn.hidden=false;};
+}
+function exportPdf(o){
+  const lab=r=>r.e===1?'contrastado':r.e===2?'criterio de la app':'sin contrastar';
+  const d=new Date().toLocaleDateString('es-ES');
+  let h='<header><div><h1>Trazabilidad de los valores de referencia</h1><div class="cs">RESPIRAAP · ES/AN/IM/LD CS VENTANIELLES</div></div><div class="dt">'+d+'</div></header>';
+  h+='<p style="margin:0 0 5pt">Autotest del motor de cálculo: <b>'+(o.res.length-o.fails.length)+'/'+o.res.length+'</b> casos y propiedades correctos; <b>'+(o.mut.length-o.surv.length)+'/'+o.mut.length+'</b> mutantes detectados. Referencias: <b>'+o.refs.ok+'</b> contrastadas con un texto abierto, <b>'+o.refs.sin+'</b> sin contrastar, <b>'+o.refs.app+'</b> criterio de la app.</p>';
+  h+='<table><tr><th style="width:34%">Parámetro</th><th style="width:10%">Valor en la app</th><th>Fuente</th><th style="width:11%">Estado</th></tr>'+REFS.map(r=>'<tr><td>'+esc(r.p)+'</td><td>'+esc(r.v)+'</td><td>'+esc(r.f)+'</td><td><b>'+lab(r)+'</b></td></tr>').join('')+'</table>';
+  h+='<footer>«Contrastado» = comparado con un texto abierto durante la revisión (líneas del texto extraído de cada PDF). «Sin contrastar» = no figura en los textos abiertos. El autotest comprueba que el motor aplica estos valores, no que sean clínicamente correctos. Herramienta de apoyo: no sustituye el juicio clínico.</footer>';
+  let sh=document.getElementById('printSheet');if(!sh){sh=document.createElement('div');sh.id='printSheet';document.body.append(sh);}
+  sh.innerHTML=h;document.body.classList.add('pg');
+  const done=()=>{document.body.classList.remove('pg');removeEventListener('afterprint',done);};
+  addEventListener('afterprint',done);setTimeout(()=>window.print(),50);
+}
+function go(){const o=execute();window.RespAutotest=o;render(o);return o;}
+function init(){
+  const st=document.createElement('style');
+  st.textContent='#atPill{position:fixed;left:8px;bottom:calc(8px + var(--sab,0px));z-index:250;display:flex;align-items:center;gap:.4rem;background:var(--surface);color:var(--ink);border:1px solid var(--line-2);border-radius:999px;padding:.25rem .65rem .25rem .5rem;font:600 .72rem Inter,system-ui,sans-serif;box-shadow:var(--sh);cursor:pointer}#atPill .atd,.atdot{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;background:var(--atc,#999)}.atdot{margin-right:.4rem;vertical-align:-.1rem}#atPanel{position:fixed;inset:0;z-index:400;background:var(--surface);color:var(--ink);overflow:auto;padding:1rem;font-size:.85rem}#atPanel[hidden]{display:none}#atPanel .atx{display:flex;gap:.5rem;justify-content:flex-end;position:sticky;top:0}.attw{overflow-x:auto}.att{border-collapse:collapse;width:100%;font-size:.74rem;margin:.3rem 0 1rem}.att th,.att td{border:1px solid var(--line-2);padding:.25rem .4rem;text-align:left;vertical-align:top}.att th{background:var(--surface-2)}@media print{#atPill,#atPanel{display:none!important}}';
+  document.head.appendChild(st);
+  const pill=document.createElement('button');pill.id='atPill';pill.type='button';pill.innerHTML='<span class="atd"></span><span class="atl">Autotest…</span>';
+  const pn=document.createElement('div');pn.id='atPanel';pn.hidden=true;pn.setAttribute('role','dialog');pn.setAttribute('aria-label','Autotest del motor de cálculo');
+  document.body.appendChild(pill);document.body.appendChild(pn);
+  pill.addEventListener('click',()=>{if(!window.RespAutotest)go();pn.hidden=false;pn.scrollTop=0;});
+  go();
+}
+window.RespAutotestRun=go;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 </body>
