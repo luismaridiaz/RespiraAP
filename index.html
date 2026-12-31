@@ -893,21 +893,44 @@ select:disabled{opacity:.45}
 
 <section id="espiro">
   <h2><svg class="ic"><use href="#i-activity"/></svg>Espirometría · Módulo de Enfermería</h2>
-  <div class="card">
-    <h3>Curvas de referencia · Flujo-volumen</h3>
-    <p class="small-note" style="margin:-.3rem 0 0">Esquemas ilustrativos. Espiración hacia arriba, inspiración hacia abajo. Línea discontinua: curva de referencia normal.</p>
+  <details class="card" id="refFv">
+    <summary style="cursor:pointer;font-weight:700">Curvas de referencia · Flujo-volumen</summary>
+    <p class="small-note" style="margin:.5rem 0 0">Esquemas ilustrativos, no de un paciente. Línea discontinua: curva de referencia normal.</p>
+    <p style="margin:.5rem 0 .2rem"><b>Cómo leerla.</b> Eje horizontal: volumen exhalado (L). Eje vertical: flujo (L/s). La espiración va hacia arriba y la inspiración hacia abajo. El pico es el PEF y el punto final de la espiración es la FVC.</p>
+    <ul style="margin:.2rem 0 .6rem;padding-left:1.1rem">
+      <li><b>Normal:</b> sube rápido hasta un PEF alto y baja casi en línea recta hasta la FVC.</li>
+      <li><b>Obstructivo:</b> PEF más bajo y la rama descendente se curva hacia dentro (concavidad o «scooping»); la FVC puede estar algo reducida. Cuanta más obstrucción, más cóncava.</li>
+      <li><b>Restrictivo (sospecha):</b> misma forma que la normal, pero «pequeña»: FVC baja. Solo sugiere restricción; se confirma con volúmenes pulmonares.</li>
+      <li><b>Reversible:</b> tras el broncodilatador la curva crece sobre la previa (el FEV1 sube). Se valora con el criterio de cambio de la hoja (adulto: ≥ 12 % y ≥ 200 ml).</li>
+    </ul>
     <div class="svg-grid" id="fvGrid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))"></div>
-  </div>
-  <div class="card">
-    <h3>Curvas de referencia · Volumen-tiempo</h3>
-    <p class="small-note" style="margin:-.3rem 0 0">Valores ilustrativos. Punto: FEV1 al primer segundo.</p>
+  </details>
+  <details class="card" id="refVt">
+    <summary style="cursor:pointer;font-weight:700">Curvas de referencia · Volumen-tiempo</summary>
+    <p class="small-note" style="margin:.5rem 0 0">Valores ilustrativos. Punto: FEV1 al primer segundo.</p>
+    <p style="margin:.5rem 0 .2rem"><b>Cómo leerla.</b> Eje horizontal: tiempo (s). Eje vertical: volumen exhalado (L). La curva sube hasta una meseta, que es la FVC; el punto marca el FEV1 (volumen al primer segundo). El cociente FEV1/FVC resume la forma.</p>
+    <ul style="margin:.2rem 0 .6rem;padding-left:1.1rem">
+      <li><b>Normal:</b> sube rápido y llega a la meseta en unos 3 s; FEV1/FVC ≥ 0,70.</li>
+      <li><b>Obstructivo:</b> ascenso lento, sin meseta clara a los 6 s. El FEV1 cae más que la FVC, así que baja el cociente.</li>
+      <li><b>Restrictivo (sospecha):</b> sube rápido pero la meseta es baja (volumen reducido); el cociente puede salir normal o alto.</li>
+      <li><b>Para la calidad:</b> es la curva donde se comprueba la meseta al final de la espiración (un final precoz obliga a repetir).</li>
+    </ul>
     <div class="svg-grid" id="vtGrid"></div>
-  </div>
-  <div class="card">
-    <h3>Criterios de aceptabilidad · ejemplos gráficos</h3>
-    <p class="small-note" style="margin:-.3rem 0 0">Maniobras NO aceptables que obligan a repetir la prueba.</p>
+  </details>
+  <details class="card" id="refBad">
+    <summary style="cursor:pointer;font-weight:700">Criterios de aceptabilidad · ejemplos gráficos</summary>
+    <p class="small-note" style="margin:.5rem 0 0">Maniobras NO aceptables que obligan a repetir la prueba. Esquemas ilustrativos, no de un paciente.</p>
+    <p style="margin:.5rem 0 .2rem"><b>Cómo leerlas.</b> Son curvas flujo-volumen (espiración hacia arriba). La primera es la referencia de una maniobra correcta; en las demás, el círculo o la etiqueta señala el defecto.</p>
+    <ul style="margin:.2rem 0 .6rem;padding-left:1.1rem">
+      <li><b>Aceptable:</b> arranque rápido y sin dudas, pico claro y descenso continuo hasta el final.</li>
+      <li><b>Tos:</b> muescas en la curva. Si ocurre en el primer segundo invalida el FEV1, no necesariamente la FVC. Dar agua, descansar y repetir.</li>
+      <li><b>Cierre de glotis:</b> el flujo cae de golpe a 0. Pedir que mantenga la garganta abierta y repetir.</li>
+      <li><b>Finalización precoz:</b> la espiración se interrumpe antes de la meseta. Animar a seguir soplando hasta verla en la curva volumen-tiempo.</li>
+      <li><b>Vacilación inicial:</b> arranque lento, pico tardío e inicio redondeado. Se ve en la extrapolación retrógrada (debe ser ≤ 5 % de la FVC o 0,100 L). Insistir en «¡fuerte y rápido!» desde el primer instante.</li>
+      <li><b>Esfuerzo no repetible:</b> las curvas no se superponen; las dos mejores FVC y FEV1 deben coincidir en ≤ 150 ml. Repetir hasta un máximo de 8 maniobras en adultos.</li>
+    </ul>
     <div class="svg-grid" id="badGrid"></div>
-  </div>
+  </details>
   <div class="card">
     <h3>Maniobra en movimiento</h3>
     <p class="small-note" style="margin:-.3rem 0 .7rem">Paso a paso con el paciente sentado: pulsa ◀ ▶ o toca la barra para saltar de paso. El gráfico de la derecha se dibuja en directo.</p>
@@ -1524,8 +1547,8 @@ select:disabled{opacity:.45}
       <p style="font-size:.9rem;margin:.2rem 0 .5rem">GEMA 6.0: educación + plan de acción personalizado + revisión regular tiene efecto positivo en el control (grado A). GOLD 2026: la información sola no cambia la conducta; hacen falta habilidades, entrenamiento y apoyo continuado.</p>
       <p class="small-note" style="margin-top:0">Lista de comprobación para cada visita (no se guarda):</p>
       <ul class="checklist">
-        <li><input type="checkbox"><span><b>Técnica de inhalación</b> observada con su dispositivo (corregir y volver a comprobar).</span></li>
-        <li><input type="checkbox"><span><b>Adherencia</b> valorada con método validado (TAI) o registro de dispensación en farmacia. Tipo: errático, deliberado o involuntario.</span></li>
+        <li><input type="checkbox"><span><b>Inhaladores, paso 1 · técnica:</b> checklist de errores con su dispositivo (corregir y volver a comprobar).</span></li>
+        <li><input type="checkbox"><span><b>Inhaladores, paso 2 · adherencia:</b> TAI o registro de dispensación en farmacia (mide cosas distintas que la técnica). Tipo: errático, deliberado o involuntario.</span></li>
         <li><input type="checkbox"><span><b>Tabaco</b> (y vapeo): consejo breve y oferta de tratamiento.</span></li>
         <li><input type="checkbox"><span><b>Desencadenantes</b> identificados y medidas de evitación.</span></li>
         <li><input type="checkbox"><span><b>Plan de acción escrito</b> entregado o revisado (mantenimiento y crisis), adaptado al tratamiento actual.</span></li>
@@ -3446,9 +3469,12 @@ const SHEET=()=>{
  <tr><td><b>Z-score</b></td><td>Desviaciones estándar respecto al esperado para edad, sexo, talla y etnia.</td></tr>
  <tr><td><b>% cambio</b></td><td>(post − pre) / pre × 100.</td></tr>
  <tr><td><b>FEF25-75</b></td><td>Flujo medio entre el 25 y el 75 % de la FVC. Muy dependiente del esfuerzo: no decide nada por sí solo.</td></tr></table>
- <p style="font-size:8.2pt">FVC baja con cociente normal solo sugiere restricción (patrón PRISm): se confirma con volúmenes pulmonares.</p></div>
+ <p style="font-size:8.2pt">FVC baja con cociente normal solo sugiere restricción (patrón PRISm): se confirma con volúmenes pulmonares.</p>
+ <h2 class="a">Z-score en el adulto y elección de ecuación</h2><ul>
+ <li>La app calcula Z-score, LIN y % del teórico con GLI-2012 de 18 a 95 años (sexo, etnia, edad, talla, FEV1, FVC y valores post-BD). EPOC: el diagnóstico sigue siendo FEV1/FVC &lt; 0,70 post-BD (GOLD); la gravedad se gradúa con el FEV1 post-BD en % del teórico.</li>
+ <li><b>Ecuación a elegir:</b> GLI-2012 (por etnia; por defecto; las validaciones españolas citadas son de GLI-2012) o GLI global (sin etnia, Bowerman 2023; la ATS 2023 la recomienda). Cambian Z, LIN y % del teórico, sobre todo cerca del LIN: anota cuál usaste.</li></ul></div>
  <div><h2 class="a">Z-score en el niño (GLI-2012)</h2><ul>
- <li>Tablas GLI-2012 de 3 a 20 años, con FEV1, FVC y cociente. No incluyen PEF ni FEF25-75.</li>
+ <li>Tablas GLI-2012 con FEV1, FVC y cociente (en la app, de 3 a 95 años). No incluyen PEF ni FEF25-75.</li>
  <li><b>3-6 años:</b> validado en Barcelona (380 niños). FVC y FEV1 ajustan bien; el cociente sale algo alto (Z +0,53). El FEV1 fue válido solo en el 67,6 %; el grupo GLI propone FEV0,75.</li>
  <li><b>7-14 años:</b> en un resumen de congreso, FVC y FEV1 salen altos (Z +0,74 y +0,66), es decir, se subestima la alteración. Interpretar con cautela.</li>
  <li><b>Suiza (Mozun 2022, 6-17 años):</b> ajusta bien hasta los 11 años; desde los 12, FEV1 y FVC salen bajos (Z −0,6) y se sobrediagnostica alteración, sobre todo en delgados. El sesgo cambia de sentido según la población.</li>
@@ -3562,7 +3588,11 @@ function build(){
    'Fiable con buena técnica desde los 3-4 años; desde los 5-6 se interpreta como en el adulto.',
    'Con niños pequeños: explicar con juegos y demostrar la maniobra. La enfermera anima y vigila la calidad.',
    'Una espiración de 2-3 s puede valer si un experto confirma visualmente que la maniobra es correcta.',
-   'Valores de referencia GLI-2012 (3-20 años) en Z-score; obstrucción si FEV1/FVC &lt; LIN (Z &lt; −1,64). El FEF25-75 no aporta información útil.']);
+   'Valores de referencia GLI-2012 (3-95 años) en Z-score; obstrucción si FEV1/FVC &lt; LIN (Z &lt; −1,64). El FEF25-75 no aporta información útil.']);
+  h+='<div class="sub">Z-score en el adulto y elección de ecuación</div>'+ul([
+   'La app calcula Z-score, LIN y % del teórico en el adulto (pestaña Espirometría): sexo, etnia, edad, talla, FEV1 y FVC, y los valores post-BD si se tienen. EPOC: se sigue diagnosticando con FEV1/FVC &lt; 0,70 post-BD (GOLD); la gravedad se gradúa con el FEV1 post-BD en % del teórico.',
+   'Dos juegos de ecuaciones, a elegir con el selector de la pestaña: <b>GLI-2012</b> (por etnia; por defecto; las validaciones españolas que cita la app son de GLI-2012) y <b>GLI global</b> (sin etnia, Bowerman 2023; la ATS 2023 la recomienda).',
+   'Cambian el Z, el LIN y el % del teórico, sobre todo cerca del LIN: anota siempre qué ecuación se usó. Si el espirómetro ya da el Z-score, usar el suyo.']);
   h+='<div class="sub">Espirometría de control</div>'+ul([
    'EPOC: al menos una vez al año (GOLD 2026). Asma del adulto: ayuda a valorar el control, junto con síntomas y ACT. Asma del niño: método básico de seguimiento (GEMA 6.0).',
    'Para comparar dos pruebas: mismo espirómetro, maniobras de calidad, mismo tipo de valor (pre o post-BD) y paciente estable.']);
@@ -3594,6 +3624,13 @@ function build(){
    +ul(['Polvo seco: necesita un flujo inspiratorio de 30-60 l/min; no usar en niños pequeños ni en crisis moderadas o graves.',
      'Presurizado de autodisparo (Easy-Breathe, Autohaler): se activa con 18-30 l/min.',
        'Nebulización: reservada a crisis graves.']);
+  h+='<div class="sub">Evaluar el inhalador en 2 pasos</div>'+ol([
+   '<b>Técnica (checklist).</b> Con el dispositivo delante, el paciente hace la maniobra y se marcan los errores que se ven. Pestaña Inhaladores, paso 1.',
+   '<b>Adherencia (TAI).</b> Mide el cumplimiento, no la técnica. Los ítems 1-10 los contesta el paciente; el 11 y el 12 los rellena el profesional. El ítem 12 es la técnica: los errores críticos del paso 1 lo orientan (sugerencia de la app, no forma parte del TAI).']) +'<p class="nt">Miden cosas distintas: un paciente con técnica perfecta puede no usar el inhalador, y al revés. Mejor preguntar «¿cómo le va con el inhalador?» que interrogar. La app genera un resumen exportable en PDF.</p>'
+   +'<div class="sub">Errores críticos que considera el TAI (ítem 12; Plaza 2016)</div>'+ul([
+   '<b>IPDM:</b> no quitar la tapa; no mantener el inhalador en vertical; disparar antes de empezar la inspiración; detener la inhalación; inhalación demasiado rápida; mala inserción del inhalador en la cámara; varios disparos en una misma inhalación; no hacer apnea tras inhalar; tos durante la inhalación.',
+   '<b>DPI:</b> no abrir el inhalador; no preparar bien la dosis; dejar el dispositivo sobre una superficie tras preparar la dosis y antes de inhalar; soplar en el dispositivo antes de inhalar; inhalación no profunda y enérgica; no hacer apnea.'])
+  +'<p class="nt">Si no has visto ningún error crítico, asegúrate de haber observado también todos los de la lista.</p>';
   h+='<div class="sub">Lista de comprobación en consulta</div>'+cl([
    '☐ Prepara bien la dosis (agitar o no, clic, giro, cápsula, según el dispositivo).',
    '☐ Espira lejos del inhalador, sin soplar dentro.',
@@ -3602,8 +3639,8 @@ function build(){
    '☐ Aguanta la respiración unos segundos (hasta 10 s) y enjuaga la boca si es corticoide.',
    '☐ No hace más de una pulsación por inhalación en la cámara.',
    '☐ Mira el contador o la ventana de control, y limpia el dispositivo como indica su ficha.',
-   '☐ Adhesión: el TAI (50 = buena; 46-49 intermedia; ≤ 45 mala) mide el cumplimiento, no la técnica.']);
-  h+='<div class="sub">Bibliografía</div><ol class="rf"><li>Graham BL, Steenbruggen I, Miller MR, et al. Standardization of Spirometry 2019 Update. An Official American Thoracic Society and European Respiratory Society Technical Statement. <i>Am J Respir Crit Care Med</i>. 2019;200(8):e70-e88. doi:10.1164/rccm.201908-1590ST</li><li>Miller MR, Hankinson J, Brusasco V, et al. Standardisation of spirometry. <i>Eur Respir J</i>. 2005;26(2):319-338. doi:10.1183/09031936.05.00034805</li><li>Pellegrino R, Viegi G, Brusasco V, et al. Interpretative strategies for lung function tests. <i>Eur Respir J</i>. 2005;26(5):948-968. doi:10.1183/09031936.05.00035205</li><li>Stanojevic S, Kaminsky DA, Miller MR, et al. ERS/ATS technical standard on interpretive strategies for routine lung function tests. <i>Eur Respir J</i>. 2022;60(1):2101499. doi:10.1183/13993003.01499-2021</li><li>Quanjer PH, Stanojevic S, Cole TJ, et al. Multi-ethnic reference values for spirometry for the 3-95-yr age range: the global lung function 2012 equations. <i>Eur Respir J</i>. 2012;40(6):1324-1343. doi:10.1183/09031936.00080312</li><li>Martín de Vicente C, de Mir Messa I, Rovira Amigo S, et al. Validation of Global Lung Function Initiative and All Ages reference equations for forced spirometry in healthy Spanish preschoolers. <i>Arch Bronconeumol</i>. 2018;54(1):24-30. doi:10.1016/j.arbres.2017.07.019</li><li>Global Initiative for Chronic Obstructive Lung Disease. Global Strategy for the Diagnosis, Management, and Prevention of COPD: 2026 Report. goldcopd.org/2026-gold-report-and-pocket-guide/ (sin DOI)</li><li>Sociedad Española de Neumología y Cirugía Torácica y cols. GEMA 6.0. Guía Española para el Manejo del Asma. Madrid: Sanidad y Ediciones; 2026. ISBN 978-84-10312-55-5 (sin DOI). gemasma.com</li><li>Ortega Casanueva C, Pellegrini Belinchón J, de Arriba Méndez S. Dispositivos de inhalación en medicación inhalada. <i>Protoc diagn ter pediatr</i>. 2019;2:51-64. Asociación Española de Pediatría (sin DOI). aeped.es/protocolos</li><li>AEMPS. Fichas técnicas y prospectos de los dispositivos (CIMA): cima.aemps.es; hojas informativas de Osakidetza (sin DOI).</li><li>Plaza V, Fernández-Rodríguez C, Melero C, et al. Validation of the ‘Test of the Adherence to Inhalers’ (TAI) for asthma and COPD patients. <i>J Aerosol Med Pulm Deliv</i>. 2016;29(2):142-152. doi:10.1089/jamp.2015.1212</li></ol>';
+   '☐ Paso 2, adhesión: el TAI (50 = buena; 46-49 intermedia; ≤ 45 mala) mide el cumplimiento, no la técnica.']);
+  h+='<div class="sub">Bibliografía</div><ol class="rf"><li>Graham BL, Steenbruggen I, Miller MR, et al. Standardization of Spirometry 2019 Update. An Official American Thoracic Society and European Respiratory Society Technical Statement. <i>Am J Respir Crit Care Med</i>. 2019;200(8):e70-e88. doi:10.1164/rccm.201908-1590ST</li><li>Miller MR, Hankinson J, Brusasco V, et al. Standardisation of spirometry. <i>Eur Respir J</i>. 2005;26(2):319-338. doi:10.1183/09031936.05.00034805</li><li>Pellegrino R, Viegi G, Brusasco V, et al. Interpretative strategies for lung function tests. <i>Eur Respir J</i>. 2005;26(5):948-968. doi:10.1183/09031936.05.00035205</li><li>Stanojevic S, Kaminsky DA, Miller MR, et al. ERS/ATS technical standard on interpretive strategies for routine lung function tests. <i>Eur Respir J</i>. 2022;60(1):2101499. doi:10.1183/13993003.01499-2021</li><li>Quanjer PH, Stanojevic S, Cole TJ, et al. Multi-ethnic reference values for spirometry for the 3-95-yr age range: the global lung function 2012 equations. <i>Eur Respir J</i>. 2012;40(6):1324-1343. doi:10.1183/09031936.00080312</li><li>Martín de Vicente C, de Mir Messa I, Rovira Amigo S, et al. Validation of Global Lung Function Initiative and All Ages reference equations for forced spirometry in healthy Spanish preschoolers. <i>Arch Bronconeumol</i>. 2018;54(1):24-30. doi:10.1016/j.arbres.2017.07.019</li><li>Global Initiative for Chronic Obstructive Lung Disease. Global Strategy for the Diagnosis, Management, and Prevention of COPD: 2026 Report. goldcopd.org/2026-gold-report-and-pocket-guide/ (sin DOI)</li><li>Sociedad Española de Neumología y Cirugía Torácica y cols. GEMA 6.0. Guía Española para el Manejo del Asma. Madrid: Sanidad y Ediciones; 2026. ISBN 978-84-10312-55-5 (sin DOI). gemasma.com</li><li>Ortega Casanueva C, Pellegrini Belinchón J, de Arriba Méndez S. Dispositivos de inhalación en medicación inhalada. <i>Protoc diagn ter pediatr</i>. 2019;2:51-64. Asociación Española de Pediatría (sin DOI). aeped.es/protocolos</li><li>AEMPS. Fichas técnicas y prospectos de los dispositivos (CIMA): cima.aemps.es; hojas informativas de Osakidetza (sin DOI).</li><li>Plaza V, Fernández-Rodríguez C, Melero C, et al. Validation of the ‘Test of the Adherence to Inhalers’ (TAI) for asthma and COPD patients. <i>J Aerosol Med Pulm Deliv</i>. 2016;29(2):142-152. doi:10.1089/jamp.2015.1212</li><li>Bowerman C, Bhakta NR, Brazzale D, et al. A race-neutral approach to the interpretation of lung function measurements. <i>Am J Respir Crit Care Med</i>. 2023;207(6):768-774. doi:10.1164/rccm.202205-0963OC</li><li>Bhakta NR, Bime C, Kaminsky DA, et al. Race and ethnicity in pulmonary function test interpretation: an official American Thoracic Society statement. <i>Am J Respir Crit Care Med</i>. 2023;207(8):978-995. doi:10.1164/rccm.202302-0310ST</li></ol>';
   return h;
 }
 function exportar(){
@@ -3615,7 +3652,7 @@ function exportar(){
 }
 window.buildGuiaEnf=build;window.exportarGuiaEnf=exportar;
 const st=document.createElement('style');
-st.textContent='#printSheet.guia-enf h2.e,#printSheet.guia-enf h2.i{font-size:11.5pt;margin:6pt 0 4pt}#printSheet.guia-enf h2.e{background:#1d5b7a}#printSheet.guia-enf h2.i{background:#2f4f8f}#printSheet.guia-enf .pb{break-after:page;page-break-after:always}#printSheet.guia-enf ol.st{margin:0 0 2pt 12pt}#printSheet.guia-enf ol.st li{margin-bottom:1pt}#printSheet.guia-enf .oj{font-size:8pt;color:#333;margin:1.5pt 0 0}#printSheet.guia-enf svg.dsvg{display:block;width:35mm;height:auto;margin:0 0 1pt}#printSheet.guia-enf .cam{display:flex;gap:6mm;margin:2pt 0 4pt}#printSheet.guia-enf .cam div{text-align:center;font-size:7.6pt;color:#333}#printSheet.guia-enf .cam svg.dsvg{width:36mm;margin:0 auto}#printSheet.guia-enf .sub.tec{font-size:11pt;font-weight:800;letter-spacing:.02em;color:#fff;background:#1d5b7a;padding:2pt 6pt;border-radius:3pt;margin:5pt 0 3pt}#printSheet.guia-enf .sub.tec2{background:#6b3f8f}#printSheet.guia-enf p.nt{font-size:8.2pt;margin:0 0 2pt;color:#444}#printSheet.guia-enf ol.rf{margin:0 0 2pt 13pt;font-size:6.6pt}#printSheet.guia-enf ol.rf li{margin-bottom:1pt;break-inside:avoid}#printSheet.guia-enf .cl div{margin:.5pt 0}#printSheet.guia-enf .pt{font-size:7.6pt;color:#555}#printSheet.guia-enf .mc{color:#1d4ed8;font-size:7.8pt}#printSheet.guia-enf table.dv td{font-size:8.2pt}#printSheet.guia-enf table.dv tr{break-inside:avoid}#printSheet.guia-enf .n{margin:2pt 0 4pt;font-size:8.6pt}.btn-guia-enf{margin:.3rem 0 .6rem}';
+st.textContent='#printSheet.guia-enf h2.e,#printSheet.guia-enf h2.i{font-size:11.5pt;margin:6pt 0 4pt}#printSheet.guia-enf h2.e{background:#1d5b7a}#printSheet.guia-enf h2.i{background:#2f4f8f}#printSheet.guia-enf .pb{break-after:page;page-break-after:always}#printSheet.guia-enf ol.st{margin:0 0 2pt 12pt}#printSheet.guia-enf ol.st li{margin-bottom:1pt}#printSheet.guia-enf .oj{font-size:8pt;color:#333;margin:1.5pt 0 0}#printSheet.guia-enf svg.dsvg{display:block;width:35mm;height:auto;margin:0 0 1pt}#printSheet.guia-enf .cam{display:flex;gap:6mm;margin:2pt 0 4pt}#printSheet.guia-enf .cam div{text-align:center;font-size:7.6pt;color:#333}#printSheet.guia-enf .cam svg.dsvg{width:36mm;margin:0 auto}#printSheet.guia-enf .sub{break-after:avoid;page-break-after:avoid}#printSheet.guia-enf .sub.tec{font-size:11pt;font-weight:800;letter-spacing:.02em;color:#fff;background:#1d5b7a;padding:2pt 6pt;border-radius:3pt;margin:5pt 0 3pt}#printSheet.guia-enf .sub.tec2{background:#6b3f8f}#printSheet.guia-enf p.nt{font-size:8.2pt;margin:0 0 2pt;color:#444}#printSheet.guia-enf ol.rf{margin:0 0 2pt 13pt;font-size:6.6pt}#printSheet.guia-enf ol.rf li{margin-bottom:1pt;break-inside:avoid}#printSheet.guia-enf .cl div{margin:.5pt 0}#printSheet.guia-enf .pt{font-size:7.6pt;color:#555}#printSheet.guia-enf .mc{color:#1d4ed8;font-size:7.8pt}#printSheet.guia-enf table.dv td{font-size:8.2pt}#printSheet.guia-enf table.dv tr{break-inside:avoid}#printSheet.guia-enf .n{margin:2pt 0 4pt;font-size:8.6pt}.btn-guia-enf{margin:.3rem 0 .6rem}';
 document.head.appendChild(st);
 document.addEventListener('DOMContentLoaded',()=>{
   const mk=()=>{const b=document.createElement('button');b.type='button';b.className='btn btn-guia-enf';b.textContent='Guía rápida de enfermería (PDF)';b.onclick=exportar;return b;};
