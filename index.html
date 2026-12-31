@@ -893,6 +893,82 @@ select:disabled{opacity:.45}
 
 <section id="espiro">
   <h2><svg class="ic"><use href="#i-activity"/></svg>Espirometría · Módulo de Enfermería</h2>
+  <details class="card" id="algEsp">
+    <style>
+      #algEsp .al{margin:.6rem 0 0;font-size:.86rem}
+      #algEsp .st{border:1.5px solid var(--line-2);border-radius:.6rem;padding:.5rem .65rem;background:var(--surface,#fff)}
+      #algEsp .st b.n{display:inline-block;min-width:1.4rem;height:1.4rem;line-height:1.4rem;text-align:center;border-radius:50%;background:var(--brand);color:#fff;font-size:.78rem;margin-right:.4rem}
+      #algEsp .ar{text-align:center;color:var(--muted);line-height:1;font-size:1.1rem;margin:.15rem 0}
+      #algEsp .br{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.2rem 0}
+      #algEsp .br>div{border:1.5px solid var(--line-2);border-radius:.6rem;padding:.45rem .55rem}
+      #algEsp .lb{font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;display:block;margin-bottom:.15rem}
+      #algEsp .ob{border-color:var(--danger,#b3261e)}#algEsp .ob .lb{color:var(--danger,#b3261e)}
+      #algEsp .no{border-color:var(--ok,#2e7d32)}#algEsp .no .lb{color:var(--ok,#2e7d32)}
+      #algEsp .rs{border-color:var(--warn,#b26a00)}#algEsp .rs .lb{color:var(--warn,#b26a00)}
+      #algEsp ul{margin:.2rem 0 0;padding-left:1rem}#algEsp li{margin-bottom:.2rem}
+      @media(max-width:520px){#algEsp .br{grid-template-columns:1fr}}
+    </style>
+    <summary style="cursor:pointer;font-weight:700">Algoritmo diagnóstico de la espirometría (adulto)</summary>
+    <p class="small-note" style="margin:.5rem 0 0">Orden para interpretar una espirometría. Los números de corte son los de esta app: LIN (Z &lt; −1,64) de GLI y, en EPOC, FEV1/FVC post-BD &lt; 0,70 (GOLD). En menores de 21 años no se usa el 0,70 fijo: ver la calculadora infantil.</p>
+    <div style="margin:.6rem 0 .2rem;background:var(--illus);border:1px solid var(--line);border-radius:12px;padding:.4rem"><svg id="algSvg" viewBox="0 0 360 575" role="img" aria-label="Algoritmo diagnóstico de la espirometría en forma de árbol: validar la maniobra, mirar el cociente FEV1/FVC frente al LIN; si hay obstrucción, confirmar con post-BD y graduar por FEV1; si es normal, mirar la FVC; terminar con el informe"><defs><marker id="ah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--muted)"/></marker></defs><style>#algSvg text{font:400 9.6px Inter,system-ui,sans-serif;fill:var(--ink)}
+#algSvg text.b{font-weight:700}
+#algSvg text.lb{font-weight:800;font-size:10px;fill:var(--muted)}
+#algSvg .bx{stroke-width:1.4;fill:var(--surface);stroke:var(--line-2)}
+#algSvg .bx.ne{fill:var(--brand-50);stroke:var(--brand)}
+#algSvg .bx.ob{fill:var(--danger-bg);stroke:var(--danger)}
+#algSvg .bx.no{fill:var(--ok-bg);stroke:var(--ok)}
+#algSvg .bx.wa{fill:var(--warn-bg);stroke:var(--warn)}
+#algSvg .ln{stroke:var(--muted);stroke-width:1.3;fill:none}</style><rect class="bx ne" x="8" y="4" width="344" height="71.0" rx="7"/><text x="14" y="18.5" class="b">1 · ¿Maniobra válida?</text><text x="14" y="30.7" class="">≥ 3 aceptables y las 2 mejores FVC y FEV1 dentro de 150 ml</text><text x="14" y="42.9" class="">(ATS/ERS 2019).</text><text x="14" y="55.1" class="">NO → repetir (máx. 8); si no se logra, informar la calidad y</text><text x="14" y="67.3" class="">no sobreinterpretar.</text><line class="ln" x1="180" y1="75.0" x2="180" y2="89.0" marker-end="url(#ah)"/><rect class="bx ne" x="8" y="89.0" width="344" height="34.4" rx="7"/><text x="14" y="103.5" class="b">2 · FEV1/FVC (post-BD si se hizo; si no, pre-BD)</text><text x="14" y="115.7" class="">¿Por debajo del LIN? (Z &lt; −1,64)</text><line class="ln" x1="94" y1="123.4" x2="94" y2="141.4" marker-end="url(#ah)"/><line class="ln" x1="270" y1="123.4" x2="270" y2="141.4" marker-end="url(#ah)"/><text x="100" y="135.4" class="lb" text-anchor="start">SÍ</text><text x="276" y="135.4" class="lb" text-anchor="start">NO</text><rect class="bx ob" x="8" y="141.4" width="172" height="46.6" rx="7"/><text x="14" y="155.9" class="b">OBSTRUCCIÓN</text><text x="14" y="168.1" class="">3 · Confirmar con el cociente</text><text x="14" y="180.3" class="">post-BD</text><rect class="bx no" x="188" y="141.4" width="164" height="34.4" rx="7"/><text x="194" y="155.9" class="b">COCIENTE NORMAL</text><text x="194" y="168.1" class="">3 · ¿FVC por debajo del LIN?</text><rect class="bx ob" x="18" y="196.0" width="162" height="132.0" rx="7"/><text x="24" y="210.5" class="b">Post-BD &lt; 0,70</text><text x="24" y="222.7" class="">Obstrucción persistente →</text><text x="24" y="234.9" class="">EPOC si hay síntomas y</text><text x="24" y="247.1" class="">exposición.</text><text x="24" y="259.3" class="">Gravedad por FEV1 post-BD</text><text x="24" y="271.5" class="">(% del teórico):</text><text x="24" y="283.7" class="b">GOLD 1 · ≥ 80 %</text><text x="24" y="295.9" class="b">GOLD 2 · 50-79 %</text><text x="24" y="308.1" class="b">GOLD 3 · 30-49 %</text><text x="24" y="320.3" class="b">GOLD 4 · &lt; 30 %</text><rect class="bx wa" x="18" y="336.0" width="162" height="83.2" rx="7"/><text x="24" y="350.5" class="b">Post-BD &lt; 0,70 pero sobre</text><text x="24" y="362.7" class="b">el LIN</text><text x="24" y="374.9" class="">Valorar con la clínica: el</text><text x="24" y="387.1" class="">0,70 fijo puede</text><text x="24" y="399.3" class="">sobrediagnosticar con la</text><text x="24" y="411.5" class="">edad.</text><rect class="bx no" x="18" y="427.2" width="162" height="71.0" rx="7"/><text x="24" y="441.7" class="b">Post-BD normal</text><text x="24" y="453.9" class="">Obstrucción reversible →</text><text x="24" y="466.1" class="">orienta a asma. BD</text><text x="24" y="478.3" class="">positiva: FEV1 ≥ 12 % y</text><text x="24" y="490.5" class="">≥ 200 ml.</text><rect class="bx wa" x="198" y="183.8" width="154" height="83.2" rx="7"/><text x="204" y="198.3" class="b">SÍ · posible restricción</text><text x="204" y="210.5" class="">Pedir volúmenes pulmonares</text><text x="204" y="222.7" class="">(TLC) para confirmarla.</text><text x="204" y="234.9" class="">PRISm: FEV1 &lt; 80 % del</text><text x="204" y="247.1" class="">teórico con cociente</text><text x="204" y="259.3" class="">≥ 0,70.</text><rect class="bx no" x="198" y="275.0" width="154" height="71.0" rx="7"/><text x="204" y="289.5" class="b">NO · espirometría normal</text><text x="204" y="301.7" class="">No excluye asma: si hay</text><text x="204" y="313.9" class="">sospecha, PEF seriado,</text><text x="204" y="326.1" class="">FeNO o prueba de</text><text x="204" y="338.3" class="">provocación.</text><line class="ln" x1="10" y1="188.0" x2="10" y2="437.2"/><line class="ln" x1="10" y1="206.0" x2="18" y2="206.0"/><line class="ln" x1="10" y1="346.0" x2="18" y2="346.0"/><line class="ln" x1="10" y1="437.2" x2="18" y2="437.2"/><line class="ln" x1="190" y1="175.8" x2="190" y2="285.0"/><line class="ln" x1="190" y1="193.8" x2="198" y2="193.8"/><line class="ln" x1="190" y1="285.0" x2="198" y2="285.0"/><line class="ln" x1="180" y1="500.20000000000005" x2="180" y2="512.2" marker-end="url(#ah)"/><rect class="bx ne" x="8" y="512.2" width="344" height="58.8" rx="7"/><text x="14" y="526.7" class="b">4 · Informe</text><text x="14" y="538.9" class="">Ecuación usada (GLI-2012 o GLI global), Z, LIN, % del teórico</text><text x="14" y="551.1" class="">y grado de calidad. Interpretar siempre con la clínica: la</text><text x="14" y="563.3" class="">espirometría sola no da el diagnóstico.</text></svg></div>
+    <details style="margin-top:.5rem"><summary style="cursor:pointer;font-weight:600;font-size:.85rem">Ver el mismo algoritmo en texto</summary>
+    <div class="al">
+      <div class="st"><b class="n">1</b><b>¿La maniobra es válida?</b> ≥ 3 aceptables y las dos mejores FVC y FEV1 dentro de 150 ml (ATS/ERS 2019).
+        <ul><li><b>No:</b> repetir (máximo 8 maniobras). Si no se consigue, informar el grado de calidad y no sobreinterpretar.</li></ul></div>
+      <div class="ar">▼</div>
+      <div class="st"><b class="n">2</b><b>FEV1/FVC</b> (post-BD si se hizo; si no, pre-BD). ¿Por debajo del LIN (Z &lt; −1,64)?</div>
+      <div class="ar">▼</div>
+      <div class="br">
+        <div class="ob"><span class="lb">Sí · obstrucción</span>
+          <b>3a. Confirmar con post-BD</b>
+          <ul>
+            <li><b>Post-BD &lt; 0,70:</b> obstrucción persistente → EPOC si hay síntomas y exposición (tabaco, biomasa, laboral). <b>Gravedad por el FEV1 post-BD en % del teórico</b> (GOLD 1-4, tarjeta de abajo).</li>
+            <li><b>Post-BD &lt; 0,70 pero sobre el LIN:</b> el 0,70 fijo puede sobrediagnosticar con la edad; valorar con la clínica.</li>
+            <li><b>Post-BD normal:</b> obstrucción reversible → orienta a asma.</li>
+            <li><b>Prueba broncodilatadora:</b> positiva si el FEV1 sube ≥ 12 % y ≥ 200 ml. Apoya asma; no excluye EPOC.</li>
+          </ul></div>
+        <div class="no"><span class="lb">No · cociente normal</span>
+          <b>3b. Mirar la FVC</b>
+          <ul>
+            <li><b>FVC bajo el LIN:</b> posible restricción → pedir volúmenes pulmonares (TLC) para confirmarla. Si el FEV1 también está bajo (&lt; 80 % del teórico) con cociente ≥ 0,70: patrón PRISm (GOLD).</li>
+            <li><b>FVC normal:</b> espirometría normal. No excluye asma: si hay sospecha clínica, PEF seriado, FeNO o prueba de provocación.</li>
+          </ul></div>
+      </div>
+      <div class="ar">▼</div>
+      <div class="st rs"><b class="n">4</b><b>Informe:</b> anota la ecuación usada (GLI-2012 o GLI global), el Z, el LIN, el % del teórico y el grado de calidad. Interpreta siempre con la clínica; la espirometría sola no da el diagnóstico.</div>
+    </div>
+    </details>
+    <p class="small-note" style="margin:.6rem 0 0">Fuentes: ATS/ERS 2019 (calidad), ERS/ATS 2022 (LIN y patrones), GOLD 2026 (0,70 post-BD y gravedad). Las calculadoras de esta pestaña (niño y adulto) aplican estos pasos.</p>
+  </details>
+
+  <div class="card" id="goldEsp">
+    <h3>Gravedad del EPOC por el FEV1</h3>
+    <p class="small-note" style="margin:-.3rem 0 .5rem">Solo con obstrucción persistente (FEV1/FVC post-BD &lt; 0,70). Se usa el FEV1 post-BD en % del teórico.</p>
+    <table style="width:100%;border-collapse:collapse;font-size:.85rem">
+      <thead><tr style="text-align:left"><th style="padding:.25rem .4rem;border-bottom:1px solid var(--line-2)">Grado GOLD</th><th style="padding:.25rem .4rem;border-bottom:1px solid var(--line-2)">Gravedad</th><th style="padding:.25rem .4rem;border-bottom:1px solid var(--line-2)">FEV1 post-BD (% teórico)</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:.2rem .4rem"><b>GOLD 1</b></td><td style="padding:.2rem .4rem">Leve</td><td style="padding:.2rem .4rem">≥ 80 %</td></tr>
+        <tr><td style="padding:.2rem .4rem"><b>GOLD 2</b></td><td style="padding:.2rem .4rem">Moderada</td><td style="padding:.2rem .4rem">50-79 %</td></tr>
+        <tr><td style="padding:.2rem .4rem"><b>GOLD 3</b></td><td style="padding:.2rem .4rem">Grave</td><td style="padding:.2rem .4rem">30-49 %</td></tr>
+        <tr><td style="padding:.2rem .4rem"><b>GOLD 4</b></td><td style="padding:.2rem .4rem">Muy grave</td><td style="padding:.2rem .4rem">&lt; 30 %</td></tr>
+      </tbody>
+    </table>
+    <ul style="font-size:.85rem;margin:.6rem 0 0;padding-left:1.1rem">
+      <li>El grado describe la <b>limitación al flujo</b>, no decide el tratamiento: este se elige por síntomas y exacerbaciones (grupos A, B y E de GOLD).</li>
+      <li>El % del teórico depende de la ecuación (GLI-2012 o GLI global): anota cuál usaste.</li>
+      <li>La ERS/ATS 2022 propone graduar cualquier alteración por el Z del FEV1 (leve −1,65 a −2,5; moderada −2,5 a −4; grave &lt; −4) en lugar del % del teórico. Para EPOC, esta app usa la gradación GOLD.</li>
+      <li>La calculadora de adulto de esta pestaña ya da el grado GOLD cuando introduces los valores post-BD; la interpretación básica de abajo lo da con el % del teórico.</li>
+    </ul>
+  </div>
+
   <details class="card" id="refFv">
     <summary style="cursor:pointer;font-weight:700">Curvas de referencia · Flujo-volumen</summary>
     <p class="small-note" style="margin:.5rem 0 0">Esquemas ilustrativos, no de un paciente. Línea discontinua: curva de referencia normal.</p>
@@ -1105,7 +1181,11 @@ select:disabled{opacity:.45}
         <input type="number" id="fev1post" placeholder="Ej. 2100" min="0">
       </div>
     </div>
-    <button class="btn" onclick="interpSpiro()">Interpretar</button>
+    <div class="field">
+<label for="fev1pct">FEV1 post-BD en % del teórico (opcional, para la gravedad GOLD)</label>
+<input type="number" id="fev1pct" placeholder="Ej. 58" min="0" max="200" step="1">
+</div>
+<button class="btn" onclick="interpSpiro()">Interpretar</button>
     <div id="spiroResult"></div>
   </div>
 
@@ -1766,6 +1846,7 @@ function makeEngine(mut){
     return{modo:'subir',idx,cur,nxt,derivar:cur===3,controlado};
   };
   /* --- espirometría del adulto --- */
+  E.goldGrado=function(pct){return pct>=K.gold1?1:pct>=K.gold2?2:pct>=K.gold3?3:4;};
   E.spiro=function(ratio,pre,post){
     if(!ratio)return{estado:'sin'};
     if(!(ratio<K.cociente))return{estado:'normal'};
@@ -1848,7 +1929,7 @@ function makeEngine(mut){
       R.bd={d,pct,pos:(pct>=K.revPct&&d>=K.revMl)};
       const rp=ep/vp,pctT=100*ep/pe.M;
       R.post={ratio:rp,zR:E.gliZ(rp,pr),pctT,obstFija:rp<K.cociente,obstLIN:E.gliZ(rp,pr)<K.zCorte,
-        gold:pctT>=K.gold1?1:pctT>=K.gold2?2:pctT>=K.gold3?3:4};
+        gold:E.goldGrado(pctT)};
     }
     return R;
   };
@@ -2145,6 +2226,8 @@ function interpSpiro() {
   if (_s.estado === 'sin') { out = '<div class="result warn">Introduce el cociente FEV1/FVC post-BD.</div>'; }
   else if (_s.estado === 'obst') {
     out = '<div class="result danger"><strong>Obstrucción al flujo aéreo</strong> (FEV1/FVC < 0,70) → compatible con EPOC.</div>';
+    const pt = parseFloat(document.getElementById('fev1pct').value);
+    if (pt > 0) { const gg = RespEngine.goldGrado(pt); out += '<div class="result warn"><strong>Gravedad: GOLD ' + gg + '</strong> (' + ['leve','moderada','grave','muy grave'][gg-1] + ') con FEV1 post-BD ' + pt + ' % del teórico.</div>'; }
     if (pre && post) {
       const delta = _s.delta, pct = _s.pct;
       if (_s.rev) {
@@ -3932,6 +4015,7 @@ function suite(E,T){
    const ids=E.taiClass([5,5,5,5,5,5,5,5,5,5,2,E.tai12Sug(1)]),ok2=E.taiClass([5,5,5,5,5,5,5,5,5,5,2,E.tai12Sug(0)]);
    T('TAI: con técnica crítica (ítem 12 = 1) y pauta conocida (2) el total de ítems 11-12 es 3 < 4 → inconsciente; sin errores críticos es 4 → no',ids.inconsciente===true&&ok2.inconsciente===false,'ítems 11+12 = 3 y 4'); }
 
+  T('GOLD por FEV1 post-BD en % del teórico: límites 80/50/30 (100, 80, 79,9, 50, 49,9, 30, 29,9 → 1,1,2,2,3,3,4)',[100,80,79.9,50,49.9,30,29.9].map(E.goldGrado).join()==='1,1,2,2,3,3,4','≥80 GOLD1; 50-79 GOLD2; 30-49 GOLD3; <30 GOLD4 (GOLD 2026)');
 }
 
 /* ---------- Ejecución, mutantes, panel y semáforo ---------- */
