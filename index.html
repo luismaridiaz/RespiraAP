@@ -197,6 +197,11 @@ abbr[data-g]:focus-visible{background:var(--brand-50);border-radius:3px}
 .chips{display:flex;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .7rem}
 .chips button{border:1px solid var(--line-2);background:var(--surface);color:var(--ink);padding:.4rem .8rem;border-radius:999px;font:600 .8rem inherit;font-family:inherit;cursor:pointer}
 .chips button.sel{background:var(--brand);border-color:var(--brand);color:#fff}
+#spiroChips{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.4rem 0 .8rem}
+#spiroChips button{border-radius:14px;border:2px solid var(--line-2);padding:.75rem .6rem;font-size:.82rem;font-weight:500;line-height:1.25;text-align:center;opacity:.8}
+#spiroChips button b{display:block;font-size:1.25rem;font-weight:800;letter-spacing:.02em}
+#spiroChips button.sel{opacity:1;box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 30%,transparent),0 3px 10px rgba(0,0,0,.18);transform:translateY(-1px)}
+#spiroChips button.sel::after{content:"✔ en pantalla";display:block;font-size:.7rem;font-weight:700;margin-top:.15rem}
 :root[data-theme=dark] .chips button.sel{color:#04202a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button.sel{color:#04202a}}
 footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.74rem;color:var(--muted);border-top:1px solid var(--line)}
@@ -894,7 +899,99 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
   <div class="card">
     <h3>Maniobra en movimiento</h3>
     <p class="small-note" style="margin:-.3rem 0 .7rem">Paso a paso con el paciente sentado: pulsa ◀ ▶ o toca la barra para saltar de paso. El gráfico de la derecha se dibuja en directo.</p>
+    <div class="chips" id="spiroChips"><button data-k="ab" class="sel"><b>A · ABIERTO</b>Boquilla fuera al inspirar<br>(habitual en Atención Primaria)</button><button data-k="ce"><b>B · CERRADO</b>Boquilla puesta todo el tiempo<br>(bucle flujo-volumen completo)</button></div>
+    <p class="small-note" id="spiroNote" style="margin:-.2rem 0 .7rem"></p>
     <div id="coachSpiro"></div>
+    <div id="pinzaNasal" style="margin:.2rem 0 .8rem;padding:.7rem .8rem;border:1px solid var(--line-2);border-left:4px solid var(--brand);border-radius:10px;font-size:.85rem;line-height:1.4">
+      <b>Pinza nasal: para qué sirve y cuándo usarla</b>
+      <ul style="padding-left:1.1rem;margin:.3rem 0 0">
+        <li><b>Para qué:</b> todo el aire de la maniobra debe pasar por la boquilla. Sin pinza, parte puede escaparse por la nariz o entrar por ella al inspirar, y el volumen medido sale falso.</li>
+        <li><b>Qué dice la norma:</b> la ERS/ATS 2005 recomienda pinza nasal u oclusión manual de las fosas nasales. La ATS/ERS 2019 la incluye en el procedimiento de la FVC («poner la pinza», tabla 6) y pide comprobar que está puesta antes de empezar. En la capacidad vital lenta es imprescindible, porque se respira tranquilo y las fugas nasales pasan desapercibidas.</li>
+        <li><b>Matiz:</b> en equipos que solo miden la espiración, un estudio no encontró diferencias en la media del grupo con y sin pinza (ATS/ERS 2019). Por eso es la parte menos exigente de la técnica, pero se recomienda mantenerla, sobre todo en adultos.</li>
+        <li><b>Cuándo ponerla:</b> antes de la inspiración máxima, con el paciente ya sentado y tras la demostración. En A, la pinza se coloca antes de inspirar fuera de la boquilla; en B, antes de empezar la respiración tranquila.</li>
+        <li><b>Si no la tolera</b> (niños pequeños, agobio, mareo): oclusión manual con los dedos y valorar la maniobra con más cuidado. Es un consumible individual: desecharla o limpiarla al terminar.</li>
+      </ul>
+      <p class="small-note" style="margin:.4rem 0 0">Los dos últimos puntos de «Cuándo» y «Si no la tolera» son recomendación práctica, no texto literal de la norma.</p>
+    </div>
+    <details id="protoEsp" class="card" style="margin-top:.8rem"><summary style="cursor:pointer;font-weight:700">Protocolo pormenorizado: las dos técnicas</summary>
+      <p class="small-note" style="margin:.5rem 0">Fuente: ATS/ERS 2019 (Graham et al.) y ERS/ATS 2005 (Miller et al.). En equipos que solo miden la espiración se inspira fuera de la boquilla; en equipos que miden también la inspiración puede hacerse con la boquilla puesta. Un mismo espirómetro puede permitir las dos: la técnica depende del equipo que haya en cada centro, que puede cambiar.</p>
+      <h4 style="margin:.6rem 0 .2rem;font-size:.92rem">A · Boquilla fuera al inspirar (circuito abierto; habitual en Atención Primaria)</h4>
+      <ol style="padding-left:1.2rem;margin:0;font-size:.85rem;line-height:1.4">
+        <li>Consumible nuevo (transductor desechable) y pinza nasal.</li>
+        <li>Paciente sentado y erguido, hombros ligeramente atrás y barbilla algo elevada, en silla con reposabrazos, sin ruedas y con los pies apoyados. Ropa que no limite la expansión del tórax. Demostrar la maniobra.</li>
+        <li>Respiración tranquila con la boca libre.</li>
+        <li>Inspiración máxima, rápida, fuera de la boquilla. Pausa en la capacidad pulmonar total de 2 s como máximo.</li>
+        <li>Boquilla entre los dientes, lengua debajo y labios sellados, antes de 2 s tras inspirar. Con la boca abierta hasta tenerla puesta se pierde menos aire.</li>
+        <li>Soplido explosivo desde el primer instante; animar con la voz.</li>
+        <li>Mantener hasta la meseta (cambio &lt; 25 ml en al menos 1 s) o hasta 15 s de espiración.</li>
+        <li>Retirar la boquilla, respirar con normalidad y descansar antes de repetir. No hay curva inspiratoria.</li>
+      </ol>
+      <h4 style="margin:.8rem 0 .2rem;font-size:.92rem">B · Boquilla puesta (circuito cerrado; equipos que miden la inspiración)</h4>
+      <ol style="padding-left:1.2rem;margin:0;font-size:.85rem;line-height:1.4">
+        <li>Consumible nuevo y pinza nasal; misma postura que en A.</li>
+        <li>Boquilla entre los dientes, lengua debajo y labios sellados, sin fugas. Respiración normal con la boquilla puesta.</li>
+        <li>Inspiración máxima rápida; pausa en la capacidad pulmonar total de 2 s como máximo.</li>
+        <li>Soplido explosivo desde el primer instante; animar con la voz.</li>
+        <li>Mantener hasta la meseta (&lt; 25 ml en al menos 1 s) o hasta 15 s.</li>
+        <li>Sin sacar la boquilla, inspiración máxima rápida: cierra el bucle flujo-volumen y mide la FIVC.</li>
+        <li>Retirar la boquilla y descansar antes de repetir.</li>
+      </ol>
+      <h4 style="margin:.8rem 0 .2rem;font-size:.92rem">Por qué en Atención Primaria se usa más la técnica A</h4>
+      <ul style="padding-left:1.2rem;margin:0;font-size:.85rem;line-height:1.4">
+        <li>La pregunta habitual (¿hay obstrucción? FEV1/FVC) se responde con la espiración. La ATS/ERS 2019 dice que no medir la FIVC no invalida la maniobra salvo que se investigue una obstrucción extratorácica.</li>
+        <li>La ATS/ERS 2019 describe la técnica A como el procedimiento de los equipos que solo miden la espiración, que son los más sencillos y baratos.</li>
+        <li>Es una maniobra más corta y con menos pasos: en consulta con poco tiempo y pacientes poco entrenados hay menos fallos que con el bucle completo.</li>
+        <li>Menos fatiga por maniobra: no se exige una segunda inspiración máxima forzada tras el soplido.</li>
+      </ul>
+      <p class="small-note" style="margin:.4rem 0 0">Los dos primeros puntos están en la norma; los dos últimos son razones prácticas. No he encontrado una encuesta que cuantifique qué técnica se usa más en Atención Primaria. En muchos laboratorios de función pulmonar el bucle completo es la maniobra principal (ERS/ATS 2005).</p>
+      <h4 style="margin:.8rem 0 .2rem;font-size:.92rem">Indicaciones específicas de la técnica B (bucle flujo-volumen completo)</h4>
+      <ul style="padding-left:1.2rem;margin:0;font-size:.85rem;line-height:1.4">
+        <li><b>Sospecha de obstrucción de la vía aérea superior</b>: la rama inspiratoria es la que la delata (ERS/ATS 2005, ATS/ERS 2019). Orientan estridor, disnea o «sibilancias» que no responden al tratamiento del asma o la EPOC, ronquera o antecedente de intubación o cirugía cervical.</li>
+        <li><b>Disfunción de cuerdas vocales / obstrucción laríngea</b> (aplanamiento inspiratorio, obstrucción variable extratorácica), tumores de la vía aérea, estenosis traqueal y bocio (obstrucción fija: aplanadas las dos ramas).</li>
+        <li><b>Inicio dudoso desde la capacidad pulmonar total</b>: comparar FIVC con FVC detecta que no se partió de inspiración máxima (límite 0,100 L o 5 %).</li>
+        <li><b>Formación del personal y control de calidad</b> de la técnica del paciente.</li>
+      </ul>
+      <p class="small-note" style="margin:.4rem 0 0">Un bucle normal no descarta la obstrucción de vía aérea superior, y en la disfunción laríngea inducida por ejercicio el bucle solo no basta para diagnosticar ni excluir; se confirma con laringoscopia. La ATS/ERS 2019 considera necesaria la FIVC solo cuando se investiga obstrucción extratorácica. Fuentes: ERS/ATS 2005; ATS/ERS 2019; revisión Ann Am Thorac Soc 2015;12:1387 (doi:10.1513/AnnalsATS.201504-194CME); estudio de bucles en obstrucción laríngea inducida por ejercicio (PMC6442823). Los signos orientativos (estridor, ronquera, intubación previa) son criterio clínico, no de la norma.</p>
+      <h4 style="margin:.8rem 0 .2rem;font-size:.92rem">Antes de empezar: contraindicaciones relativas (ATS/ERS 2019, tabla 4)</h4>
+      <ul style="padding-left:1.2rem;margin:0;font-size:.85rem;line-height:1.4">
+        <li><b>Presión arterial o demanda miocárdica:</b> infarto agudo en la última semana, hipotensión sistémica o hipertensión grave, arritmia auricular o ventricular significativa, insuficiencia cardiaca no compensada, hipertensión pulmonar no controlada, cor pulmonale agudo, embolia pulmonar inestable, síncope previo con la espiración forzada o la tos.</li>
+        <li><b>Presión intracraneal u ocular:</b> aneurisma cerebral, cirugía cerebral en las últimas 4 semanas, conmoción reciente con síntomas, cirugía ocular en la última semana.</li>
+        <li><b>Senos y oído medio:</b> cirugía o infección en la última semana.</li>
+        <li><b>Presión torácica y abdominal:</b> neumotórax (SEPAR 2013: hasta 2 semanas tras la reexpansión), cirugía torácica o abdominal en las últimas 4 semanas, embarazo avanzado.</li>
+        <li><b>Control de infección:</b> infección respiratoria o sistémica transmisible activa o sospechada, incluida la tuberculosis.</li>
+      </ul>
+      <p class="small-note" style="margin:.4rem 0 0">Son relativas: se valora el riesgo frente al beneficio en cada paciente.</p>
+      <h4 style="margin:.8rem 0 .2rem;font-size:.92rem">Gradación de la sesión (ATS/ERS 2019, tabla 10)</h4>
+      <p class="small-note" style="margin:0 0 .3rem">Se asigna por separado a FEV1 y FVC, y a la fase pre y post. Se aplica a la diferencia entre los dos mayores valores.</p>
+      <div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:.8rem;width:100%"><thead><tr style="text-align:left"><th style="padding:.25rem .4rem;border-bottom:1px solid var(--line-2)">Grado</th><th style="padding:.25rem .4rem;border-bottom:1px solid var(--line-2)">Maniobras aceptables</th><th style="padding:.25rem .4rem;border-bottom:1px solid var(--line-2)">&gt; 6 años</th><th style="padding:.25rem .4rem;border-bottom:1px solid var(--line-2)">≤ 6 años</th></tr></thead><tbody>
+        <tr><td style="padding:.2rem .4rem"><b>A</b></td><td style="padding:.2rem .4rem">≥ 3</td><td style="padding:.2rem .4rem">≤ 150 ml</td><td style="padding:.2rem .4rem">≤ 100 ml</td></tr>
+        <tr><td style="padding:.2rem .4rem"><b>B</b></td><td style="padding:.2rem .4rem">2</td><td style="padding:.2rem .4rem">≤ 150 ml</td><td style="padding:.2rem .4rem">≤ 100 ml</td></tr>
+        <tr><td style="padding:.2rem .4rem"><b>C</b></td><td style="padding:.2rem .4rem">≥ 2</td><td style="padding:.2rem .4rem">≤ 200 ml</td><td style="padding:.2rem .4rem">≤ 150 ml</td></tr>
+        <tr><td style="padding:.2rem .4rem"><b>D</b></td><td style="padding:.2rem .4rem">≥ 2</td><td style="padding:.2rem .4rem">≤ 250 ml</td><td style="padding:.2rem .4rem">≤ 200 ml</td></tr>
+        <tr><td style="padding:.2rem .4rem"><b>E</b></td><td style="padding:.2rem .4rem">≥ 2 con diferencia mayor, o solo 1</td><td style="padding:.2rem .4rem">&gt; 250 ml</td><td style="padding:.2rem .4rem">&gt; 200 ml</td></tr>
+        <tr><td style="padding:.2rem .4rem"><b>U</b></td><td style="padding:.2rem .4rem">0 aceptables y ≥ 1 utilizable</td><td colspan="2" style="padding:.2rem .4rem">orientativo, con cautela</td></tr>
+        <tr><td style="padding:.2rem .4rem"><b>F</b></td><td style="padding:.2rem .4rem">0 aceptables y 0 utilizables</td><td colspan="2" style="padding:.2rem .4rem">prueba no válida</td></tr>
+      </tbody></table></div>
+      <p class="small-note" style="margin:.4rem 0 0">En ≤ 6 años, cada límite es el valor indicado o el 10 % del mayor valor, el que sea mayor. El grado se refiere a la consistencia de los soplidos, no a la salud pulmonar: así se explica al paciente.</p>
+      <h4 style="margin:.8rem 0 .2rem;font-size:.92rem">Errores frecuentes y qué hacer</h4>
+      <ul style="padding-left:1.2rem;margin:0;font-size:.85rem;line-height:1.4">
+        <li><b>Inicio dubitativo</b> (volumen de extrapolación alto, pico romo): ordenar «explota», no «sopla», y vigilar que no haya pausa de más de 2 s con los pulmones llenos.</li>
+        <li><b>Tos en el primer segundo:</b> invalida el FEV1, no necesariamente la FVC. Dar agua, descansar y repetir.</li>
+        <li><b>Cierre glótico:</b> en el primer segundo invalida FEV1 y FVC; después, la FVC.</li>
+        <li><b>Final precoz</b> (curva cortada): animar hasta ver la meseta en la curva volumen-tiempo.</li>
+        <li><b>Fuga o boquilla obstruida:</b> revisar el sellado de los labios, la pinza nasal y que la lengua no tape el tubo. La maniobra no es aceptable.</li>
+        <li><b>Inspiración incompleta:</b> en la técnica B se detecta por FIVC &gt; FVC; insistir en llenar el pecho al máximo antes de soplar.</li>
+        <li><b>Tronco inclinado hacia delante:</b> mantener la espalda erguida durante todo el soplido.</li>
+      </ul>
+      <h4 style="margin:.8rem 0 .2rem;font-size:.92rem">Criterios de calidad (ATS/ERS 2019)</h4>
+      <ul style="padding-left:1.2rem;margin:0;font-size:.85rem;line-height:1.4">
+        <li>Inicio: volumen de extrapolación retrógrada ≤ 5 % de la FVC o 0,100 L (el mayor).</li>
+        <li>Solo técnica B: si FIVC &gt; FVC, la diferencia debe ser ≤ 0,100 L o 5 % de la FVC (el mayor). Si no se mide la FIVC, la maniobra no se invalida.</li>
+        <li>Al menos 3 maniobras aceptables (máximo 8 en adultos); las dos mejores FVC y FEV1 con diferencia ≤ 150 ml.</li>
+        <li>Seguridad: si el FEV1 de una maniobra aceptable cae por debajo del 80 % del valor inicial, interrumpir la prueba (ATS/ERS 2019, número máximo de maniobras). En niños pueden hacer falta más de 8 intentos.</li>
+        <li>Prueba broncodilatadora: repetir con la misma técnica.</li>
+      </ul>
+    </details>
   </div>
   <div class="card">
     <h3>Equipo (esquema)</h3>
@@ -929,7 +1026,7 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
   <div class="card">
     <h3>Preparación del paciente</h3>
     <ul class="checklist" id="prepList">
-      <li><input type="checkbox"><span>Evitar broncodilatadores según tiempo recomendado (SABA 4-6 h, LABA 12 h).</span></li>
+      <li><input type="checkbox"><span>Evitar broncodilatadores según tiempo recomendado (SABA 4-6 h, SAMA 12 h, LABA 24 h, ultra-LABA 36 h, LAMA 36-48 h; ATS/ERS 2019).</span></li>
       <li><input type="checkbox"><span>No fumar en las horas previas.</span></li>
       <li><input type="checkbox"><span>Explicar la maniobra con instrucciones claras y enérgicas.</span></li>
       <li><input type="checkbox"><span>Paciente sentado, espalda recta, pies en el suelo, sin cruzar piernas.</span></li>
@@ -941,7 +1038,7 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
     <h3>Ejecución de la maniobra</h3>
     <div class="step"><span class="step-num">1</span><strong>Inspiración máxima</strong> hasta capacidad pulmonar total.</div>
     <div class="step"><span class="step-num">2</span><strong>Sellado de la boquilla</strong>: morder suavemente y sellar labios sin fugas.</div>
-    <div class="step"><span class="step-num">3</span><strong>Espiración forzada</strong>: orden enérgica y ánimo insistente hasta que no salga más aire (meseta). Ya no se exige un mínimo de 6 s en adultos.</div>
+    <div class="step"><span class="step-num">3</span><strong>Espiración forzada</strong>: orden enérgica y ánimo insistente hasta que no salga más aire (meseta). Objetivo habitual: 6 s o meseta; la ATS/ERS 2019 ya no exige un mínimo fijo de 6 s en adultos.</div>
     <div class="step"><span class="step-num">4</span>Realizar un <strong>mínimo de 3 maniobras aceptables</strong> (máximo 8).</div>
     <div class="step"><span class="step-num">5</span>Repetir tras broncodilatador si está indicado (esperar 15 min con SABA).</div>
   </div>
@@ -1295,6 +1392,15 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
       <li><input type="checkbox"><span>Necesidad de valorar cambio de dispositivo.</span></li>
     </ul>
   </div>
+  <div class="card" id="taiCard">
+    <h3>TAI · Test de Adhesión a los Inhaladores</h3>
+    <p class="small-note" style="margin:-.3rem 0 .8rem">Mide la <b>adhesión</b>, no la técnica. Adultos con asma o EPOC en tratamiento inhalado. Ítems 1-10: los contesta el paciente (1 = peor cumplimiento, 5 = mejor). Ítems 11 y 12: los rellena el profesional; el 12, tras comprobar la técnica con las animaciones de esta pestaña.</p>
+    <div id="taiContainer"></div>
+    <button class="btn" type="button" onclick="calcTAI()">Calcular TAI</button>
+    <button class="btn" type="button" onclick="resetTAI()" style="margin-left:.4rem;background:var(--surface);color:var(--ink);border:1px solid var(--line-2)">Borrar</button>
+    <div id="taiResult" aria-live="polite"></div>
+    <p class="small-note">TAI® (Test de Adhesión a los Inhaladores) © Chiesi; marca registrada de Chiesi España. Uso libre y sin coste en la práctica clínica habitual; para estudios, solicitar permiso en taitest.com. Plaza V et al., J Aerosol Med Pulm Deliv 2016;29(2):142-152, doi:10.1089/jamp.2015.1212. Puntos de corte del TAI de 10 ítems: 50 buena, 46-49 intermedia, ≤ 45 mala.</p>
+  </div>
 </section>
 <!-- ================= DERIVAR ================= -->
 <section id="educacion">
@@ -1439,6 +1545,7 @@ footer{text-align:center;padding:1rem 1rem calc(1.2rem + var(--sab));font-size:.
 </section>
 
 </main>
+<details id="biblio" class="biblio" style="max-width:900px;margin:1rem auto;padding:0 1rem"><summary style="cursor:pointer;font-weight:700;padding:.6rem 0">Bibliografía</summary><h4 style="margin:.7rem 0 .25rem;font-size:.9rem">Guías</h4><ol style="padding-left:1.2rem;margin:0;font-size:.78rem;line-height:1.35"><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Global Initiative for Chronic Obstructive Lung Disease. Global Strategy for the Diagnosis, Management, and Prevention of COPD: 2026 Report. goldcopd.org/2026-gold-report-and-pocket-guide/ (sin DOI).</li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Miravitlles M, et al. Update 2025 of the Spanish COPD Guidelines (GesEPOC): pharmacological treatment of stable COPD. <i>Arch Bronconeumol</i>. 2025;61(12):766-782. doi:<a href="https://doi.org/10.1016/j.arbres.2025.10.008" target="_blank" rel="noopener">10.1016/j.arbres.2025.10.008</a></li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Sociedad Española de Neumología y Cirugía Torácica y cols. GEMA 6.0. Guía Española para el Manejo del Asma. Madrid: Sanidad y Ediciones; 2026. ISBN 978-84-10312-55-5 (sin DOI). gemasma.com</li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Global Initiative for Asthma. 2026 GINA Strategy Report. ginasthma.org/2026-gina-strategy-report/ (sin DOI).</li></ol><h4 style="margin:.7rem 0 .25rem;font-size:.9rem">Espirometría</h4><ol style="padding-left:1.2rem;margin:0;font-size:.78rem;line-height:1.35"><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Graham BL, Steenbruggen I, Miller MR, et al. Standardization of Spirometry 2019 Update. An Official ATS and ERS Technical Statement. <i>Am J Respir Crit Care Med</i>. 2019;200(8):e70-e88. doi:<a href="https://doi.org/10.1164/rccm.201908-1590ST" target="_blank" rel="noopener">10.1164/rccm.201908-1590ST</a></li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Miller MR, Hankinson J, Brusasco V, et al. Standardisation of spirometry. <i>Eur Respir J</i>. 2005;26(2):319-338. doi:<a href="https://doi.org/10.1183/09031936.05.00034805" target="_blank" rel="noopener">10.1183/09031936.05.00034805</a></li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Pellegrino R, Viegi G, Brusasco V, et al. Interpretative strategies for lung function tests. <i>Eur Respir J</i>. 2005;26(5):948-968. doi:<a href="https://doi.org/10.1183/09031936.05.00035205" target="_blank" rel="noopener">10.1183/09031936.05.00035205</a></li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Stanojevic S, Kaminsky DA, Miller MR, et al. ERS/ATS technical standard on interpretive strategies for routine lung function tests. <i>Eur Respir J</i>. 2022;60(1):2101499. doi:<a href="https://doi.org/10.1183/13993003.01499-2021" target="_blank" rel="noopener">10.1183/13993003.01499-2021</a></li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Quanjer PH, Stanojevic S, Cole TJ, et al. Multi-ethnic reference values for spirometry for the 3-95-yr age range: the global lung function 2012 equations. <i>Eur Respir J</i>. 2012;40(6):1324-1343. doi:<a href="https://doi.org/10.1183/09031936.00080312" target="_blank" rel="noopener">10.1183/09031936.00080312</a></li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Martín de Vicente C, de Mir Messa I, Rovira Amigo S, et al. Validation of Global Lung Function Initiative and All Ages reference equations for forced spirometry in healthy Spanish preschoolers. <i>Arch Bronconeumol</i>. 2018;54(1):24-30. doi:<a href="https://doi.org/10.1016/j.arbres.2017.07.019" target="_blank" rel="noopener">10.1016/j.arbres.2017.07.019</a></li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Iglesias I, Benavides M, Delgado YP, et al. Validation of the global lung function initiative (GLI) spirometry reference equations in school age Spanish children (resumen de congreso). <i>Eur Respir J</i>. 2014;44(Suppl 58):P4519. doi:<a href="https://doi.org/10.1183/13993003/erj.44.Suppl_58.P4519" target="_blank" rel="noopener">10.1183/13993003/erj.44.Suppl_58.P4519</a></li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Mozun R, Ardura-Garcia C, Pedersen ESL, et al. Age and body mass index affect fit of spirometry Global Lung Function Initiative references in schoolchildren. <i>ERJ Open Res</i>. 2022;8(2):00618-2021. doi:<a href="https://doi.org/10.1183/23120541.00618-2021" target="_blank" rel="noopener">10.1183/23120541.00618-2021</a></li></ol><h4 style="margin:.7rem 0 .25rem;font-size:.9rem">Cuestionarios de síntomas y control</h4><ol style="padding-left:1.2rem;margin:0;font-size:.78rem;line-height:1.35"><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Jones PW, Harding G, Berry P, et al. Development and first validation of the COPD Assessment Test. <i>Eur Respir J</i>. 2009;34(3):648-654. doi:<a href="https://doi.org/10.1183/09031936.00102509" target="_blank" rel="noopener">10.1183/09031936.00102509</a></li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">CAT / CAAT User Guide, Issue 10 (nov 2026), versión usada en la app (sin DOI).</li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Plaza V, Fernández-Rodríguez C, Melero C, et al. Validation of the ‘Test of the Adherence to Inhalers’ (TAI) for asthma and COPD patients. <i>J Aerosol Med Pulm Deliv</i>. 2016;29(2):142-152. doi:<a href="https://doi.org/10.1089/jamp.2015.1212" target="_blank" rel="noopener">10.1089/jamp.2015.1212</a></li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Nathan RA, Sorkness CA, Kosinski M, et al. Development of the asthma control test. <i>J Allergy Clin Immunol</i>. 2004;113(1):59-65. doi:<a href="https://doi.org/10.1016/j.jaci.2003.09.008" target="_blank" rel="noopener">10.1016/j.jaci.2003.09.008</a></li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Liu AH, Zeiger R, Sorkness C, et al. Development and cross-sectional validation of the Childhood Asthma Control Test. <i>J Allergy Clin Immunol</i>. 2007;119(4):817-825. doi:<a href="https://doi.org/10.1016/j.jaci.2006.12.662" target="_blank" rel="noopener">10.1016/j.jaci.2006.12.662</a></li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Pérez-Yarza EG, Castro-Rodriguez JA, Villa Asensi JR, et al. Validación de una versión en español del Childhood Asthma Control Test (Sc-ACT) para su uso en España. <i>An Pediatr (Barc)</i>. 2015;83(2):94-103. doi:<a href="https://doi.org/10.1016/j.anpedi.2014.10.031" target="_blank" rel="noopener">10.1016/j.anpedi.2014.10.031</a></li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Pérez-Yarza EG, et al. Development and validation of a questionnaire to assess asthma control in pediatrics (CAN). <i>Pediatr Pulmonol</i>. 2009;44(1):54-63. doi:<a href="https://doi.org/10.1002/ppul.20929" target="_blank" rel="noopener">10.1002/ppul.20929</a></li></ol><h4 style="margin:.7rem 0 .25rem;font-size:.9rem">Dispositivos de inhalación, cámaras y costes</h4><ol style="padding-left:1.2rem;margin:0;font-size:.78rem;line-height:1.35"><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Ortega Casanueva C, Pellegrini Belinchón J, de Arriba Méndez S. Dispositivos de inhalación en medicación inhalada. <i>Protoc diagn ter pediatr</i>. 2019;2:51-64. Asociación Española de Pediatría (sin DOI). aeped.es/protocolos</li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">AEMPS. Fichas técnicas y prospectos (CIMA): cima.aemps.es. Hojas informativas de Osakidetza (sin DOI).</li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">CADIME / INFAC. Actualización de los dispositivos de inhalación para asma y EPOC. Boletín SESPA nº 67, mayo-junio 2026 (sin DOI).</li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">REGAP. Cámaras de inhalación de uso más frecuente en pediatría, actualización 2026 (sin DOI).</li><li style="margin-bottom:.3rem;overflow-wrap:anywhere">Nomenclátor de facturación, 19/12/2026 (precios, sin DOI).</li></ol><p class="small-note">Las referencias con DOI se comprobaron en PubMed, en la web de la editorial o en Crossref. «Sin DOI»: documento sin DOI localizado.</p></details>
 <footer>RespiraAP · Herramienta de apoyo a la decisión · Uso profesional</footer>
 <script>
 /* ---------- Navegación ---------- */
@@ -1502,6 +1609,7 @@ function makeEngine(mut){
     thMayor:[20,35,50],thMenor:[30,45,60],pcLeve:3,pcMod:6,satAlta:94,satBaja:91,
     neb:0.15,nebMin:2,nebMax:5,pred1:1,pred2:2,predMax:40,dexaLo:0.3,dexaHi:0.6,dexaMax:12,mgLo:40,mgHi:50,mgMax:2000,
     ctPct:12,ctMl:200,ctCaida:-15,ctRitmo:-40,diasAnio:365.25,ctAnual:0.75,ctRitmoMin:0.5,
+    taiBuena:50,taiInter:46,taiPatron:25,taiInc:4,
     redondeo:'round'
   },mut||{});
   const E={K};
@@ -1511,6 +1619,16 @@ function makeEngine(mut){
     if(total<=K.catMedio)return{msg:'Impacto medio',cls:'warn',nivel:1};
     if(total<=K.catAlto)return{msg:'Impacto alto',cls:'warn',nivel:2};
     return{msg:'Impacto muy alto',cls:'danger',nivel:3};
+  };
+  E.taiClass=function(it){ /* it: 12 valores (1-5 los ítems 1-10; 1-2 los ítems 11-12), null si falta */
+    for(let i=0;i<10;i++)if(it[i]==null)return{incompleto:true};
+    const sm=(x,y)=>it.slice(x,y).reduce((p,q)=>p+q,0);
+    const total10=sm(0,10);
+    const nivel=total10>=K.taiBuena?0:(total10>=K.taiInter?1:2);
+    const msg=['Buena adhesión','Adhesión intermedia','Mala adhesión'][nivel],cls=['success','warn','danger'][nivel];
+    const has12=it[10]!=null&&it[11]!=null;
+    return{incompleto:false,total10,nivel,msg,cls,erratico:sm(0,5)<K.taiPatron,deliberado:sm(5,10)<K.taiPatron,
+      inconsciente:has12?(it[10]+it[11])<K.taiInc:null,total12:has12?total10+it[10]+it[11]:null};
   };
   E.actClass=function(total){
     if(total>=K.actBien)return{msg:total===K.actTotal?'Asma totalmente controlada':'Asma bien controlada',cls:'success',nivel:0};
@@ -1725,6 +1843,42 @@ actQuestions.forEach((q, i) => {
     <select id="act_${i}"><option value="">Elige…</option>${q[1].map((t,k)=>`<option value="${k+1}">${k+1} · ${t}</option>`).join('')}</select>`;
   actContainer.appendChild(div);
 });
+
+const TAI_Q=[
+ ['En los últimos 7 días ¿cuántas veces olvidó tomar sus inhaladores habituales?',['Todas','Más de la mitad','Aprox. la mitad','Menos de la mitad','Ninguna']],
+ ['Se olvida de tomar los inhaladores:',null],
+ ['Cuando se encuentra bien de su enfermedad, deja de tomar sus inhaladores:',null],
+ ['Cuando está de vacaciones o de fin de semana, deja de tomar sus inhaladores:',null],
+ ['Cuando está nervioso/a o triste, deja de tomar sus inhaladores:',null],
+ ['Deja de tomar sus inhaladores por miedo a posibles efectos secundarios:',null],
+ ['Deja de tomar sus inhaladores por considerar que son de poca ayuda para tratar su enfermedad:',null],
+ ['Toma menos inhalaciones de las que su médico le prescribió:',null],
+ ['Deja de tomar sus inhaladores porque considera que interfieren con su vida cotidiana o laboral:',null],
+ ['Deja de tomar sus inhaladores porque tiene dificultad para pagarlos:',null],
+ ['(Profesional, según la historia clínica) ¿Conoce o recuerda el paciente la pauta (dosis y frecuencia) que se le prescribió?',['No','Sí']],
+ ['(Profesional, tras comprobar la técnica) La técnica de inhalación del dispositivo del paciente es:',['Con errores críticos','Sin errores críticos o correcta']]
+];
+const TAI_FREQ=['Siempre','Casi siempre','A veces','Casi nunca','Nunca'];
+(function(){const c=document.getElementById('taiContainer');if(!c)return;
+ TAI_Q.forEach((q,i)=>{const o=q[1]||TAI_FREQ;const d=document.createElement('div');d.className='field';
+  d.innerHTML=`<label for="tai_${i}">${i+1}. ${q[0]}</label><select id="tai_${i}"><option value="">Elige…</option>${o.map((t,k)=>`<option value="${k+1}">${k+1} · ${t}</option>`).join('')}</select>`;c.appendChild(d);});})();
+function calcTAI(){
+  const it=[];for(let i=0;i<12;i++){const v=document.getElementById('tai_'+i).value;it.push(v===''?null:parseInt(v));}
+  const r=RespEngine.taiClass(it),box=document.getElementById('taiResult');
+  if(r.incompleto){box.innerHTML='<div class="result warn">Faltan respuestas: contesta los 10 primeros ítems.</div>';return;}
+  let h=`<div class="result ${r.cls}"><strong>TAI 10 ítems = ${r.total10}</strong> · ${r.msg}</div>`;
+  if(r.inconsciente===null){
+    h+='<div class="small-note" style="margin-top:.5rem">Para valorar el tipo de incumplimiento, rellena también los ítems 11 y 12 (profesional).</div>';
+  }else{
+    const pat=[];if(r.erratico)pat.push('<b>errático</b> (olvida la toma; ítems 1-5 &lt; 25)');
+    if(r.deliberado)pat.push('<b>deliberado</b> (no la toma porque no quiere; ítems 6-10 &lt; 25)');
+    if(r.inconsciente)pat.push('<b>inconsciente</b> (desconoce la pauta o la técnica; ítems 11-12 &lt; 4)');
+    h+=`<div class="result ${pat.length?'warn':'success'}" style="margin-top:.5rem"><strong>TAI 12 ítems = ${r.total12}</strong> · ${pat.length?'Patrón de incumplimiento: '+pat.join('; ')+'.':'Sin patrón de incumplimiento.'}</div>`;
+    if(r.inconsciente)h+='<div class="small-note">Aunque el TAI de 10 ítems sea alto, el paciente puede ser incumplidor inconsciente. Corregir la técnica con las animaciones de esta pestaña y repetir la comprobación (teach-back).</div>';
+  }
+  box.innerHTML=h;
+}
+function resetTAI(){for(let i=0;i<12;i++)document.getElementById('tai_'+i).value='';document.getElementById('taiResult').innerHTML='';}
 
 function calcACT() {
   let total = 0;
@@ -2344,6 +2498,7 @@ const GLOSARIO={
   const reAll=new RegExp(reM.source+'|'+reA.source,'gi');
   const skip=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','SVG','BUTTON','H1','DT','DD','TITLE','CODE']);
   const mcSet=new Set(MC.map(x=>x.toLowerCase()));
+  const NOCOL=/^(tiotropio|azitromicina|omalizumab|mepolizumab|benralizumab|dupilumab|tezepelumab|reslizumab|depemokimab|Spiriva.*|Tiotropio Mylan|Dupixent|Fasenra|Nucala|Tezspire|Xolair)$/i;
   function farma(root){
     const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
       if(!/[A-Za-z]/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
@@ -2356,6 +2511,7 @@ const GLOSARIO={
         const word=m[0];const isM=MC.includes(word);
         const isA=!isM&&ACT.includes(word.toLowerCase());
         if(!isM&&!isA)continue;
+        if(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('#infantil')&&NOCOL.test(word))continue; /* asma infantil: fármacos poco usados sin color */
         frag.append(t.slice(last,m.index));
         const e=document.createElement(isM?'i':'span');e.className=isM?'mc':'fa';e.textContent=word;frag.append(e);last=m.index+word.length;
       }
@@ -2525,15 +2681,25 @@ ART.turbu=`<rect x="-20" y="-10" width="44" height="20" rx="8" fill="url(#gWhite
 ART.genuair=`<rect x="-16" y="-16" width="44" height="34" rx="10" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><rect x="-28" y="-9" width="14" height="18" rx="5" fill="url(#gBody)"/><g class="can"><rect x="-2" y="-27" width="16" height="12" rx="6" fill="url(#gOrange)" stroke="#fff" stroke-width="1"/></g><rect class="wn" x="14" y="-8" width="11" height="8" rx="2" fill="#d64545" stroke="#fff" stroke-width="1"/><g class="cap"><rect x="-32" y="-12" width="18" height="24" rx="7" fill="url(#gBody)" stroke="#0f2a43" stroke-width=".6"/></g>`;
 ART.breeze=`<rect x="-12" y="-22" width="30" height="40" rx="9" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><rect x="-26" y="-9" width="15" height="18" rx="5" fill="url(#gBody)"/><ellipse class="wn" cx="3" cy="-8" rx="9" ry="4.2" fill="#e8a13a" stroke="#8da1ac" stroke-width=".7"/><g class="can"><rect x="-2" y="-28" width="14" height="8" rx="4" fill="url(#gBody)" stroke="#fff" stroke-width="1"/><rect x="-2" y="18" width="14" height="8" rx="4" fill="url(#gBody)" stroke="#fff" stroke-width="1"/></g><g class="cap"><rect x="-30" y="-13" width="20" height="26" rx="8" fill="url(#gBody)" stroke="#0f2a43" stroke-width=".6"/></g>`;
 ART.accu=`<circle cx="8" cy="0" r="21" fill="url(#gWhite)" stroke="#8da1ac" stroke-width=".8"/><circle cx="8" cy="0" r="13" fill="#e9f1f4" stroke="#cdd9df" stroke-width=".8"/><text class="ctr" x="17" y="3" text-anchor="middle" font-size="9" font-weight="700" fill="#16323d" font-family="sans-serif">60</text><rect x="-22" y="-5" width="14" height="10" rx="3" fill="#cdd9df" stroke="#8da1ac" stroke-width=".6"/><rect class="cover" x="-10" y="-9" width="16" height="9" rx="4" fill="url(#gBody)" stroke="#0f2a43" stroke-width=".6"/><g class="cap"><rect x="-30" y="-12" width="22" height="24" rx="8" fill="url(#gBody)" stroke="#0f2a43" stroke-width=".6"/></g>`;
-const COACH_SPIRO={aria:'Animación de la maniobra de espirometría',art:ART.spiro,tip:[-32,0],spiro:true,phases:[
+const COACH_SPIRO_AB={aria:'Animación de la maniobra de espirometría en circuito abierto',art:ART.spiro,tip:[-32,0],spiro:true,phases:[
  {t:'Colócate bien',d:'Sentado, espalda recta, pies en el suelo y sin cruzar las piernas. Pinza nasal puesta.',dur:3.2,lung:.5,pose:'rest',clip:true},
- {t:'Inspiración máxima',d:'Llena los pulmones al máximo, rápido y hasta el final.',dur:2.6,lung:1,pose:'rest',clip:true,flow:'in'},
- {t:'Sella la boquilla',d:'Boquilla entre los dientes, lengua debajo y labios sellados, sin fugas.',dur:1.8,lung:1,pose:'mouth',clip:true},
+ {t:'Inspiración máxima, sin boquilla',d:'Llena los pulmones al máximo, rápido y con pausa mínima (≤ 2 s). La boquilla todavía no está en la boca.',dur:2.6,lung:1,pose:'rest',clip:true,flow:'in'},
+ {t:'Mete la boquilla rápido',d:'Antes de 2 s: boquilla entre los dientes, lengua debajo y labios sellados. Con la boca abierta hasta tenerla puesta se pierde menos aire.',dur:1.8,lung:1,pose:'mouth',clip:true},
  {t:'¡Sopla fuerte y rápido!',d:'Orden enérgica: «¡fuera, fuera, fuera!». El primer segundo es el que mide el FEV1.',dur:1.4,lung:.5,pose:'mouth',clip:true,flow:'out',exp:true,trace:[0,.4],count:{from:0,to:1,dec:1,label:'espiración'}},
  {t:'Sigue soplando hasta vaciar',d:'No pares: hasta ≥ 6 s o hasta que no pueda más (meseta). Animar con la voz hasta el final.',dur:5.2,lung:.1,pose:'mouth',clip:true,flow:'out',trace:[.4,.82],count:{from:1,to:6,dec:1,label:'espiración',ok:true}},
- {t:'Inspira de nuevo al máximo',d:'Sin sacar la boquilla, inspira rápido hasta llenar: así se cierra el bucle flujo-volumen.',dur:2,lung:1,pose:'mouth',clip:true,flow:'in',trace:[.82,1]},
+ {t:'Saca la boquilla al terminar',d:'Al llegar a la meseta, retira la boquilla. Este equipo solo mide la espiración: no se inspira por el aparato.',dur:2,lung:.1,pose:'rest',clip:true},
  {t:'Descansa y repite',d:'Mínimo 3 maniobras aceptables (máx. 8); diferencia ≤ 150 ml entre las dos mejores.',dur:3,lung:.5,pose:'rest',clip:false}
 ]};
+const COACH_SPIRO_CE={aria:'Animación de la maniobra de espirometría en circuito cerrado',art:ART.spiro,tip:[-32,0],spiro:true,phases:[
+ {t:'Colócate bien',d:'Sentado, espalda recta, pies en el suelo y sin cruzar las piernas. Pinza nasal puesta.',dur:3.2,lung:.5,pose:'rest',clip:true},
+ {t:'Boquilla puesta, respira normal',d:'Boquilla entre los dientes, lengua debajo y labios sellados, sin fugas. Respira con normalidad.',dur:2.4,lung:.5,pose:'mouth',clip:true},
+ {t:'Inspiración máxima, con boquilla',d:'Llena los pulmones al máximo, rápido y con pausa mínima (≤ 2 s) antes de soplar.',dur:2.6,lung:1,pose:'mouth',clip:true,flow:'in'},
+ {t:'¡Sopla fuerte y rápido!',d:'Orden enérgica: «¡fuera, fuera, fuera!». El primer segundo es el que mide el FEV1.',dur:1.4,lung:.5,pose:'mouth',clip:true,flow:'out',exp:true,trace:[0,.4],count:{from:0,to:1,dec:1,label:'espiración'}},
+ {t:'Sigue soplando hasta vaciar',d:'No pares: hasta ≥ 6 s o hasta que no pueda más (meseta). Animar con la voz hasta el final.',dur:5.2,lung:.1,pose:'mouth',clip:true,flow:'out',trace:[.4,.82],count:{from:1,to:6,dec:1,label:'espiración',ok:true}},
+ {t:'Inspira de nuevo al máximo',d:'Sin sacar la boquilla, inspira rápido hasta llenar: así se cierra el bucle flujo-volumen y se mide la FIVC.',dur:2,lung:1,pose:'mouth',clip:true,flow:'in',trace:[.82,1]},
+ {t:'Descansa y repite',d:'Mínimo 3 maniobras aceptables (máx. 8); diferencia ≤ 150 ml entre las dos mejores.',dur:3,lung:.5,pose:'rest',clip:false}
+]};
+const COACH_SPIRO=COACH_SPIRO_AB;
 const COACH_INH={
  mdi:{aria:'Animación de técnica con inhalador presurizado',art:ART.mdi,tip:[-28,8],phases:[
   {t:'Agita el inhalador',d:'Retira la tapa y agita bien el cartucho.',dur:2.8,lung:.5,pose:'rest',shake:true},
@@ -2942,7 +3108,12 @@ INSET.aerolizer={svg:`<g class="ins" transform="translate(186 66)">${INSF}
 Object.keys(INSET).forEach(k=>COACH_INH[k].inset=INSET[k]);
 Object.keys(FLOW).forEach(k=>{const p=COACH_INH[k].phases.find(x=>x.flow==='in'&&x.drug);if(p){p.fv=FLOW[k][0];p.fs=FLOW[k][1];p.fl=FLOW[k][2];}});
 (function(){
-  const sp=document.getElementById('coachSpiro'); if(sp) mountCoach(sp,COACH_SPIRO);
+  const sp=document.getElementById('coachSpiro'); if(sp){
+    const NOTE={ab:'Circuito abierto (el espirómetro habitual en Atención Primaria; en la ATS/ERS 2019, equipos que miden solo la espiración): se inspira antes de meter la boquilla, y la boquilla se retira al terminar de soplar. No se mide la inspiración.',ce:'Circuito cerrado (equipos que miden también la inspiración, típicos de laboratorio de función pulmonar): se inspira y se espira con la boquilla puesta y se registra el bucle flujo-volumen completo, con la FIVC.'};
+    const sc=document.querySelectorAll('#spiroChips button');
+    const selS=k=>{sc.forEach(c=>c.classList.toggle('sel',c.dataset.k===k)); if(sp._destroy)sp._destroy(); mountCoach(sp,k==='ce'?COACH_SPIRO_CE:COACH_SPIRO_AB); document.getElementById('spiroNote').textContent=NOTE[k];};
+    sc.forEach(c=>c.onclick=()=>selS(c.dataset.k)); selS('ab');
+  }
   const box=document.getElementById('coachInh'); if(!box) return;
   const chips=document.querySelectorAll('#coachChips button');
   function sel(k){chips.forEach(c=>c.classList.toggle('sel',c.dataset.k===k)); if(box._destroy)box._destroy(); mountCoach(box,COACH_INH[k]);}
@@ -3075,8 +3246,7 @@ document.getElementById('grPrint').addEventListener('click',()=>{
 render();
 })();
 </script>
-<script id="guiaEnf">
-(function(){
+<script id="guiaEnf">(function(){
 'use strict';
 /* Guía rápida de enfermería: espirometría e inhaladores. Los pasos de cada dispositivo salen de COACH_INH / COACH_SPIRO (la misma fuente que las animaciones). */
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -3113,24 +3283,36 @@ function build(){
   let h='<header><div><h1>Guía rápida de enfermería · Espirometría e inhaladores</h1><div class="cs">RESPIRAAP · ES/AN/IM/LD CS VENTANIELLES</div></div><div class="dt">'+fecha+'</div></header>';
   /* ---------- ESPIROMETRÍA ---------- */
   h+=sec('1. Espirometría','e');
+  h+='<p class="nt">Pasos de cada dispositivo = animaciones de la app. Herramienta de apoyo: no sustituye al prospecto ni al juicio clínico.</p>';
   h+='<div class="sub">Antes de la prueba</div>'+ul([
-   'Citar al paciente sin broncodilatadores previos: SABA 4-6 h y LABA 12 h (valores de la app). En la espirometría de seguimiento del EPOC no hace falta suspenderlos (GOLD 2026).',
+   'Citar al paciente sin broncodilatadores previos: SABA 4-6 h, SAMA 12 h, LABA 24 h, ultra-LABA 36 h y LAMA 36-48 h (ATS/ERS 2019). En la espirometría de seguimiento del EPOC no hace falta suspenderlos (GOLD 2026).',
    'No fumar en las horas previas.',
    'Explicar la maniobra con instrucciones claras y enérgicas, y demostrarla.',
    'Paciente sentado, espalda recta, pies en el suelo y sin cruzar las piernas. Pinza nasal si procede y boquilla preparada.']);
-  h+='<div class="sub">La maniobra, paso a paso</div>'+ol([
+  h+='<div class="sub">La maniobra · circuito abierto (el habitual en Atención Primaria)</div><p class="nt">Equipos que solo miden la espiración: se inspira antes de meter la boquilla y no se mide la inspiración.</p>'+ol([
    '<b>Colócate bien.</b> Sentado, espalda recta, pies en el suelo, pinza nasal puesta.',
-   '<b>Inspiración máxima.</b> Llenar los pulmones al máximo, rápido y hasta el final.',
-   '<b>Sella la boquilla.</b> Entre los dientes, lengua debajo y labios sellados, sin fugas.',
+   '<b>Inspiración máxima, sin boquilla.</b> Llenar los pulmones al máximo, rápido y con pausa mínima (≤ 2 s).',
+   '<b>Mete la boquilla rápido.</b> Antes de 2 s: entre los dientes, lengua debajo y labios sellados, sin fugas. Con la boca abierta hasta tenerla puesta se pierde menos aire.',
    '<b>¡Sopla fuerte y rápido!</b> Orden enérgica («¡fuera, fuera, fuera!»). El primer segundo es el que mide el FEV1.',
-   '<b>Sigue soplando hasta vaciar.</b> Animar con la voz hasta que no salga más aire (meseta). Ya no se exige un mínimo de 6 s en adultos.',
-   '<b>Inspira de nuevo al máximo</b>, sin sacar la boquilla: cierra el bucle flujo-volumen.',
+   '<b>Sigue soplando hasta vaciar.</b> Animar con la voz hasta que no salga más aire (meseta). Objetivo habitual: 6 s o meseta; la ATS/ERS 2019 ya no exige un mínimo fijo de 6 s en adultos.',
+   '<b>Saca la boquilla al terminar.</b> Con este equipo no se inspira por el aparato.',
+   '<b>Descansa y repite.</b> Mínimo 3 maniobras aceptables (máximo 8 en adultos).'])
+  +'<div class="sub">La maniobra · circuito cerrado (laboratorio de función pulmonar)</div><p class="nt">Equipos que miden también la inspiración. Postura y pinza nasal, como en el circuito abierto; todo el esfuerzo se hace con la boquilla puesta.</p>'+ol([
+   '<b>Boquilla puesta.</b> Entre los dientes, lengua debajo y labios sellados. Respirar con normalidad.',
+   '<b>Inspiración máxima, con boquilla.</b> Rápida y con pausa mínima (≤ 2 s).',
+   '<b>¡Sopla fuerte y rápido!</b> Y sigue soplando hasta la meseta.',
+   '<b>Inspira de nuevo al máximo</b>, sin sacar la boquilla: cierra el bucle flujo-volumen y mide la FIVC.',
    '<b>Descansa y repite.</b> Mínimo 3 maniobras aceptables (máximo 8 en adultos).']);
+  h+='<p class="nt"><b>Por qué se usa más el abierto en Atención Primaria:</b> el FEV1/FVC se obtiene solo con la espiración (la ATS/ERS 2019 no invalida la maniobra por no medir la FIVC), los equipos de solo espiración son más sencillos y la maniobra es más corta. <b>Cuándo usar el cerrado:</b> sospecha de obstrucción de la vía aérea superior (estridor, disnea o sibilancias que no responden al tratamiento, cuerdas vocales, estenosis traqueal, bocio), inicio dudoso desde la capacidad pulmonar total y formación. Un bucle normal no la descarta.</p>';
   h+='<div class="sub">Criterios de calidad (ATS/ERS 2019)</div><table><tr><th>Criterio</th><th>Qué se exige</th></tr>'
    +'<tr><td>Inicio</td><td>Sin vacilaciones ni tos en el primer segundo. Volumen de extrapolación retrógrada ≤ 5 % de la FVC o 0,100 L (el mayor de los dos).</td></tr>'
+   +'<tr><td>Inspiración previa</td><td>Rápida y completa, con pausa ≤ 2 s. En circuito abierto, boquilla puesta antes de 2 s.</td></tr>'
    +'<tr><td>Final</td><td>Meseta (cambio &lt; 25 ml durante al menos 1 s) o 15 s de espiración. Si no hay meseta, la FVC debe repetirse dentro de la tolerancia.</td></tr>'
+   +'<tr><td>Inspiración final (circuito cerrado)</td><td>Si el volumen inspirado (FIVC) supera a la FVC, la diferencia debe ser ≤ 0,100 L o 5 % de la FVC (el mayor de los dos). Si no, la maniobra no es aceptable.</td></tr>'
    +'<tr><td>Sin artefactos</td><td>Sin fugas, cierre de glotis ni obstrucción por la lengua.</td></tr>'
    +'<tr><td>Repetibilidad</td><td>Al menos 3 maniobras aceptables. Las dos mejores FVC y los dos mejores FEV1 con diferencia ≤ 150 ml (≤ 100 ml o 10 % hasta los 6 años).</td></tr>'
+   +'<tr><td>Seguridad</td><td>Si el FEV1 de una maniobra aceptable cae por debajo del 80 % del valor inicial, interrumpir la prueba. Contraindicaciones relativas: infarto reciente (1 semana), arritmia o insuficiencia cardiaca no controladas, neumotórax, cirugía torácica, abdominal o cerebral (4 semanas), cirugía ocular o de oído (1 semana), embarazo avanzado, infección transmisible.</td></tr>'
+   +'<tr><td>Grado de la sesión</td><td>Por separado para FEV1 y FVC: A ≥ 3 aceptables y ≤ 150 ml; B 2 aceptables y ≤ 150 ml; C ≤ 200 ml; D ≤ 250 ml; E más o solo 1; U solo utilizables; F ninguna. Mide la consistencia de los soplidos, no la salud pulmonar.</td></tr>'
    +'<tr><td>Resultado</td><td>Se informa la mayor FVC y el mayor FEV1 aceptables, aunque sean de curvas distintas. El cociente se calcula con esos dos.</td></tr></table>';
   h+='<div class="sub">Prueba broncodilatadora</div>'+ul([
    'Medir primero el basal (pre-BD).',
@@ -3191,8 +3373,9 @@ function build(){
    '☐ Inspira como pide su dispositivo (lenta y profunda en presurizado y Respimat; rápida, fuerte y profunda en polvo seco; respiración tranquila en cámara).',
    '☐ Aguanta la respiración unos segundos (hasta 10 s) y enjuaga la boca si es corticoide.',
    '☐ No hace más de una pulsación por inhalación en la cámara.',
-   '☐ Mira el contador o la ventana de control, y limpia el dispositivo como indica su ficha.']);
-  h+='<footer>Fuentes: ATS/ERS 2019 (calidad de la espirometría) · ATS/ERS 2005 (Pellegrino, tabla 9, prueba broncodilatadora) · GEMA 6.0 · GOLD 2026 · GLI-2012 · fichas técnicas de la AEMPS y hojas de Osakidetza (dispositivos) · AEP (cámaras y elección en el niño). Los pasos de cada dispositivo son los de las animaciones de la app. Herramienta de apoyo: no sustituye al prospecto del dispositivo ni al juicio clínico.</footer>';
+   '☐ Mira el contador o la ventana de control, y limpia el dispositivo como indica su ficha.',
+   '☐ Adhesión: el TAI (50 = buena; 46-49 intermedia; ≤ 45 mala) mide el cumplimiento, no la técnica.']);
+  h+='<div class="sub">Bibliografía</div><ol class="rf"><li>Graham BL, Steenbruggen I, Miller MR, et al. Standardization of Spirometry 2019 Update. An Official American Thoracic Society and European Respiratory Society Technical Statement. <i>Am J Respir Crit Care Med</i>. 2019;200(8):e70-e88. doi:10.1164/rccm.201908-1590ST</li><li>Miller MR, Hankinson J, Brusasco V, et al. Standardisation of spirometry. <i>Eur Respir J</i>. 2005;26(2):319-338. doi:10.1183/09031936.05.00034805</li><li>Pellegrino R, Viegi G, Brusasco V, et al. Interpretative strategies for lung function tests. <i>Eur Respir J</i>. 2005;26(5):948-968. doi:10.1183/09031936.05.00035205</li><li>Stanojevic S, Kaminsky DA, Miller MR, et al. ERS/ATS technical standard on interpretive strategies for routine lung function tests. <i>Eur Respir J</i>. 2022;60(1):2101499. doi:10.1183/13993003.01499-2021</li><li>Quanjer PH, Stanojevic S, Cole TJ, et al. Multi-ethnic reference values for spirometry for the 3-95-yr age range: the global lung function 2012 equations. <i>Eur Respir J</i>. 2012;40(6):1324-1343. doi:10.1183/09031936.00080312</li><li>Martín de Vicente C, de Mir Messa I, Rovira Amigo S, et al. Validation of Global Lung Function Initiative and All Ages reference equations for forced spirometry in healthy Spanish preschoolers. <i>Arch Bronconeumol</i>. 2018;54(1):24-30. doi:10.1016/j.arbres.2017.07.019</li><li>Global Initiative for Chronic Obstructive Lung Disease. Global Strategy for the Diagnosis, Management, and Prevention of COPD: 2026 Report. goldcopd.org/2026-gold-report-and-pocket-guide/ (sin DOI)</li><li>Sociedad Española de Neumología y Cirugía Torácica y cols. GEMA 6.0. Guía Española para el Manejo del Asma. Madrid: Sanidad y Ediciones; 2026. ISBN 978-84-10312-55-5 (sin DOI). gemasma.com</li><li>Ortega Casanueva C, Pellegrini Belinchón J, de Arriba Méndez S. Dispositivos de inhalación en medicación inhalada. <i>Protoc diagn ter pediatr</i>. 2019;2:51-64. Asociación Española de Pediatría (sin DOI). aeped.es/protocolos</li><li>AEMPS. Fichas técnicas y prospectos de los dispositivos (CIMA): cima.aemps.es; hojas informativas de Osakidetza (sin DOI).</li><li>Plaza V, Fernández-Rodríguez C, Melero C, et al. Validation of the ‘Test of the Adherence to Inhalers’ (TAI) for asthma and COPD patients. <i>J Aerosol Med Pulm Deliv</i>. 2016;29(2):142-152. doi:10.1089/jamp.2015.1212</li></ol>';
   return h;
 }
 function exportar(){
@@ -3204,7 +3387,7 @@ function exportar(){
 }
 window.buildGuiaEnf=build;window.exportarGuiaEnf=exportar;
 const st=document.createElement('style');
-st.textContent='#printSheet.guia-enf h2.e,#printSheet.guia-enf h2.i{font-size:11.5pt;margin:6pt 0 4pt}#printSheet.guia-enf h2.e{background:#1d5b7a}#printSheet.guia-enf h2.i{background:#2f4f8f}#printSheet.guia-enf .pb{break-after:page;page-break-after:always}#printSheet.guia-enf ol.st{margin:0 0 2pt 12pt}#printSheet.guia-enf ol.st li{margin-bottom:1pt}#printSheet.guia-enf .oj{font-size:8pt;color:#333;margin:1.5pt 0 0}#printSheet.guia-enf svg.dsvg{display:block;width:44mm;height:auto;margin:0 0 1pt}#printSheet.guia-enf .cam{display:flex;gap:6mm;margin:2pt 0 4pt}#printSheet.guia-enf .cam div{text-align:center;font-size:7.6pt;color:#333}#printSheet.guia-enf .cam svg.dsvg{width:54mm;margin:0 auto}#printSheet.guia-enf .cl div{margin:.5pt 0}#printSheet.guia-enf .pt{font-size:7.6pt;color:#555}#printSheet.guia-enf .mc{color:#1d4ed8;font-size:7.8pt}#printSheet.guia-enf table.dv td{font-size:8.2pt}#printSheet.guia-enf table.dv tr{break-inside:avoid}#printSheet.guia-enf .n{margin:2pt 0 4pt;font-size:8.6pt}.btn-guia-enf{margin:.3rem 0 .6rem}';
+st.textContent='#printSheet.guia-enf h2.e,#printSheet.guia-enf h2.i{font-size:11.5pt;margin:6pt 0 4pt}#printSheet.guia-enf h2.e{background:#1d5b7a}#printSheet.guia-enf h2.i{background:#2f4f8f}#printSheet.guia-enf .pb{break-after:page;page-break-after:always}#printSheet.guia-enf ol.st{margin:0 0 2pt 12pt}#printSheet.guia-enf ol.st li{margin-bottom:1pt}#printSheet.guia-enf .oj{font-size:8pt;color:#333;margin:1.5pt 0 0}#printSheet.guia-enf svg.dsvg{display:block;width:35mm;height:auto;margin:0 0 1pt}#printSheet.guia-enf .cam{display:flex;gap:6mm;margin:2pt 0 4pt}#printSheet.guia-enf .cam div{text-align:center;font-size:7.6pt;color:#333}#printSheet.guia-enf .cam svg.dsvg{width:36mm;margin:0 auto}#printSheet.guia-enf p.nt{font-size:8.2pt;margin:0 0 2pt;color:#444}#printSheet.guia-enf ol.rf{margin:0 0 2pt 13pt;font-size:6.6pt}#printSheet.guia-enf ol.rf li{margin-bottom:1pt;break-inside:avoid}#printSheet.guia-enf .cl div{margin:.5pt 0}#printSheet.guia-enf .pt{font-size:7.6pt;color:#555}#printSheet.guia-enf .mc{color:#1d4ed8;font-size:7.8pt}#printSheet.guia-enf table.dv td{font-size:8.2pt}#printSheet.guia-enf table.dv tr{break-inside:avoid}#printSheet.guia-enf .n{margin:2pt 0 4pt;font-size:8.6pt}.btn-guia-enf{margin:.3rem 0 .6rem}';
 document.head.appendChild(st);
 document.addEventListener('DOMContentLoaded',()=>{
   const mk=()=>{const b=document.createElement('button');b.type='button';b.className='btn btn-guia-enf';b.textContent='Guía rápida de enfermería (PDF)';b.onclick=exportar;return b;};
@@ -3243,6 +3426,8 @@ const REFS=[
  {p:'Coeficientes y splines GLI-2012 (3-20 años) del HTML',v:'tabla GLI',f:'Comparados con GLI Sheet Calculator V2 y Individual Calculator V4 (Excel oficiales de GLI, copia archivada). Coeficientes idénticos y splines con diferencia ≤ 5·10⁻⁵ (la app guarda 4 decimales), tras corregir en v43 el signo del coeficiente de S (FEV1/FVC, niña, etnia 2), que estaba invertido. Casos de M y LIN comprobados además en la calculadora web de GLI',e:1},
  {p:'Control espirométrico: descenso ≥ 15 % del FEV1 a ~1 año',v:'−15 %',f:'ATS/ERS 2005 (Pellegrino), tabla 12, p. 961 (PDF p. 14): cambio significativo año a año ≥ 15 % del FEV1 en sanos',e:1},
  {p:'Control espirométrico a corto plazo: ≥ 12 % y ≥ 200 ml',v:'12 % / 200 ml',f:'sin contrastar para seguimiento: el 12 %/200 ml es el criterio de broncodilatación de GEMA. En ATS/ERS 2005 el cambio entre semanas es ≥ 12 % en sanos y ≥ 20 % en EPOC, y en el mismo día ≥ 5 % y ≥ 13 %. No hay umbral de 200 ml para seguimiento',e:0},
+ {p:'TAI (10 ítems): 50 buena, 46-49 intermedia, ≤ 45 mala adhesión',v:'50 / 46 / 45',f:'Guía de usuario del TAI, p. 5, y Plaza V et al., J Aerosol Med Pulm Deliv 2016;29:142-152 (texto abierto, tabla 4)',e:1},
+ {p:'TAI: patrón errático (ítems 1-5) y deliberado (6-10) si < 25; inconsciente (11-12) si < 4',v:'25 / 25 / 4',f:'Guía de usuario del TAI, p. 4-5 (texto abierto)',e:1},
  {p:'Control espirométrico: ritmo de descenso > 40 ml/año',v:'−40 ml/año',f:'sin contrastar: no figura en el texto de GOLD 2026 ni en el de GesEPOC 2025 (búsqueda de «40 ml»). Se ha citado ECLIPSE (Vestbo, NEJM 2011), no abierto',e:0},
  {p:'Control espirométrico: intervalo anual ≥ 0,75 años; ritmo mostrado desde 0,5 años; año = 365,25 días',v:'0,75 / 0,5 / 365,25',f:'criterio de la app (decisión de diseño; no hay fuente que contrastar)',e:2}
 ];
@@ -3361,6 +3546,17 @@ function suite(E,T){
   T('Simulador: V(tp) = 2·PEF·tp/3 = 0,37333 L',near(m.V(m.tp),0.373333333,1e-8),'PEF = 7 L/s, tp = 0,08 s: 7 × (0,08 − 0,08/3) = 7 × 0,053333 = 0,37333');
   T('Simulador preset normal: FVC ≤ 4,4 y FEV1/FVC entre 0 y 1',m.fvc<=4.4+1e-9&&m.fvc>4&&m.fev<m.fvc&&m.fev/m.fvc>0.5&&m.fev/m.fvc<1,'FVC '+m.fvc.toFixed(3)+' L, FEV1 '+m.fev.toFixed(3)+' L');
 
+  /* TAI (guía de usuario TAI, p. 4-5; Plaza 2016, J Aerosol Med Pulm Deliv 29:142) */
+  const tai=(a,b,c,d)=>{const x=[];for(let i=0;i<10;i++)x.push(i<5?a:b);x.push(c,d);return E.taiClass(x);};
+  T('TAI 10×5 = 50 → buena adhesión',tai(5,5,2,2).total10===50&&tai(5,5,2,2).nivel===0,'10 ítems × 5 = 50; 50 = buena');
+  T('TAI 49 → intermedia',(()=>{const x=Array(12).fill(5);x[0]=4;return E.taiClass(x).total10===49&&E.taiClass(x).nivel===1;})(),'9×5 + 4 = 49; 46-49 intermedia');
+  T('TAI 46 → intermedia, 45 → mala',(()=>{const x=Array(12).fill(5);x[0]=4;x[1]=4;x[2]=4;x[3]=4;const y=x.slice();y[4]=4;return E.taiClass(x).total10===46&&E.taiClass(x).nivel===1&&E.taiClass(y).total10===45&&E.taiClass(y).nivel===2;})(),'6×5 + 4×4 = 46; 5×5 + 5×4 = 45; ≤ 45 mala');
+  T('TAI todo 1 → 10 puntos, mala, errático y deliberado',(()=>{const r=tai(1,1,1,1);return r.total10===10&&r.nivel===2&&r.erratico&&r.deliberado&&r.inconsciente===true;})(),'mínimo 10; ítems 1-5 = 5 < 25; 6-10 = 5 < 25; ítems 11-12 = 2 < 4');
+  T('TAI patrón: 1-5 = 5 y 6-10 = 4 → solo deliberado (suma 20 < 25)',(()=>{const r=tai(5,4,2,2);return !r.erratico&&r.deliberado&&r.inconsciente===false&&r.total12===49&&r.total10===45&&r.nivel===2;})(),'1-5: 5×5 = 25 (no < 25); 6-10: 5×4 = 20 (< 25); 11-12: 2+2 = 4 (no < 4); TAI 10 = 45 (mala); TAI 12 = 49');
+  T('TAI límite del patrón: suma 24 → sí; suma 25 → no (ítems 1-5 y 6-10)',(()=>{const x=Array(12).fill(5);x[0]=4;x[5]=4;const y=Array(12).fill(5);return E.taiClass(x).erratico===true&&E.taiClass(x).deliberado===true&&E.taiClass(y).erratico===false&&E.taiClass(y).deliberado===false;})(),'4+4×5 = 24 < 25 → patrón; 5×5 = 25 → sin patrón');
+  T('TAI ítems 11-12 = 2 y 1 → suma 3 < 4 → inconsciente; 50 en el TAI 10 se conserva',(()=>{const r=tai(5,5,2,1);return r.total10===50&&r.nivel===0&&r.inconsciente===true&&r.total12===53;})(),'50 + 2 + 1 = 53');
+  T('TAI sin ítems 11-12 → patrón inconsciente sin valorar; con un ítem 10 vacío → incompleto',(()=>{const x=Array(12).fill(5);x[10]=null;x[11]=null;const y=Array(12).fill(5);y[9]=null;return E.taiClass(x).inconsciente===null&&E.taiClass(x).total12===null&&E.taiClass(y).incompleto===true;})(),'faltan los ítems del profesional / un ítem del paciente');
+
   /* ---------- B. PROPIEDADES QUE DEBEN CUMPLIRSE SIEMPRE ---------- */
   const R=lcg(2026);
   // B1 ida y vuelta de unidades
@@ -3373,6 +3569,8 @@ function suite(E,T){
   let okSg=true;for(let i=0;i<40;i++){const a=500+R()*4000,b=500+R()*4000,x=E.ctrl(a,b,'','');if(Math.sign(x.pct)!==Math.sign(x.d))okSg=false;}
   T('Propiedad: el signo del % coincide con el del Δ',okSg,'40 pares');
   // B3 monotonía
+  {let ok=true;for(let i=0;i<10&&ok;i++)for(let v=1;v<5&&ok;v++){const x=Array(12).fill(3),y=x.slice();x[i]=v;y[i]=v+1;if(E.taiClass(y).nivel>E.taiClass(x).nivel)ok=false;}
+   T('Propiedad: subir un ítem del TAI nunca empeora el nivel de adhesión',ok,'10 ítems × 4 saltos');}
   let mono=true;for(let t=1;t<=40;t++)if(E.catClass(t).nivel<E.catClass(t-1).nivel)mono=false;
   T('Propiedad: la banda del CAT no baja al subir la puntuación (0-40)',mono,'41 valores');
   mono=true;for(let t=6;t<=25;t++)if(E.actClass(t).nivel>E.actClass(t-1).nivel)mono=false;
@@ -3448,7 +3646,8 @@ const MUT=[
  {n:'GLI: talla en metros en lugar de cm',m:{},patch:E=>{const o=E.gliLMS;E.gliLMS=(s,f,a,h,e)=>o(s,f,a,h/100,e);}},
  {n:'GLI: etnia desplazada una posición',m:{},patch:E=>{const o=E.gliLMS;E.gliLMS=(s,f,a,h,e)=>o(s,f,a,h,e>=2&&e<5?e+1:e);}},
  {n:'GLI: sexo intercambiado',m:{},patch:E=>{const o=E.gliLMS;E.gliLMS=(s,f,a,h,e)=>o(s===1?2:1,f,a,h,e);}},
- {n:'Control: % calculado sobre el valor final',m:{},patch:E=>{const o=E.ctrl;E.ctrl=(a,b,c,d)=>{const r=o(a,b,c,d);if(r.err)return r;const q=Object.assign({},r);q.pct=r.d/b*100;return q;};}}
+ {n:'Control: % calculado sobre el valor final',m:{},patch:E=>{const o=E.ctrl;E.ctrl=(a,b,c,d)=>{const r=o(a,b,c,d);if(r.err)return r;const q=Object.assign({},r);q.pct=r.d/b*100;return q;};}},
+ {n:'TAI buena adhesión 50 → 49',m:{taiBuena:49}},{n:'TAI intermedia desde 46 → 45',m:{taiInter:45}},{n:'TAI intermedia desde 46 → 47',m:{taiInter:47}},{n:'TAI patrón 25 → 24',m:{taiPatron:24}},{n:'TAI patrón 25 → 26',m:{taiPatron:26}},{n:'TAI inconsciente 4 → 3',m:{taiInc:3}},{n:'TAI inconsciente 4 → 5',m:{taiInc:5}},
 ];
 function execute(){
   const res=[];const T=(n,ok,d)=>res.push({n,ok:!!ok,d:d||''});
